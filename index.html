@@ -185,6 +185,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .pb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 .pb span{font-size:10px;border:1px solid var(--gold2);color:var(--gold);padding:1px 6px;border-radius:9px}
 .after{margin-top:18px;display:grid;gap:10px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}#fdetail .share{margin-bottom:14px}
+.xbtn{min-height:52px;border-radius:12px;background:#000;color:#fff;border:1px solid #555;font-weight:700;font-size:15px}.xbtn b{font-size:19px;margin-right:2px}
 .hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .hhead h2{margin:0;font:800 26px "Shippori Mincho B1",serif;color:var(--gold)}
 .sorts{display:flex;gap:6px}
@@ -357,6 +359,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 <section id="sPoster" hidden>
  <div class="poster" id="poster"></div>
  <div class="after">
+  <div class="share"><button class="xbtn" id="xpost"><b>𝕏</b> でポスト</button><button class="sub" id="ximg">🖼 画像で共有</button></div>
   <button class="go" id="again">もう一本撮る</button>
   <button class="sub" id="hib2">🎞 過去作品を見る</button>
   <button class="sub" id="trb2">🏆 トロフィーを見る</button>
@@ -1180,7 +1183,48 @@ function posterHTML(f,u){
  <div class="pbill">${esc(gn.n)}<br>Directed by <b>${esc(d.n)}</b>
   ${(f.bd.length||f.combos.length||f.rk.kind||awardBadges(f.se).length)?`<div class="pb">${awardBadges(f.se).map(b=>`<span class="pa">${esc(b)}</span>`).join("")}${f.rk.kind?`<span>${esc(f.rk.name)}</span>`:""}${f.bd.map(b=>`<span>${esc(b)}</span>`).join("")}${f.combos.map(c=>`<span>GOLDEN DUO ${esc(c[0])}×${esc(c[1])}</span>`).join("")}${(f.sp||[]).filter(x=>x.type!=="duo").map(x=>`<span>${esc(x.en)}</span>`).join("")}</div>`:""}</div>`;
 }
-function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");show("sPoster")}
+function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;show("sPoster")}
+/* share */
+let SHARE_F=null;const SITE="https://cinema-roulette.com/";
+const xw=t=>[...t].reduce((n,c)=>n+(c.codePointAt(0)>0x10FF?2:1),0);
+function shareBadges(f){const b=[],se=f.se;if(se){if(se.bestPic)b.push("🏆作品賞受賞");else if(se.wins)b.push(`🏆アカデミー賞${se.wins}部門受賞`);else if(se.noms)b.push(`🎖アカデミー賞${se.noms}部門ノミネート`);
+ const ht=hitTier(se);if(ht)b.push("💰"+ht);if(se.razzie&&se.razzie.length)b.push("🍅ラジー賞受賞");if(se.cult)b.push("🌙カルト映画化")}return b.slice(0,2)}
+function shareText(f){const [gn,d,l]=f.picks,b=shareBadges(f);
+ const head=`🎬 映画『${f.j.title}』を撮りました！`,sc=`批評家${f.c.toFixed(1)}／観客${f.a.toFixed(1)}【${f.rk.r}ランク・${f.rk.name}】`,tail="#シネマルーレット";
+ const build=(cast,bd)=>[head,`監督：${d.n}`+(cast?`／主演：${l.n}`:""),sc,bd&&b.length?b.join(" "):"",tail].filter(Boolean).join("\n");
+ for(const [c,bd] of [[1,1],[0,1],[0,0]]){const t=build(c,bd);if(xw(t)+24<=278)return t}return build(0,0)}
+function postX(f){if(!f)return;window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText(f))+"&url="+encodeURIComponent(SITE),"_blank","noopener")}
+const RKC={S:"#ffd76a",A:"#ff9b54",B:"#7fd3ff",C:"#c7bba4",D:"#b58cff",F:"#ff4d5e"},SCC={good:"#62d68a",mid:"#f2c14e",bad:"#ef5b5b"};
+async function shareCard(f){try{await Promise.all(['800 60px "Shippori Mincho B1"','40px "Bebas Neue"'].map(x=>document.fonts.load(x)))}catch(e){}
+ const W=1200,H=675,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),[gn,d,l,s,v]=f.picks,h=hue(gn.n+f.j.title);
+ const MIN='"Shippori Mincho B1","Hiragino Mincho ProN",serif',BEB='"Bebas Neue","Arial Narrow",sans-serif',SAN='"Hiragino Sans","Noto Sans JP",sans-serif';
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,`hsl(${h} 45% 12%)`);g.addColorStop(.55,`hsl(${(h+30)%360} 50% 9%)`);g.addColorStop(1,"#050304");x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W/2,300,10,W/2,300,520);g.addColorStop(0,`hsla(${(h+40)%360},90%,65%,.45)`);g.addColorStop(1,"hsla(0,0%,0%,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.save();x.translate(W/2,300);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=`hsla(${(h+40)%360},90%,75%,.05)`;x.beginPath();x.moveTo(0,0);x.lineTo(-14,-700);x.lineTo(14,-700);x.fill()}x.restore();
+ x.strokeStyle="#e8c165";x.lineWidth=4;x.strokeRect(22,22,W-44,H-44);x.lineWidth=1;x.strokeStyle="#a7843a";x.strokeRect(34,34,W-68,H-68);
+ x.textBaseline="alphabetic";x.fillStyle="#e8c165";x.font=`40px ${BEB}`;x.textAlign="left";x.fillText("CINEMA ROULETTE",64,96);x.font=`700 18px ${MIN}`;x.fillStyle="#b9a98a";x.fillText("シネマ・ルーレット",66,124);
+ x.textAlign="right";x.font=`700 24px ${MIN}`;x.fillStyle="#f4ead6";x.fillText(gn.n,W-64,92);
+ const fitF=(t,font,max,size,min)=>{let z=size;do{x.font=font.replace("$",z);if(x.measureText(t).width<=max)break;z-=2}while(z>min);return z};
+ x.textAlign="center";const T=f.j.title;let z=fitF(T,`800 $px ${MIN}`,W-160,92,40);x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=20;
+ if(x.measureText(T).width>W-160){const m=Math.ceil([...T].length/2),a=[...T].slice(0,m).join(""),b=[...T].slice(m).join("");z=Math.max(fitF(a,`800 $px ${MIN}`,W-160,70,36),36);x.font=`800 ${z}px ${MIN}`;x.fillText(a,W/2,200);x.fillText(b,W/2,200+z*1.1)}
+ else x.fillText(T,W/2,250);x.shadowBlur=0;
+ x.fillStyle="#e8c165";fitF((f.j.original_title||"").toUpperCase(),`$px ${BEB}`,W-200,36,20);x.fillText((f.j.original_title||"").toUpperCase(),W/2,316);
+ x.fillStyle="#f4ead6";fitF(`監督 ${d.n}`,`700 $px ${SAN}`,W-200,28,18);x.fillText(`監督 ${d.n}`,W/2,366);
+ const cast=`主演 ${l.n}　助演 ${s.n}　悪役 ${v.n}`;x.fillStyle="#d8ccb4";fitF(cast,`$px ${SAN}`,W-180,24,14);x.fillText(cast,W/2,402);
+ const cy=490;x.font=`700 22px ${SAN}`;x.fillStyle="#b9a98a";x.fillText("批評家",W/2-230,cy-38);x.fillText("観客",W/2+230,cy-38);
+ x.font=`84px ${BEB}`;x.fillStyle=SCC[colorOf(f.c)];x.fillText(f.c.toFixed(1),W/2-230,cy+40);x.fillStyle=SCC[colorOf(f.a)];x.fillText(f.a.toFixed(1),W/2+230,cy+40);
+ const rc=f.rk.r==="S"&&f.rk.kind==="hit"?"#ff8a3d":RKC[f.rk.r];x.save();x.translate(W/2,cy+8);x.rotate(-.14);x.strokeStyle=rc;x.lineWidth=5;x.beginPath();x.arc(0,0,62,0,7);x.stroke();x.lineWidth=2;x.beginPath();x.arc(0,0,52,0,7);x.stroke();
+ x.fillStyle=rc;x.font=`92px ${BEB}`;x.textBaseline="middle";x.fillText(f.rk.r,0,6);x.restore();x.textBaseline="alphabetic";
+ const pills=[[`${f.rk.r}ランク・${f.rk.name}`,rc,"#1a1207"],...shareBadges(f).map(t=>[t,"#e8c165","#1a1207"])];x.font=`700 20px ${SAN}`;
+ const ws=pills.map(p=>x.measureText(p[0]).width+36),tot=ws.reduce((a,b)=>a+b,0)+12*(pills.length-1);let px=W/2-tot/2;x.textAlign="center";
+ pills.forEach((p,i)=>{x.fillStyle=p[1];x.beginPath();x.roundRect?x.roundRect(px,cy+92,ws[i],36,18):x.rect(px,cy+92,ws[i],36);x.fill();x.fillStyle=p[2];x.fillText(p[0],px+ws[i]/2,cy+117);px+=ws[i]+12});
+ x.textAlign="right";x.font=`20px ${BEB}`;x.fillStyle="#b9a98a";x.fillText("CINEMA-ROULETTE.COM",W-64,122);
+ return await new Promise(r=>cv.toBlob(r,"image/png"))}
+async function shareImg(f){if(!f)return;const blob=await shareCard(f);if(!blob)return;const file=new File([blob],"cinema-roulette.png",{type:"image/png"}),text=shareText(f)+"\n"+SITE;
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cinema-roulette.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("画像を保存しました","Xなどに添付してシェアしてください")}
+$("#xpost").addEventListener("click",()=>postX(SHARE_F));$("#ximg").addEventListener("click",()=>shareImg(SHARE_F));
+$("#fdetail").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;b.dataset.sh==="x"?postX(SHARE_F):shareImg(SHARE_F)});
 /* history */
 let hsort="new";
 const fmtDate=iso=>{try{const d=new Date(iso);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}catch(e){return ""}};
@@ -1195,7 +1239,7 @@ function openFilm(id){const f=(ST.history||[]).find(x=>x.id===id)||(ST.hall||[])
  const hallIdx=(ST.hall||[]).findIndex(x=>x.id===id);
  $("#fposter").innerHTML=posterHTML(f,"h");
  const j=f.j;
- $("#fdetail").innerHTML=`<div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
+ SHARE_F=f;$("#fdetail").innerHTML=`<div class="share"><button class="xbtn" data-sh="x"><b>𝕏</b> でポスト</button><button class="sub" data-sh="img">🖼 画像で共有</button></div><div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
  <div class="card"><h2 class="ttl" style="font-size:26px">${esc(j.title)}</h2><div class="orig">${esc(j.original_title||"")}</div><p class="tagl">${esc(j.tagline||"")}</p><p class="syn">${esc(j.synopsis||"")}</p></div>
  ${f.se?`<div class="card biz${hitTier(f.se)?" top":""}"><h3>興行成績</h3><span class="tier ${bizTier(f.se).c}">${bizTier(f.se).t}</span><div class="bizrow"><b>${fmtUSD(f.se.gross)}</b><span>${rankLabel(f.se.rankY)}</span></div><small>${f.se.reason?esc(f.se.reason)+" ・ ":""}製作費 ${fmtUSD(f.se.budget)}${f.se.flop?"…製作費割れ":""}</small></div>`:""}
  ${f.se&&!f.se.noms?`<div class="card aw zero"><h3>アカデミー賞 ノミネート0部門</h3><ul>${NOAW}</ul></div>`:""}
