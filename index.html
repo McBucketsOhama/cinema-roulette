@@ -287,7 +287,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .evfx.awin div{color:#ffd76a;text-shadow:0 0 30px #ffd76a,0 4px 0 #000}
 .evfx.bp{animation-duration:4.2s}.evfx.bp div{font-size:clamp(48px,15vw,88px);color:#ffd76a;text-shadow:0 0 40px #ffd76a,0 0 80px #ffb300,0 5px 0 #000}
 .evfx.raz div{color:#ff4d5e;text-shadow:0 4px 0 #000}.evfx.bflop div{color:#ff4d5e;text-shadow:0 4px 0 #000}
-.sitefoot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--dim);line-height:1.9}.sitefoot a{color:var(--dim)}.sitefoot span{margin:0 6px}
+.sitefoot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--dim);line-height:1.9}.sitefoot a{color:var(--dim);white-space:nowrap;display:inline-block}.sitefoot span{margin:0 6px}
 .about{margin-top:22px;padding:14px 16px;border-top:1px solid var(--line);color:var(--dim)}
 .about h4{margin:0 0 6px;font:700 13px "Shippori Mincho B1",serif;color:var(--dim)}
 .about p{margin:0;font-size:12px;line-height:1.7}
@@ -352,6 +352,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
   <div class="card pts fade" id="cPts"><h3>評価のポイント</h3><ul id="rPts"></ul></div>
   <div class="card rev fade" id="cRev"><h3>批評</h3><p id="rRev"></p><div class="by" id="rBy"></div></div>
   <div class="card fans fade" id="cFans"><h3>ファンの声</h3><div id="rFans"></div></div>
+    <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
     <button class="go fade" id="next">次へ</button>
  </div>
 </section>
@@ -1039,7 +1040,7 @@ async function evaluate(){
  $("#rPts").innerHTML=(j.points||[]).map(p=>`<li><span class="mk m${"◎○△✕".indexOf(p.mark)}">${p.mark}</span>${esc(p.label)}</li>`).join("");
  $("#rRev").textContent=j.critic_review||"";$("#rBy").textContent=`— ${j.critic_name||""}（${j.critic_outlet||""}）`;
  $("#rFans").innerHTML=(j.fans||[]).map(fanHTML).join("");
- $("#loading").hidden=true;$("#res").hidden=false;$("#next").hidden=true;
+ $("#loading").hidden=true;$("#res").hidden=false;$("#next").hidden=true;$("#evShare").hidden=true;
  fadeIn("#cTitle");SFX.chime();await sleep(RM?200:1400);
  fadeIn("#cCrit");fadeIn("#cAud");await sleep(300);
  await countUp($("#vCrit"),c);SFX.stop();if(bonus)$("#bCrit").textContent=`コンビボーナス +${bonus.toFixed(1)} 込み`;
@@ -1080,7 +1081,7 @@ async function evaluate(){
   overlay("ov cultov","",3400);eventFX("cult",`伝説の<br>カルト映画に！<small>酷評をよそに、熱狂的なファンが離さない</small>`,3200);BGM.cult();buzz([150,80,150]);await sleep(RM?400:3300)}
  else $("#cFans").querySelector("h3").textContent="ファンの声";
  record();
- fadeIn("#cPts");await sleep(300);fadeIn("#cRev");await sleep(300);fadeIn("#cFans");await sleep(300);$("#next").hidden=false;fadeIn("#next");
+ fadeIn("#cPts");await sleep(300);fadeIn("#cRev");await sleep(300);fadeIn("#cFans");await sleep(300);SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");$("#next").hidden=false;fadeIn("#next");
 }
 function boxOffice(v){const d=document.createElement("div");d.className="ov boxo";d.innerHTML='<div><small>全世界興行収入</small><b>$0</b><span>WORLDWIDE BOX OFFICE</span></div>';document.body.appendChild(d);
  const b=d.querySelector("b"),t0=performance.now(),dur=RM?300:2200;const f=n=>{const k=Math.min(1,(n-t0)/dur),x=Math.round(v*(1-Math.pow(1-k,3)));b.textContent="$"+x.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>d.remove(),4600)}
@@ -1223,7 +1224,7 @@ async function shareCard(f){try{await Promise.all(['800 60px "Shippori Mincho B1
 async function shareImg(f){if(!f)return;const blob=await shareCard(f);if(!blob)return;const file=new File([blob],"cinema-roulette.png",{type:"image/png"}),text=shareText(f)+"\n"+SITE;
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cinema-roulette.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("画像を保存しました","Xなどに添付してシェアしてください")}
-$("#xpost").addEventListener("click",()=>postX(SHARE_F));$("#ximg").addEventListener("click",()=>shareImg(SHARE_F));
+$("#xpost").addEventListener("click",()=>postX(SHARE_F));$("#ximg").addEventListener("click",()=>shareImg(SHARE_F));$("#xpost2").addEventListener("click",()=>postX(SHARE_F));$("#ximg2").addEventListener("click",()=>shareImg(SHARE_F));
 $("#fdetail").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;b.dataset.sh==="x"?postX(SHARE_F):shareImg(SHARE_F)});
 /* history */
 let hsort="new";
