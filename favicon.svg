@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a1016"/><stop offset="1" stop-color="#0c0809"/></radialGradient>
+    <radialGradient id="hub" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff1c0"/><stop offset=".6" stop-color="#e8c165"/><stop offset="1" stop-color="#8a6421"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="26" fill="#e8c165"/>
+  <circle cx="32" cy="32" r="23.5" fill="#5a4317"/>
+  <g transform="translate(32 32)">
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(20)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(40)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(60)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(80)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(100)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(120)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(140)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(160)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(180)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(200)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(220)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(240)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(260)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(280)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(300)" fill="#141010"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(320)" fill="#c0122c"/>
+    <path d="M0 0 L0 -22 A22 22 0 0 1 7.52 -20.67 Z" transform="rotate(340)" fill="#1f8a4c"/>
+    <circle r="13" fill="#1a1207"/>
+    <circle r="9" fill="none" stroke="#a7843a" stroke-width="1.5"/>
+    <circle r="6.5" fill="url(#hub)"/>
+    <circle cx="0" cy="-17.5" r="2.6" fill="#fff"/>
+  </g>
+</svg>
