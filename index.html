@@ -591,7 +591,9 @@ function calcCombos(){const n=castNames();return COMBOS.filter(([a,b])=>n.includ
 const hOf=st=>(st.firstElementChild&&st.firstElementChild.getBoundingClientRect().height)||st.parentElement.clientHeight;
 const offOf=()=>0;
 function place(st,p){st.dataset.pos=p;st.style.transform=`translateY(${-p*hOf(st)}px)`}
-addEventListener("resize",()=>rowsEl.querySelectorAll(".strip").forEach(st=>place(st,+st.dataset.pos||0)));
+const replaceAll=()=>rowsEl.querySelectorAll(".strip").forEach(st=>place(st,+st.dataset.pos||0));
+addEventListener("resize",replaceAll);if(window.visualViewport)visualViewport.addEventListener("resize",replaceAll);
+if(window.ResizeObserver)new ResizeObserver(replaceAll).observe(rowsEl);
 function fit(el,base){const sp=el&&el.firstElementChild;if(!sp)return;el.style.fontSize="";el.classList.remove("two");sp.style.maxWidth="";
  const w=el.clientWidth-16,sw=sp.offsetWidth;if(!(sw>w&&w>0))return;
  const f=(base||parseFloat(getComputedStyle(el).fontSize))*w/sw*.98;
@@ -600,8 +602,8 @@ function fit(el,base){const sp=el&&el.firstElementChild;if(!sp)return;el.style.f
  while(z>9&&(sp.offsetHeight>el.clientHeight-6||sp.scrollWidth>w)){z-=.5;el.style.fontSize=z+"px"}}
 function fitAll(root){const its=root.querySelectorAll(".it:not(.q)");if(!its.length)return;its.forEach(e=>e.style.fontSize="");const base=parseFloat(getComputedStyle(its[0]).fontSize);its.forEach(e=>fit(e,base))}
 addEventListener("resize",()=>fitAll(rowsEl));
-function animate(st,from,to,dur,ease,onTick){return new Promise(res=>{const t0=performance.now(),O=0,H=hOf(st);let last=Math.floor(from);
- const f=now=>{const k=Math.min(1,(now-t0)/dur),p=from+(to-from)*ease(k);st.style.transform=`translateY(${O-p*H}px)`;st.dataset.pos=p;const c=Math.floor(p+.5);if(c!==last){last=c;onTick&&onTick()}k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+function animate(st,from,to,dur,ease,onTick){return new Promise(res=>{const t0=performance.now(),O=0;let last=Math.floor(from);
+ const f=now=>{const k=Math.min(1,(now-t0)/dur),p=from+(to-from)*ease(k),H=hOf(st);st.style.transform=`translateY(${O-p*H}px)`;st.dataset.pos=p;const c=Math.floor(p+.5);if(c!==last){last=c;onTick&&onTick()}k<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 const eOut=k=>1-Math.pow(1-k,4),eBack=k=>{const c=1.70158;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
 
 function cutin(t,name,label){const d=document.createElement("div");d.className="cutin c"+t;d.innerHTML=`<div class="cband"><b>${t===3?"★ LEGEND ★":t===2?"SUPERSTAR":"STAR"}</b><span>${esc(label)} ${esc(name)}</span></div>`;document.body.appendChild(d);setTimeout(()=>d.remove(),t===3?1500:1600)}
@@ -628,7 +630,7 @@ async function spin(i,retake){
  place(st,0);fitAll(st);
  const dur=RM?600:1900+i*220+(target.t===3?450:target.t===2?300:0);
  let hintT=0;if(target.t>=2&&!RM)hintT=setTimeout(()=>{row.classList.add(target.t===3?"hot3":"hot2");(target.t===3?SFX.hint3:SFX.hint2)()},dur*.55);
- await animate(st,0,T,dur,eOut,SFX.tick);clearTimeout(hintT);row.classList.remove("hot2","hot3");
+ await animate(st,0,T,dur,eOut,SFX.tick);place(st,T);clearTimeout(hintT);row.classList.remove("hot2","hot3");
  SFX.stop();buzz(30);
  S.picks[i]=target;
  if(!retake)S.idx=i+1;
