@@ -147,7 +147,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .boxo small{display:block;font:800 16px "Shippori Mincho B1",serif;color:#fff}
 .boxo b{display:block;white-space:nowrap;font:clamp(28px,9.5vw,68px)/1 "Bebas Neue";color:#ffd23f;text-shadow:0 0 24px #ff6a3d,0 4px 0 #000;letter-spacing:.02em}
 .boxo span{font:22px "Bebas Neue";letter-spacing:.3em;color:#3dd6ff}.rA{color:#ff9b54}.rB{color:#7fd3ff}.rC{color:#c7bba4}.rD{color:#b58cff}.rF{color:#ff4d5e}
-.rk b{display:block;font:800 22px "Shippori Mincho B1",serif}
+.rk b{display:block;font:800 clamp(18px,5.4vw,22px) "Shippori Mincho B1",serif;word-break:keep-all;overflow-wrap:anywhere}.nw{white-space:nowrap}
 .rk span{font-size:13px;color:var(--dim)}
 .pts ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pts li{display:flex;gap:10px;align-items:baseline;font-size:15px}.mk{flex:none;width:1.4em;text-align:center;font-weight:800}.m0{color:var(--gold)}.m1{color:var(--good)}.m2{color:var(--dim)}.m3{color:var(--bad)}
 .rev h3,.fans h3,.pts h3{margin:0 0 6px;font:800 16px "Shippori Mincho B1",serif;color:var(--gold)}
@@ -247,7 +247,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .cband b{display:block;font:clamp(40px,12vw,72px)/1 "Bebas Neue";letter-spacing:.12em;color:#fff;text-shadow:0 0 18px #fff,0 3px 0 #0008}
 .cband span{display:block;font:800 clamp(15px,4.4vw,22px) "Shippori Mincho B1",serif;color:#fff;text-shadow:0 2px 0 #0008}
 @keyframes band{0%{transform:skewY(-6deg) translateX(-110%)}18%,78%{transform:skewY(-6deg) translateX(0)}100%{transform:skewY(-6deg) translateX(110%)}}
-.biz h3,.aw h3{margin:0 0 6px;font:800 16px "Shippori Mincho B1",serif;color:var(--gold)}
+.biz h3,.aw h3{word-break:keep-all;overflow-wrap:anywhere;margin:0 0 6px;font:800 16px "Shippori Mincho B1",serif;color:var(--gold)}
 .bizrow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .bizrow b{font:clamp(34px,10vw,46px)/1 "Bebas Neue";letter-spacing:.02em;color:var(--ink)}
 .bizrow span{font-weight:700;font-size:14px}
@@ -530,7 +530,9 @@ function loop(){const W=fx.width,H=fx.height;g.clearRect(0,0,W,H);g.save();g.sca
   g.restore();return p.life>0&&p.y<innerHeight+60});
  g.restore();raf=parts.length?requestAnimationFrame(loop):0;if(!raf)g.clearRect(0,0,W,H)}
 const overlay=(cls,html="",ms=4000)=>{const d=document.createElement("div");d.className=cls;d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
-function toast(t,s){const d=document.createElement("div");d.className="toast";d.innerHTML=`<b>${esc(t)}</b>${esc(s)}`;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),4200)}
+const TQ=[];let tOn=0;
+function toast(t,s){TQ.push([t,s]);tPump()}
+function tPump(){while(tOn<2&&TQ.length){const [t,s]=TQ.shift(),d=document.createElement("div");d.className="toast";d.innerHTML=`<b>${esc(t)}</b>${esc(s)}`;$("#toasts").appendChild(d);tOn++;setTimeout(()=>{d.remove();tOn--;tPump()},4200)}}
 
 /* game state */
 let S;
@@ -633,7 +635,7 @@ async function spin(i,retake){
  S.spinning=false;
  if(target.t)tierFX(target,row,i);
  const ns=calcSpecials(),fresh=ns.filter(x=>!(S.specials||[]).some(o=>o.key===x.key));S.specials=ns;S.combos=calcCombos();
- $("#combos").innerHTML=ns.map(x=>`<div class="combo sp-${x.type}${fresh.includes(x)?" new":""}"><b>✦ ${x.en} ✦</b><span class="why">${esc(x.jp)}</span><small>${esc(x.sub)} ・ スコア +${x.bonus.toFixed(1)}</small></div>`).join("");
+ $("#combos").innerHTML=ns.map(x=>`<div class="combo sp-${x.type}${fresh.includes(x)?" new":""}"><b>✦ ${x.en} ✦</b><span class="why">${esc(x.jp)}</span><small>${esc(x.sub)} ・ <span class="nw">スコア +${x.bonus.toFixed(1)}</span></small></div>`).join("");
  if(fresh.length){const big=fresh.some(x=>["legends","trio","troupe","academy","oscargenre"].includes(x.type));setTimeout(()=>{big?BGM.win():SFX.combo();buzz(big?[100,60,100,60,240]:[80,50,80,50,160]);
   const col={duo:["#ffd76a","#fff","#e8c165"],reunion:["#7de3ff","#fff","#3dd6ff"],trio:["#c79bff","#fff","#ffd76a"],legends:["#ffd76a","#ff4d5e","#fff"],troupe:["#7dffb3","#fff","#2fbf71"],academy:["#ffd76a","#fff","#c9a227"],stealer:["#e0a96d","#fff","#8fd3c7"],oscargenre:["#ffd76a","#fff","#c9a227"],masters:["#ffb347","#fff","#ff6a3d"],squad:["#ff6a6a","#fff","#c0c8d8"],against:["#ff9ad5","#fff","#ffd1ec"]}[fresh[0].type];burst("conf",big?160:90,col);
   fresh.forEach((x,k)=>setTimeout(()=>eventFX("sp "+x.type,`<b>${x.en}</b><br><small>${esc(x.jp)}</small>`,2000),k*700))},target.t?(target.t===3?1300:700):150);
