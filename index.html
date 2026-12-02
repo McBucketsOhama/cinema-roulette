@@ -538,14 +538,13 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 
 .tback{margin-top:10px;min-height:44px!important;font-size:13px}
 
-/* ロゴ：ハリウッドサイン風 */
-.hw{display:flex;gap:.14em;line-height:1;margin-bottom:3px}
-.hw i{font-style:normal;display:inline-block;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 8px #ffffff88,0 2px 0 #0009}
-.hw i:nth-child(odd){transform:translateY(1px) rotate(-3deg)}.hw i:nth-child(even){transform:translateY(-1px) rotate(2deg)}
+/* ロゴ：電球の劇場看板 */
+.mq{position:relative;display:inline-block;padding:4px;border-radius:6px;line-height:1;background:radial-gradient(circle,#fff6cf 0 1.4px,#ffcf5a99 2px,transparent 2.6px) 0 0/7px 7px,linear-gradient(#5a3a12,#3a240c);box-shadow:0 0 10px #ffcf5a44;animation:chase 1.2s steps(2) infinite}
+.mq>span{display:block;padding:3px 8px 2px calc(8px + .3em);border-radius:3px;background:linear-gradient(#2a1408,#160a04);box-shadow:inset 0 0 0 1px #e8c16566;font-family:"Bebas Neue",sans-serif;letter-spacing:.3em;color:#ffe9a8;-webkit-text-fill-color:#ffe9a8;text-shadow:0 0 6px #ffcf5a,0 0 1px #fff}
 .logo .lg{display:inline-flex;flex-direction:column;align-items:center}.logo .lt{display:block}
-.logo .hw{font-size:.5em;justify-content:center}
-.logo small{letter-spacing:.06em!important;font-size:11px!important}
-.thero h1 .hw{justify-content:center;font-size:.46em;margin-bottom:6px;filter:none}
+.logo .mq{font-size:.42em;margin-bottom:3px}
+.thero h1 .mq{font-size:.36em;margin-bottom:8px;filter:none;vertical-align:top}
+.thero h1 .mq{display:table;margin-left:auto;margin-right:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /*/TOP-CSS*/
 </style>
@@ -554,13 +553,13 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 <body>
 <div class="wrap">
 <header>
- <a class="logo" id="logo" href="./" aria-label="HOLLYWOOD CINEMA ROULETTE（トップへ戻る）"><span class="lg" aria-hidden="true"><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span><span class="lt">CINEMA R<span class="wheel"></span>ULETTE</span></span><small>ハリウッドシネマルーレット</small></a>
+ <a class="logo" id="logo" href="./" aria-label="HOLLYWOOD CINEMA ROULETTE（トップへ戻る）"><span class="lg" aria-hidden="true"><span class="mq" aria-hidden="true"><span>HOLLYWOOD</span></span><span class="lt">CINEMA R<span class="wheel"></span>ULETTE</span></span><small>ハリウッドシネマルーレット</small></a>
  <div class="hbtns"><button class="ib" id="snd" aria-label="効果音">🔊</button><button class="ib" id="hib" aria-label="過去作品">🎞</button><button class="ib" id="trb" aria-label="トロフィー">🏆</button></div>
 </header>
 <div class="best" id="best"></div>
 
 <section id="sTop" hidden>
- <div class="thero"><h1><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span>CINEMA ROULETTE<span class="vh">（HOLLYWOOD CINEMA ROULETTE）</span></h1><p>ゲームモードを選択してください</p></div>
+ <div class="thero"><h1><span class="mq" aria-hidden="true"><span>HOLLYWOOD</span></span>CINEMA ROULETTE<span class="vh">（HOLLYWOOD CINEMA ROULETTE）</span></h1><p>ゲームモードを選択してください</p></div>
  <div class="tmodes">
   <button class="tcard" id="tOrig"><span class="trib">おすすめ</span>
    <div class="tvis tv1" aria-hidden="true"><div class="tv1b"><i>?</i><i>?</i><i>?</i></div><span class="tv1w"></span></div>
