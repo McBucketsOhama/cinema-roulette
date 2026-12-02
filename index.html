@@ -50,7 +50,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 @keyframes wheel{to{transform:rotate(360deg)}}
 .logo small{display:block;font:700 12px "Shippori Mincho B1",serif;letter-spacing:.2em;color:var(--dim)}
 .hbtns{display:flex;gap:6px;flex:none}
-.logo{flex:1 1 auto;min-width:0}
+.logo{flex:1 1 auto;min-width:0;display:block;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.logo:active{opacity:.75}
 .ib{width:44px;height:44px;padding:0;border-radius:22px;background:#221816;color:var(--ink);border:1px solid var(--line);font-size:14px;white-space:nowrap}
 .best{font-size:12px;color:var(--dim);text-align:right;margin:-4px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .best:empty{display:none}
@@ -362,7 +362,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 <body>
 <div class="wrap">
 <header>
- <div class="logo" aria-label="CINEMA ROULETTE"><span aria-hidden="true">CINEMA R<span class="wheel"></span>ULETTE</span><small>シネマ・ルーレット</small></div>
+ <a class="logo" id="logo" href="./" aria-label="CINEMA ROULETTE（トップへ戻る）"><span aria-hidden="true">CINEMA R<span class="wheel"></span>ULETTE</span><small>シネマ・ルーレット</small></a>
  <div class="hbtns"><button class="ib" id="snd" aria-label="効果音">🔊</button><button class="ib" id="hib" aria-label="過去作品">🎞</button><button class="ib" id="trb" aria-label="トロフィー">🏆</button></div>
 </header>
 <div class="best" id="best"></div>
@@ -1066,8 +1066,9 @@ const AVC=["linear-gradient(135deg,#ff8a65,#d84315)","linear-gradient(135deg,#64
 const BIOS=["年間150本鑑賞","映画とラーメンが好き","休日は映画館にいます","会社員｜週末シネマ","大学の映画サークル","二児の母｜子どもが寝たら映画","映画館バイト歴3年","洋画好き・字幕派","吹替派です","IMAXに住みたい","SFとホラーが好物","ネタバレしません","アクション映画しか勝たん","サントラ収集家","レイトショー常連","配信より劇場派","パンフレット集めてます","映画の感想を細々と","名画座めぐりが趣味","ミニシアター好き","40代｜映画歴30年","ホラー苦手だけど観る","泣ける映画を探してます","前売り券コレクター"];
 function eventFX(cls,html,ms){overlay("evfx "+cls,`<div>${html}</div>`,ms)}
 async function countMoney(el,v){const n=RM?4:24;for(let k=1;k<=n;k++){el.textContent=fmtUSD(v*(1-Math.pow(1-k/n,3)));SFX.count();await sleep(45)}el.textContent=fmtUSD(v)}
+let EVAL_ON=false;
 async function evaluate(){
- if(S.spinning)return;ac();show("sEval");
+ if(S.spinning)return;EVAL_ON=true;ac();show("sEval");
  $("#loading").hidden=false;$("#res").hidden=true;
  document.querySelectorAll("#res .fade").forEach(e=>e.classList.remove("in"));$("#nr").hidden=true;
  $("#stamp").className="stamp";$("#vAud").innerHTML='<span class="wait">集計中…</span>';$("#vAud").className="v";$("#bCrit").textContent=$("#bAud").textContent="";$("#badges").innerHTML="";
@@ -1124,7 +1125,7 @@ async function evaluate(){
   overlay("ov cultov","",3400);eventFX("cult",`伝説の<br>カルト映画に！<small>酷評をよそに、熱狂的なファンが離さない</small>`,3200);BGM.cult();buzz([150,80,150]);await sleep(RM?400:3300)}
  else $("#cFans").querySelector("h3").textContent="ファンの声";
  record();
- fadeIn("#cPts");await sleep(300);fadeIn("#cRev");await sleep(300);fadeIn("#cFans");await sleep(300);SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");$("#next").hidden=false;fadeIn("#next");
+ fadeIn("#cPts");await sleep(300);fadeIn("#cRev");await sleep(300);fadeIn("#cFans");await sleep(300);EVAL_ON=false;SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");$("#next").hidden=false;fadeIn("#next");
 }
 function boxOffice(v){const d=document.createElement("div");d.className="ov boxo";d.innerHTML='<div><small>全世界興行収入</small><b>$0</b><span>WORLDWIDE BOX OFFICE</span></div>';document.body.appendChild(d);
  const b=d.querySelector("b"),t0=performance.now(),dur=RM?300:2200;const f=n=>{const k=Math.min(1,(n-t0)/dur),x=Math.round(v*(1-Math.pow(1-k,3)));b.textContent="$"+x.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>d.remove(),4600)}
@@ -1355,6 +1356,12 @@ $("#fdetail").addEventListener("click",e=>{const b=e.target.closest(".del");if(!
  ST.history=(ST.history||[]).filter(x=>x.id!==+b.dataset.id);save();openHist()});
 $("#next").addEventListener("click",poster);
 $("#again").addEventListener("click",reset);
+$("#logo").addEventListener("click",e=>{e.preventDefault();$("#modal").hidden=true;
+ const on=id=>!$(id).hidden,done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);
+ if(EVAL_ON||S.spinning)return;
+ if(done&&S.idx>=5){reset();return}
+ if(on("#sCast")){scrollTo({top:0,behavior:RM?"auto":"smooth"});return}
+ show("sCast")});
 reset();
 }
 </script>
