@@ -1787,10 +1787,9 @@ $("#bkLoad").addEventListener("click",async()=>{const v=$("#bkIn").value.trim();
 const B_EXCL=["ロマンティック・コメディ","ラブストーリー"];
 const B_ROUND=["ジャンル","監督","主演","助演","悪役"];
 const B_COL=["#e8c165","#ff7a59","#6fc3ff"];
-const B_PRE=["ペンギン","オウル","ドルフィン","パンダ","コアラ","ラビット","ホエール","ペリカン","フラミンゴ","ビーバー","ペガサス","ハミングバード","カメレオン","アルパカ","ハリネズミ","カワウソ","シロクマ","クジャク","ツバメ","オルカ","ムース","ヤマネコ","カピバラ","アホウドリ"];
-const B_SUF=["・ピクチャーズ","・スタジオ","・フィルムズ"];
+const B_STUDIOS=[["グランドクレスト","グランドクレスト・ピクチャーズ"],["シルバーゲート","シルバーゲート・スタジオ"],["クラウンヴェール","クラウンヴェール・ピクチャーズ"],["ベルモント","ベルモント・ピクチャーズ"],["オークハースト","オークハースト・スタジオ"],["アイアンクレスト","アイアンクレスト・フィルムズ"],["ヘイウッド","ヘイウッド・ブラザーズ"],["メリディアン","メリディアン・フィルムズ"],["ペンブルック","ペンブルック・ピクチャーズ"],["ステラヴィスタ","ステラヴィスタ・スタジオ"],["エヴァーグレイド","エヴァーグレイド・ピクチャーズ"],["ロイヤルオーク","ロイヤルオーク・フィルムズ"],["サンクレスト","サンクレスト・スタジオ"],["ハートウェル","ハートウェル・ブラザーズ"],["マーロウ＆ケイン","マーロウ＆ケイン・ピクチャーズ"],["ウィンザー","ウィンザー・ピクチャーズ"],["グレンデール","グレンデール・ピクチャーズ"],["ハイタワー","ハイタワー・フィルムズ"],["セレスティア","セレスティア・ピクチャーズ"],["アッシュフォード","アッシュフォード・エンタテインメント"],["カーライル","カーライル・ブラザーズ"],["ゴールドフィールド","ゴールドフィールド・ピクチャーズ"],["ノーブルハウス","ノーブルハウス・フィルムズ"],["ブライトウォーター","ブライトウォーター・スタジオ"]];
 const B_SHUF=a=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
-function bNames(){const p=B_SHUF(B_PRE).slice(0,3);return p.map(x=>({pre:x,name:x+rnd(B_SUF)}))}
+function bNames(){return B_SHUF(B_STUDIOS).slice(0,3).map(([pre,name])=>({pre,name}))}
 let B=null;
 const bS=i=>B.st[i];
 const bShort=st=>st.ai?st.pre:"あなた";
@@ -1986,7 +1985,7 @@ function bFinalStatic(){const R=B.rank,w=R[0],ws=bS(w);
  $("#bMain").innerHTML=`<div class="bround"><small>FINAL RESULTS</small><h2>最終結果発表</h2></div><div id="bPl">${[0,1,2].map(pl=>bPlaceHTML(R[pl],pl)).join("")}</div><div id="bWin"></div><div id="bRk"></div><div class="bctl" id="bEnd"><div class="share"><button class="xbtn" id="bX"><b>𝕏</b> で結果をポスト</button></div><button class="go" id="bAgain">🎬 もう一度対戦する</button><button class="sub" id="bQuit2">モード選択へ戻る</button></div>`;
  const saved=B._rk;$("#bWin").innerHTML=B._win;$("#bRk").innerHTML=saved}
 $("#sBattle").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
- if(t.id==="bReroll"){const used=new Set(B.st.map(s=>s.pre));let x;do{x=rnd(B_PRE)}while(used.has(x));B.st[0].pre=x;B.st[0].name=x+rnd(B_SUF);SFX.tick();bIntro();return}
+ if(t.id==="bReroll"){const used=new Set(B.st.map(s=>s.pre));let x;do{x=rnd(B_STUDIOS)}while(used.has(x[0]));B.st[0].pre=x[0];B.st[0].name=x[1];SFX.tick();bIntro();return}
  if(t.id==="bStart")return bStart();
  if(t.id==="bGo")return bSpin();
  if(t.id==="bNext")return bNext();
