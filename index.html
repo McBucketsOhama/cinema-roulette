@@ -1506,10 +1506,12 @@ let SHARE_F=null;const SITE="https://cinema-roulette.com/";
 const xw=t=>[...t].reduce((n,c)=>n+(c.codePointAt(0)>0x10FF?2:1),0);
 function shareBadges(f){const b=[],se=f.se;if(se){if(se.bestPic)b.push("🏆作品賞受賞");else if(se.wins)b.push(`🏆アカデミー賞${se.wins}部門受賞`);else if(se.noms)b.push(`🎖アカデミー賞${se.noms}部門ノミネート`);
  const ht=hitTier(se);if(ht)b.push("💰"+ht);if(se.razzie&&se.razzie.length)b.push("🍅ラジー賞受賞");if(se.cult)b.push("🌙カルト映画化")}return b.slice(0,2)}
-function shareText(f){const [gn,d,l]=f.picks,b=shareBadges(f);
- const head=`🎬 映画『${f.j.title}』を撮りました！`,sc=`批評家${f.c.toFixed(1)}／観客${f.a.toFixed(1)}【${f.rk.r}ランク・${f.rk.name}】`,tail="#シネマルーレット";
- const build=(cast,bd)=>[head,`監督：${d.n}`+(cast?`／主演：${l.n}`:""),sc,bd&&b.length?b.join(" "):"",tail].filter(Boolean).join("\n");
- for(const [c,bd] of [[1,1],[0,1],[0,0]]){const t=build(c,bd);if(xw(t)+24<=278)return t}return build(0,0)}
+function shareText(f){const [gn,d,l]=f.picks,se=f.se||{},r=f.rk.r,ht=hitTier(f.se),bz=bizTier(f.se),q=f.j.poster_quote;
+ const res=se.bestPic?"アカデミー作品賞を受賞！🏆":se.wins?`アカデミー賞${se.wins}部門を受賞！🏆`:se.razzie&&se.razzie.length?"ラジー賞を受賞…🍅":(ht==="歴史的ヒット"||ht==="メガヒット")?`興収${fmtUSD(se.gross)}の${ht}に！💰`:se.event==="phenom"?"社会現象に！🔥":se.noms?`アカデミー賞${se.noms}部門にノミネート！🎖`:se.cult?"まさかのカルト映画に🌙":ht?`${ht}に！💰`:bz&&bz.t==="大コケ"?"まさかの大コケ…💸":({S:"批評家絶賛の傑作に！✨",A:"ヒット作に！🎉",B:"なかなかの良作に🎬",C:"可もなく不可もない凡作に😌",D:"深夜に光るB級映画に🍿",F:"伝説の失敗作に…🫠"})[r];
+ const sr=f.ser||(f.entry&&f.entry.ser),pre=sr&&sr.reboot?"リブート版":sr&&sr.part>1?(sr.part===3?"シリーズ完結編":"シリーズ第2作"):"";
+ const cta=r==="F"||r==="D"?"あなたはもっといい映画を撮れる？👇":rnd(["あなたなら何を撮る？👇","ルーレットで映画を撮ってみて👇","あなたも監督になってみて👇"]);
+ const build=(o)=>[`🎬 ${d.n}監督`+(o.cast?`×${l.n}主演`:"")+`の${gn.n}`,`${pre}『${f.j.title}』を撮ったら、${res}`,`批評家${f.c.toFixed(1)}／観客${f.a.toFixed(1)}`+(o.rk?`【${r}ランク】`:""),o.q&&q?`「${q}」`:"",o.cta?cta:"","#シネマルーレット"].filter(Boolean).join("\n");
+ for(const o of [{cast:1,rk:1,q:1,cta:1},{cast:1,rk:1,cta:1},{cast:1,rk:1},{cast:0,rk:1,cta:1},{cast:0,rk:1},{cast:0,rk:0}]){const t=build(o);if(xw(t)+24<=278)return t}return build({})}
 function postX(f){if(!f)return;window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText(f))+"&url="+encodeURIComponent(SITE),"_blank","noopener")}
 const RKC={S:"#ffd76a",A:"#ff9b54",B:"#7fd3ff",C:"#c7bba4",D:"#b58cff",F:"#ff4d5e"},SCC={good:"#62d68a",mid:"#f2c14e",bad:"#ef5b5b"};
 async function shareCard(f){try{await Promise.all(['800 60px "Shippori Mincho B1"','40px "Bebas Neue"'].map(x=>document.fonts.load(x)))}catch(e){}
