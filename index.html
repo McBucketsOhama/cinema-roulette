@@ -375,6 +375,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 @media (prefers-reduced-motion:reduce){.wheel,.board,.combo,.nr,.reel,.rt.on,.row.hot2 .win,.row.hot3 .win,.cband{animation:none}}
 .sf{margin-top:32px;padding:18px 0 8px;border-top:1px solid #3a2a1c;text-align:center}.sf-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 auto}@media(min-width:560px){.sf-nav{grid-template-columns:repeat(3,1fr)}}.sf-nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid #3a2a1c;border-radius:10px;background:#17100f;color:#d8ccb4;font-size:13px;font-weight:700;text-decoration:none;line-height:1.3;white-space:normal}.sf-nav a:active{border-color:#e8c165}.sf-nav a.wide{grid-column:1/-1}.sf-nav a[aria-current]{border-color:#e8c16599;color:#e8c165;background:#221812}.sf-copy{margin-top:14px;font-size:12px;color:#b9a98a;letter-spacing:.05em}
 .seqbar{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#2a1a40,#1a1030);border:1px solid #8a6bd8;color:#e9dcff;font-size:13px;line-height:1.5;text-align:center}.seqbar b{color:#fff;font-size:14px}.seqbar small{display:block;color:#c9b8f0;font-size:12px;margin-top:2px}
+.seqbar small.rb{color:#ffd76a;font-weight:700}
 .kp{position:absolute;right:0;top:50%;transform:translateY(-50%);width:60px;height:44px;z-index:3;font:800 12px/1 inherit;white-space:nowrap;letter-spacing:-.02em;padding:0;border-radius:10px;border:1px solid #8a6bd8;background:#2a1a40;color:#e9dcff}.kp.chg{background:#8a6bd8;color:#fff;border-color:#c9b8f0}
 .seqgo.locked{opacity:.55;font-size:12px!important;font-weight:700;filter:grayscale(.4)}
 .seqgo{width:100%;min-height:52px;margin-top:10px;border-color:#8a6bd8!important;background:linear-gradient(180deg,#3a2560,#21143a)!important;color:#f1e8ff!important;font-weight:800}
@@ -755,7 +756,7 @@ function seqState(f){if(!f||!f.picks)return"none";const sr=serOf(f);if(sr.part>=
 const canSequel=f=>seqState(f)==="ok";
 const SEQ_LOCK="🔒 続編はヒット作・アカデミー賞ノミネート作品だけ撮れます";
 function setRow(i,p){const st=$("#r"+i).querySelector(".strip");st.innerHTML=p?`<div class="it q"><span>?</span></div><div class="it hit"><span>${esc(p.n).replace(/([・＆])/g,"$1<wbr>")}</span></div><div class="it q"><span>?</span></div>`:'<div class="it q"><span>?</span></div><div class="it q"><span>?</span></div><div class="it q"><span>?</span></div>';place(st,1);if(p)fitAll(st)}
-function seqBarHTML(){const q=S.seq;return `<b>🎞 シリーズ第${q.part}作</b> ・ 『${esc(q.prevTitle)}』の${q.part===3?"完結編":"続編"}${q.locked?"":"<small>ジャンルは固定。「続投／チェンジ」を選んで撮影開始。チェンジした枠だけルーレットで決め直します</small>"}`}
+function seqBarHTML(){const q=S.seq;return `<b>🎞 シリーズ第${q.part}作</b> ・ 『${esc(q.prevTitle)}』の${q.part===3?"完結編":"続編"}${q.locked?"":(S.keep&&S.keep.slice(1).every(k=>!k)?"<small class=\"rb\">🔄 4枠すべてチェンジ中：リブートとして撮影します（ルーレットで前作と同じ人が当たった場合は続編になります）</small>":"<small>ジャンルは固定。「続投／チェンジ」を選んで撮影開始。チェンジした枠だけルーレットで決め直します。<br>💡 監督・主演・助演・悪役の4枠すべてをチェンジするとリブートになります</small>")}`}
 function startSequel(f){if(!canSequel(f))return;reset();const sr=serOf(f);
  const root=[...(ST.history||[]),...(ST.hall||[])].find(h=>h.id===sr.id)||f;
  S.seq={sid:sr.id,rootSyn:root.j&&root.j.synT,world:worldOf(f.picks[0].n,root.j&&root.j.synT),part:sr.part+1,base:sr.base,prevId:f.id,prevTitle:f.j.title,prevGross:(f.se&&f.se.gross)||0,prevAvg:f.avg,prevPicks:f.picks.map(p=>p.n),locked:false};
@@ -765,7 +766,7 @@ function startSequel(f){if(!canSequel(f))return;reset();const sr=serOf(f);
  S.idx=5;$("#seqBar").innerHTML=seqBarHTML();$("#seqBar").hidden=false;SFX.chime();ui()}
 function seqToggle(i){if(!S.seq||S.seq.locked||S.spinning)return;S.keep[i]=!S.keep[i];
  const o=SLOTS[i].pool.find(p=>p.n===S.seq.prevPicks[i]);if(S.keep[i]&&!o){S.keep[i]=false;return}
- S.picks[i]=S.keep[i]?o:null;setRow(i,S.picks[i]);const b=$("#r"+i).querySelector(".kp");b.classList.toggle("chg",!S.keep[i]);b.textContent=S.keep[i]?"続投":"チェンジ";SFX.tick();ui()}
+ S.picks[i]=S.keep[i]?o:null;setRow(i,S.picks[i]);const b=$("#r"+i).querySelector(".kp");b.classList.toggle("chg",!S.keep[i]);b.textContent=S.keep[i]?"続投":"チェンジ";$("#seqBar").innerHTML=seqBarHTML();SFX.tick();ui()}
 function seqLock(){S.seq.locked=true;rowsEl.querySelectorAll(".kp").forEach(b=>b.remove());$("#seqBar").innerHTML=seqBarHTML();
  S.specials=[];updSpecials(150);S.idx=nextEmpty(0);ui();if(S.idx<5)spin(S.idx,false)}
 function seqTitle(b,e,part,g,reboot){
