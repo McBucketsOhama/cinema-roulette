@@ -207,6 +207,26 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .after{margin-top:18px;display:grid;gap:10px}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:10px}#fdetail .share{margin-bottom:14px}
 .xbtn{min-height:52px;border-radius:12px;background:#000;color:#fff;border:1px solid #555;font-weight:700;font-size:15px}.xbtn b{font-size:19px;margin-right:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:#1a1210;border:1px solid var(--line);border-radius:14px;padding:4px}
+.tab{min-height:42px;border-radius:10px;background:transparent;color:var(--dim);font-weight:700;font-size:15px}.tab.on{background:var(--gold);color:#1a1207}
+.rsec{margin:0 0 22px}.rsec>h3{margin:0 0 4px;font:800 19px "Shippori Mincho B1",serif;color:var(--gold)}.rsec>p.note{margin:0 0 10px;text-align:left}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.rchip{min-height:34px;padding:0 12px;border-radius:17px;background:#221816;color:var(--dim);border:1px solid var(--line);font-size:13px}.rchip.on{background:#3a2a0c;color:var(--gold);border-color:var(--gold)}
+.rrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px;width:100%;text-align:left;color:var(--ink)}
+.rrow .no{font:22px/1 "Bebas Neue";text-align:center;color:var(--dim)}.rrow .no.m{font-size:22px}
+.rrow b{display:block;font:800 15px/1.35 "Shippori Mincho B1",serif;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow small{display:block;font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rrow em{font:normal 22px/1 "Bebas Neue";letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+.rrow.gone{opacity:.75}.rrow.gone small:last-child::after{content:" ・ 一覧から削除済み"}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bcard{padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left;color:var(--ink);min-width:0}
+.bcard span{display:block;font-size:11px;color:var(--dim);font-weight:700}.bcard em{display:block;font:normal 26px/1.1 "Bebas Neue";color:var(--gold);margin:2px 0}
+.bcard b{display:block;font:800 13px/1.35 "Shippori Mincho B1",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bcard.none em{color:#5a4a3a}
+.sprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+.sprow b{font:17px/1.1 "Bebas Neue";letter-spacing:.08em;color:#fff}.sprow em{font:normal 20px/1 "Bebas Neue";color:var(--gold);text-align:right}
+.sprow small{grid-column:1/-1;font-size:11px;color:var(--dim)}.sprow.lock b,.sprow.lock em{color:#5a4a3a}
+.prog{height:8px;border-radius:4px;background:#2a1d14;overflow:hidden;margin:6px 0 10px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#b8892d,#ffe6a0)}
+details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}details.zk summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:14px}
+.zl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13px}.zl li.no{color:#5a4a3a}.zl li.ok::before{content:"✓ ";color:#62d68a;font-weight:800}
 .hhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .hhead h2{margin:0;font:800 26px "Shippori Mincho B1",serif;color:var(--gold)}
 .sorts{display:flex;gap:6px}
@@ -389,9 +409,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 </section>
 
 <section id="sHist" hidden>
+ <div class="tabs"><button class="tab on" data-tab="films">🎞 作品一覧</button><button class="tab" data-tab="recs">🏅 記録</button></div>
+ <div id="hfilms">
  <div class="hhead"><h2>過去作品</h2><div class="sorts"><button class="chip on" data-sort="new">新しい順</button><button class="chip" data-sort="score">高得点順</button></div></div>
  <div id="hall"></div>
  <div id="hlist" class="hlist"></div>
+ </div>
+ <div id="hrecs" hidden></div>
  <div class="after"><button class="go" id="hback">ゲームに戻る</button></div>
 </section>
 
@@ -1152,10 +1176,56 @@ const TROPHIES=[
  {id:"noret",ic:"🎯",n:"一発撮り",d:"リテイクなしでAランク以上"},
  {id:"ten",ic:"🎞️",n:"10本の巨匠",d:"10本撮影した"},
  {id:"low",ic:"🕳️",n:"底なし沼",d:"総合2.0以下を記録"}];
+/* records */
+const SPNAME={duo:"GOLDEN DUO",academy:"ACADEMY DUO",reunion:"THE REUNION",trio:"PERFECT TRIO",troupe:"DIRECTOR'S TROUPE",masters:"GENRE MASTERS",squad:"GENRE SQUAD",against:"AGAINST TYPE",villain:"ICONIC VILLAIN",stealer:"SCENE STEALER",oscargenre:"ACADEMY GENRE",legends:"CINEMA LEGENDS"};
+const SPJP={duo:"黄金コンビ",academy:"アカデミー賞受賞コンビ",reunion:"再共演",trio:"完璧な3人",troupe:"監督ファミリー",masters:"ジャンルの達人",squad:"得意ジャンルの俳優がそろう",against:"意外な配役",villain:"名悪役",stealer:"名脇役",oscargenre:"受賞ジャンル",legends:"伝説の集結"};
+const pk=(a,b)=>[a,b].sort().join("|");
+const ALLDUO=[...new Map(COMBOS.map(([a,b])=>[pk(a,b),[a,b]])).values()];
+const ROSTER=new Set([...DIRECTORS,...ACTORS].map(p=>p.n));
+const ALLAC=[...OSCARPAIR].filter(k=>{const [a,b]=k.split("|");return ROSTER.has(a)&&ROSTER.has(b)});
+const sumOf=f=>({id:f.id,t:f.j.title,avg:f.avg,c:f.c,a:f.a,r:f.rk.r,k:f.rk.kind||"",g:f.picks[0].n,d:f.picks[1].n,date:f.date,gross:f.se?f.se.gross:0,budget:f.se?f.se.budget:0,wins:f.se?f.se.wins||0:0,noms:f.se?f.se.noms||0:0,bp:!!(f.se&&f.se.bestPic)});
+function recAdd(f){const R=ST.rec,m=sumOf(f);R.n++;
+ const top=(key,val)=>{R.top[key]=[...(R.top[key]||[]),m].sort((x,y)=>val(y)-val(x)||x.id-y.id).slice(0,10)};
+ top("avg",x=>x.avg);top("c",x=>x.c);top("a",x=>x.a);top("gross",x=>x.gross);
+ const best=(key,val)=>{if(val(m)>0&&(!R.best[key]||val(m)>val(R.best[key])))R.best[key]=m};
+ best("budget",x=>x.budget);best("loss",x=>x.budget-x.gross);best("wins",x=>x.wins);best("noms",x=>x.noms);
+ if(m.bp)R.bp=[m,...(R.bp||[])].slice(0,20),R.bpN=(R.bpN||0)+1;
+ (f.sp||[]).forEach(x=>{R.sp[x.type]=(R.sp[x.type]||0)+1;if(!R.spFirst[x.type])R.spFirst[x.type]={t:m.t,date:m.date};
+  if(x.type==="duo"&&!R.duo.includes(pk(x.a,x.b)))R.duo.push(pk(x.a,x.b));if(x.type==="academy"&&!R.ac.includes(pk(x.a,x.b)))R.ac.push(pk(x.a,x.b))})}
+function recInit(){if(ST.rec&&ST.rec.v===1)return;ST.rec={v:1,n:0,top:{},best:{},sp:{},spFirst:{},duo:[],ac:[],bp:[],bpN:0};
+ const seen=new Map();[...(ST.history||[]),...(ST.hall||[])].forEach(f=>seen.set(f.id,f));[...seen.values()].sort((a,b)=>a.id-b.id).forEach(recAdd);save()}
+recInit();
+let rsort="avg";
+function openRecs(){const R=ST.rec,ids=new Set([...(ST.history||[]),...(ST.hall||[])].map(f=>f.id));
+ const row=(m,i,val)=>`<button class="rrow${ids.has(m.id)?"":" gone"}" data-id="${m.id}"><span class="no${i<3?" m":""}">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span><b>${esc(m.t)}</b><small>${esc(m.g)} ・ 監督 ${esc(m.d)}</small><small>${m.r}ランク ・ ${fmtDate(m.date)}</small></span><em>${val}</em></button>`;
+ const RS={avg:["総合",x=>x.avg.toFixed(1)],c:["批評家",x=>x.c.toFixed(1)],a:["観客",x=>x.a.toFixed(1)]};
+ const rk=(R.top[rsort]||[]);
+ const bc=(lab,m,val)=>m?`<button class="bcard" data-id="${m.id}"><span>${lab}</span><em>${val}</em><b>${esc(m.t)}</b></button>`:`<div class="bcard none"><span>${lab}</span><em>―</em><b>まだ記録なし</b></div>`;
+ const T=R.top;
+ const spRows=Object.keys(SPNAME).map(k=>{const n=R.sp[k]||0,f=R.spFirst[k];return `<div class="sprow${n?"":" lock"}"><b>${SPNAME[k]}</b><em>${n?n+"回":"未達成"}</em><small>${SPJP[k]}${f?` ・ 初達成『${esc(f.t)}』（${fmtDate(f.date)}）`:""}</small></div>`}).join("");
+ const zk=(title,all,got,names)=>{const pct=all.length?Math.round(100*got.length/all.length):0;
+  return `<div class="rsec"><h3>${title}</h3><p class="note">発見 ${got.length} / ${all.length}組</p><div class="prog"><i style="width:${pct}%"></i></div>
+  <details class="zk"><summary>一覧を見る</summary><ul class="zl">${names.filter(([k])=>got.includes(k)).map(([k,a,b])=>`<li class="ok">${esc(a)} × ${esc(b)}</li>`).join("")}${all.length>got.length?`<li class="no">？？？ × ？？？ …あと${all.length-got.length}組</li>`:""}</ul></details></div>`};
+ const duoNames=ALLDUO.map(([a,b])=>[pk(a,b),a,b]).sort((x,y)=>(R.duo.includes(y[0])?1:0)-(R.duo.includes(x[0])?1:0));
+ const acNames=ALLAC.map(k=>{const [a,b]=k.split("|");return [k,a,b]}).sort((x,y)=>(R.ac.includes(y[0])?1:0)-(R.ac.includes(x[0])?1:0));
+ $("#hrecs").innerHTML=R.n?`
+ <div class="rsec"><h3>作品ランキング</h3><p class="note">これまでに撮った ${R.n}本 の中のTOP10</p>
+  <div class="rchips">${Object.entries(RS).map(([k,v])=>`<button class="rchip${k===rsort?" on":""}" data-rs="${k}">${v[0]}スコア</button>`).join("")}</div>
+  ${rk.map((m,i)=>row(m,i,RS[rsort][1](m))).join("")}</div>
+ <div class="rsec"><h3>興行収入ランキング</h3><p class="note">全世界興行収入のTOP10</p>${(T.gross||[]).filter(m=>m.gross>0).map((m,i)=>row(m,i,fmtUSD(m.gross))).join("")}
+  <div class="bgrid" style="margin-top:8px">${bc("最大の製作費",R.best.budget,R.best.budget?fmtUSD(R.best.budget.budget):"")}${bc("最大の赤字",R.best.loss,R.best.loss?"−"+fmtUSD(R.best.loss.budget-R.best.loss.gross):"")}</div></div>
+ <div class="rsec"><h3>最高評価作品</h3><div class="bgrid">
+  ${bc("批評家スコア最高",(T.c||[])[0],(T.c||[])[0]?(T.c[0].c).toFixed(1):"")}${bc("観客スコア最高",(T.a||[])[0],(T.a||[])[0]?(T.a[0].a).toFixed(1):"")}
+  ${bc("アカデミー賞 最多受賞",R.best.wins,R.best.wins?R.best.wins.wins+"部門":"")}${bc("アカデミー賞 最多ノミネート",R.best.noms,R.best.noms?R.best.noms.noms+"部門":"")}</div>
+  <h3 style="margin:14px 0 6px;font:800 16px 'Shippori Mincho B1',serif;color:var(--gold)">🏆 作品賞受賞作（${R.bpN||0}本）</h3>${(R.bp||[]).length?R.bp.map((m,i)=>row(m,99,m.avg.toFixed(1))).join("").replace(/<span class="no">100<\/span>/g,'<span class="no">🏆</span>'):'<p class="note" style="text-align:left">まだありません</p>'}</div>
+ <div class="rsec"><h3>特別な組み合わせの達成記録</h3><p class="note">達成 ${Object.keys(SPNAME).filter(k=>R.sp[k]).length} / ${Object.keys(SPNAME).length}種類</p>${spRows}</div>
+ ${zk("ゴールデンデュオ図鑑",ALLDUO.map(([a,b])=>pk(a,b)),R.duo,duoNames)}
+ ${zk("アカデミー賞受賞コンビ図鑑",ALLAC,R.ac,acNames)}`:'<p class="note">まだ記録がありません。1本撮ると、ここに記録されます。</p>'}
+function setTab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("#hfilms").hidden=t!=="films";$("#hrecs").hidden=t!=="recs";if(t==="recs")openRecs()}
 function record(){
  const f=FILM;ST.films++;if(f.rk.r==="F")ST.fcount++;
  const entry={id:Date.now(),date:new Date().toISOString(),j:f.j,c:f.c,a:f.a,avg:f.avg,rk:f.rk,bd:f.bd,se:f.se,sp:f.sp,picks:f.picks.map(p=>({n:p.n,t:p.t||0})),combos:f.combos};
- ST.history=[entry,...(ST.history||[])].slice(0,300);
+ ST.history=[entry,...(ST.history||[])].slice(0,300);recAdd(entry);
  const prevHall=(ST.hall||[]).map(x=>x.id);
  ST.hall=[...(ST.hall||[]),entry].sort((x,y)=>y.avg-x.avg||x.id-y.id).slice(0,3);
  const place3=ST.hall.findIndex(x=>x.id===entry.id);
@@ -1246,7 +1316,7 @@ $("#fdetail").addEventListener("click",e=>{const b=e.target.closest("[data-sh]")
 let hsort="new";
 const fmtDate=iso=>{try{const d=new Date(iso);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}catch(e){return ""}};
 const itemHTML=(f,medal)=>`<button class="hitem${medal?" hof":""}" data-id="${f.id}"><span class="hst r${f.rk.r}${f.rk.kind==="hit"?" hit":""}">${medal||f.rk.r}</span><span class="hmain"><b>${esc(f.j.title)}</b><small>${esc(f.picks[0].n)} ・ 監督 ${esc(f.picks[1].n)}</small><small>${esc(f.picks[2].n)} / ${esc(f.picks[3].n)} / ${esc(f.picks[4].n)}</small></span><span class="hsc"><em class="${colorOf(f.c)}">${f.c.toFixed(1)}</em><em class="${colorOf(f.a)}">${f.a.toFixed(1)}</em><small>${medal?f.rk.r+"ランク・総合"+f.avg.toFixed(1):fmtDate(f.date)}</small></span></button>`;
-function openHist(){const H=ST.history||[],hall=ST.hall||[];
+function openHist(){const H=ST.history||[],hall=ST.hall||[];setTab("films");
  $("#hall").innerHTML=hall.length?`<div class="hallbox"><h3>🏆 ベスト3（自動保存）</h3><div class="hlist">${hall.map((f,i)=>itemHTML(f,["🥇","🥈","🥉"][i])).join("")}</div></div><h3 class="allh">すべての作品</h3>`:"";
  const list=[...H].sort(hsort==="score"?(a,b)=>b.avg-a.avg:(a,b)=>b.id-a.id);
  $("#hlist").innerHTML=list.length?list.map(f=>itemHTML(f)).join(""):'<p class="note">まだ作品がありません。1本撮ると、ここに記録されます。</p>';
@@ -1270,7 +1340,10 @@ function openFilm(id){const f=(ST.history||[]).find(x=>x.id===id)||(ST.hall||[])
 $("#hib").addEventListener("click",openHist);$("#hib2").addEventListener("click",openHist);
 $("#hback").addEventListener("click",()=>{S.idx>=5&&FILM?show("sPoster"):show("sCast")});
 $("#fback").addEventListener("click",openHist);$("#fback2").addEventListener("click",openHist);
-document.querySelector("#sHist").addEventListener("click",e=>{const b=e.target.closest(".hitem");if(b)openFilm(+b.dataset.id)});
+document.querySelector("#sHist").addEventListener("click",e=>{const b=e.target.closest(".hitem");if(b)openFilm(+b.dataset.id);
+ const t=e.target.closest(".tab");if(t)setTab(t.dataset.tab);
+ const rc=e.target.closest(".rchip");if(rc){rsort=rc.dataset.rs;openRecs()}
+ const rr=e.target.closest(".rrow,.bcard[data-id]");if(rr){const id=+rr.dataset.id;if([...(ST.history||[]),...(ST.hall||[])].some(f=>f.id===id))openFilm(id);else toast("この作品は一覧から削除済みです","記録だけが残っています")}});
 document.querySelector(".sorts").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){hsort=c.dataset.sort;openHist()}});
 let delAsk=0;
 $("#fdetail").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;
