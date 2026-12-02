@@ -138,7 +138,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .note{font-size:13px;color:var(--dim);text-align:center}
 /* eval */
 [hidden]{display:none!important}
-.screening{text-align:center;padding:48px 0}
+.screening{text-align:center;padding:24px 0;min-height:calc(100svh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center}.screening[hidden]{display:none}.screening .ns{font:clamp(22px,7vw,30px)/1 "Bebas Neue";letter-spacing:.35em;color:#ffffffb0;margin:0 0 18px;padding-left:.35em}.screening .reel{width:clamp(150px,46vw,200px);height:clamp(150px,46vw,200px);border-width:8px;margin:0 auto 24px;background:radial-gradient(circle,#1a1210 0 20%,var(--gold2) 21% 26%,transparent 27%);box-shadow:0 0 50px #e8c16533}.screening .reel i{width:24%;height:24%;left:38%;top:38%}.screening p{font-size:clamp(26px,8vw,34px)!important;margin:0 0 8px}.screening .note{font-size:15px}
 .reel{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;border:6px solid var(--gold2);position:relative;animation:spin 1s linear infinite;background:radial-gradient(circle,#1a1210 0 14px,var(--gold2) 15px 19px,transparent 20px)}
 .reel i{position:absolute;width:26px;height:26px;border-radius:50%;background:#000;left:41px;top:41px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -395,7 +395,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 </section>
 
 <section id="sEval" hidden>
- <div class="screening" id="loading"><div class="reel"><i></i></div><p>試写会中…</p><div class="note">批評家と観客が鑑賞しています</div></div>
+ <div class="screening" id="loading"><div class="ns">NOW SCREENING</div><div class="reel"><i></i></div><p>試写会中…</p><div class="note">批評家と観客が鑑賞しています</div></div>
  <div class="res" id="res" hidden>
   <div class="card fade" id="cTitle"><h2 class="ttl" id="rTitle"></h2><div class="orig" id="rOrig"></div><p class="tagl" id="rTag"></p><p class="syn" id="rSyn"></p></div>
   <div class="scores">
