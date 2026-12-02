@@ -7,11 +7,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0c0809">
-<meta name="description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。">
+<meta name="description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="シネマ・ルーレット">
 <meta property="og:title" content="シネマ・ルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
-<meta property="og:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。">
+<meta property="og:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta property="og:url" content="https://cinema-roulette.com/">
 <meta property="og:image" content="https://cinema-roulette.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="シネマ・ルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
-<meta name="twitter:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。">
+<meta name="twitter:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta name="twitter:image" content="https://cinema-roulette.com/og-image.jpg">
 <link rel="canonical" href="https://cinema-roulette.com/">
 <meta name="google-site-verification" content="b7TyxLxc6DqHzza8NvKKk0PjFpNpzJARvZYdrgrzNR4">
@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer;border:0}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{max-width:600px;margin:0 auto;padding:10px max(4vw,12px) 40px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 8px}
-.logo{font-family:"Bebas Neue",sans-serif;font-size:clamp(18px,5vw,40px);white-space:nowrap;overflow:hidden;line-height:1;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 18px #e8c16555}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:clamp(18px,5vw,34px);white-space:nowrap;overflow:hidden;line-height:1;letter-spacing:.04em;color:var(--gold);text-shadow:0 0 18px #e8c16555}
 .wheel{display:inline-block;width:.62em;height:.62em;margin:0 .03em;vertical-align:-.04em;border-radius:50%;position:relative;
  background:radial-gradient(circle,#ffe39a 0 12%,#8a6421 13% 17%,#1a1207 18% 30%,transparent 31%),conic-gradient(#1f8a4c 0 20deg,transparent 20deg),repeating-conic-gradient(from 20deg,#c0122c 0 20deg,#141010 20deg 40deg);
  box-shadow:0 0 0 .055em var(--gold),0 0 0 .085em #5a4317,0 0 12px #e8c16566;animation:wheel 7s linear infinite}
@@ -391,6 +391,150 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .seqgo{width:100%;min-height:52px;margin-top:10px;border-color:#8a6bd8!important;background:linear-gradient(180deg,#3a2560,#21143a)!important;color:#f1e8ff!important;font-weight:800}
 .combo.sp-seqall,.combo.sp-seqlead,.combo.sp-reboot{background:linear-gradient(100deg,#2a1a40,#d9c8ff 45%,#6b4fb8 55%,#d9c8ff);background-size:250% 100%;color:#1a1030}
 .evfx.sp.seqall div,.evfx.sp.seqlead div,.evfx.sp.reboot div{color:#e9dcff;text-shadow:0 0 28px #8a6bd8,0 0 60px #2a1a40,0 4px 0 #000}
+/*BATTLE-CSS*/
+/* ===== 対戦モード ===== */
+#sBattle .bhead,#sBattle .bround{text-align:center;margin:4px 0 12px}
+.bhead small,.bround small{font:15px "Bebas Neue";letter-spacing:.3em;color:var(--gold)}
+.bhead h2,.bround h2{font:800 26px "Shippori Mincho B1",serif;margin:2px 0 6px;color:#fff;text-shadow:0 0 18px #e8c16566}
+.bhead p{font-size:13px;line-height:1.7;color:var(--dim);margin:0}
+.bvs{display:grid;gap:6px;margin:14px 0}
+.bvsx{text-align:center;font:22px "Bebas Neue";letter-spacing:.2em;color:var(--gold2);line-height:1}
+.bstc.me{padding-right:58px}
+.bstc{position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 22%,#140d0c),#140d0c 70%);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--c) 18%,transparent)}
+.bic{font-size:30px;width:44px;text-align:center;flex:none}
+.bsti{display:grid;gap:2px;min-width:0}
+.bsti b{font:800 17px/1.3 "Shippori Mincho B1",serif;color:#fff;word-break:keep-all}
+.bsti small{font-size:11.5px;line-height:1.5;color:var(--dim)}
+.btyp{font-size:11px;font-weight:800;color:var(--c);letter-spacing:.05em}
+.brr{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:10px;background:#0006;border:1px solid var(--gold2);font-size:18px}
+.brule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:var(--dim)}
+.brule b{color:var(--gold);font-size:13px}.brule ul{margin:6px 0 0;padding-left:1.2em;line-height:1.7}
+.border{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:10px;flex-wrap:nowrap}
+.bo{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;padding:6px 7px;border-radius:10px;border:1px solid #3a2a1c;background:#140d0c;opacity:.65;transition:.25s}
+.bo span{flex:none;width:18px;height:18px;border-radius:50%;background:var(--c);color:#140d0c;font:800 11px/18px sans-serif;text-align:center}
+.bo b{font-size:10.5px;line-height:1.2;color:#fff;overflow-wrap:anywhere;min-width:0}
+.bo i{margin-left:auto;flex:none;font-style:normal;font-size:11px;color:var(--c)}
+.bo.cur{opacity:1;border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent);transform:translateY(-2px)}
+.bo.dn{opacity:.85}
+.boa{color:var(--gold2);font-size:14px;flex:none}
+.bboard{position:relative;padding:8px;border-radius:14px;background:radial-gradient(circle,#ffe7a3 0 2.6px,#ffcf5a66 3.4px,transparent 4.5px) 0 0/20px 20px,#3b2a10;animation:chase 1.2s steps(2) infinite;box-shadow:0 0 0 2px var(--gold2),0 16px 40px #0008}
+.binner{background:linear-gradient(#120c0b,#0e0909);border-radius:6px;padding:6px;border:1px solid #000;display:grid;gap:6px}
+.bc{--ih:66px;position:relative;height:var(--ih);border-radius:8px;overflow:hidden;background:#060404;border:1px solid #2b1f18;transition:.25s}
+.bc .bwin{position:absolute;inset:0;overflow:hidden}
+.bc .bwin::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 10px -8px #000,inset 0 -10px 10px -8px #000;pointer-events:none}
+.bc .it{height:calc(var(--ih) - 2px)}
+.bc.ready{border-color:#4a3726}
+.bc.t3{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px #ffd76a66;background:radial-gradient(#4a3510,#0b0703)}
+.bc.t2{box-shadow:inset 0 0 0 2px #ff9ad5,0 0 14px #ff9ad544;background:radial-gradient(#3a1230,#0b0508)}
+.bc.t1{box-shadow:inset 0 0 0 1px #bcd7ff}
+.bcb{all:unset;box-sizing:border-box;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 10px;cursor:pointer;text-align:center}
+.bcb .bn{font:800 clamp(15px,4.4vw,19px)/1.15 "Shippori Mincho B1",serif;color:#fff;word-break:keep-all}
+.bc.t3 .bn{color:var(--gold);text-shadow:0 0 10px #ffd76a99}.bc.t2 .bn{color:#ffd1ec}
+.bh .tg{font:12px/1 "Bebas Neue";letter-spacing:.1em;color:#1a1207;background:var(--gold);padding:3px 6px 2px;border-radius:3px}.bh .tg.t2{background:linear-gradient(90deg,#ff9ad5,#ffd1ec);color:#3a0a26}.bh .tg.t1{background:#bcd7ff;color:#0d1a2e}
+.bh{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.bh i{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:8px;background:#2a1e16;color:#e9dcc0;border:1px solid #4a3726}
+.binner.pick .bc.ready:not(.taken){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px #e8c16566;animation:bpulse 1.4s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 26px #e8c165aa}}
+.bc.taken .bn{font-size:15px;opacity:.6}
+.bc.taken{filter:saturate(.7) brightness(.8);border-color:var(--c)!important;box-shadow:inset 0 0 0 2px var(--c)!important;animation:none!important}
+.bby{font-size:10.5px;font-weight:800;color:#140d0c;background:var(--c);padding:2px 7px;border-radius:6px;filter:brightness(1.8) saturate(2)}
+.bc.pop{animation:popwin .6s cubic-bezier(.2,1.6,.4,1)}
+.bmsg{min-height:2.8em;margin:10px 2px 8px;text-align:center;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.bmsg small{display:block;color:var(--dim);font-size:12px}
+.bmsg .dots{display:inline-block;animation:bdots 1s steps(3) infinite}
+@keyframes bdots{0%{opacity:.2}50%{opacity:1}}
+.bctl{display:grid;gap:8px}.bctl [hidden]{display:none}
+.bteams{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 6px;overflow:hidden}
+.bteams table{width:100%;border-collapse:collapse;table-layout:fixed}
+.bteams th,.bteams td{font-size:11px;line-height:1.3;padding:5px 3px;text-align:center;word-break:keep-all;vertical-align:middle}
+.bteams thead th{color:#fff;font-weight:800;border-bottom:2px solid var(--c)}
+.bteams thead th small{display:block;font-size:9.5px;color:var(--dim);font-weight:400}
+.bteams thead th:first-child,.bteams tbody th{width:50px;border:0;color:var(--dim);font-weight:700}
+.bteams tbody tr+tr td,.bteams tbody tr+tr th{border-top:1px dashed #2c201a}
+.bteams tr.now th{color:var(--gold)}.bteams tr.now td{background:#e8c1650d}
+.bteams td span{color:#f0e6d2}.bteams td .t3{color:var(--gold);font-weight:800}.bteams td .t2{color:#ffd1ec;font-weight:700}
+.bteams td em{color:#4a3b2c;font-style:normal}
+.bquit{margin-top:14px;min-height:42px!important;font-size:13px;opacity:.7}.bquit.ask{opacity:1;border-color:var(--bad);color:var(--bad)}
+@media(min-width:700px){.bvs{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}.bvsx{align-self:center}.bstc{flex-direction:column;text-align:center}.bsti{justify-items:center}}
+.bprod{display:grid;gap:10px;margin:10px 0}
+.bpr{background:var(--panel);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.bpr b{font-size:14px;color:var(--c)}.bpr span{font:800 16px "Shippori Mincho B1",serif;color:#fff}.bpr small{font-size:11px;color:var(--dim)}
+.bbar{height:6px;border-radius:3px;background:#2a1e16;overflow:hidden}.bbar i{display:block;height:100%;width:0;background:var(--c);transition:width .6s ease}
+.bme{font-style:normal;font-size:11px;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--gold);color:#1a1207;vertical-align:middle}
+.bfc{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.bcast{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:10px 0}
+.bcast span{background:#0d0908;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.3;color:#f0e6d2;word-break:keep-all}
+.bcast i{display:block;font-style:normal;font-size:10px;color:var(--dim)}
+.bsp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bsp span{font:12px "Bebas Neue";letter-spacing:.08em;color:#1a1207;background:var(--gold);padding:4px 7px 3px;border-radius:4px}.bsp small{font:10px sans-serif;margin-left:4px}
+.bbd{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.bbd span{font-size:11px;padding:2px 7px;border-radius:8px;border:1px solid var(--gold2);color:var(--gold)}
+.bmore{all:unset;cursor:pointer;font-size:12px;color:var(--gold);text-decoration:underline;margin-top:4px;display:inline-block}
+.bbo{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:8px 0 4px;font-size:12px;color:var(--dim)}.bbo b{color:#fff;font-size:13px}
+.bnote{font-size:12px;color:var(--dim);margin:8px 0 0}
+#sBattle .scores{margin:12px 0}#sBattle .card{margin-bottom:12px}
+.bcat{transition:.3s}.bcat h3{margin:0 0 8px}.bcat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bcat li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:7px 10px;border-radius:8px;background:#0d0908;border-left:4px solid var(--c);font-size:13px}
+.bcat li b{color:#fff}.bcat li small{color:var(--dim);font-size:11.5px}.bcat li em{font-style:normal;font-size:11px;color:var(--c);margin-left:auto}
+.bcat li i{font-style:normal;font-weight:800;color:#1a1207;background:var(--gold);padding:2px 8px;border-radius:10px;font-size:12px}
+.bcat li.win{background:linear-gradient(90deg,#4a3510,#0d0908);box-shadow:0 0 16px #ffd76a55}
+.bcat.won{border-color:var(--gold)}.bcat.lost li{opacity:.6}
+.bsum{display:grid;gap:6px}.bsum div{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-left:4px solid var(--c);background:#0d0908;border-radius:6px;font-size:13px}.bsum b{color:var(--c)}
+.bpl{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.bpl.p1{box-shadow:0 0 0 2px var(--gold),0 0 30px #ffd76a55;background:linear-gradient(160deg,#3a2a0e,var(--panel) 60%)}
+.bplh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bmd{font-size:34px;flex:none}.bplh>div{flex:1;min-width:0}.bplh small{font-size:11px;color:var(--dim)}
+.bplh b{display:block;font:800 17px/1.25 "Shippori Mincho B1",serif;color:var(--c);word-break:keep-all}
+.bplh p{margin:2px 0 0;font-size:13px;color:#fff}
+.bplh strong{font:42px/1 "Bebas Neue";color:#fff;flex:none}.bplh strong small{font:12px sans-serif;color:var(--dim);margin-left:2px}
+.bpl.p1 .bplh strong{color:var(--gold);text-shadow:0 0 16px #ffd76a88}
+.bbar2{display:grid;grid-template-columns:60px 1fr 40px;align-items:center;gap:6px;margin:4px 0;font-size:12px;color:var(--dim)}
+.bbar2>div{height:8px;border-radius:4px;background:#2a1e16;overflow:hidden}.bbar2 i{display:block;height:100%;border-radius:4px}
+.bbar2 b{text-align:right;color:#fff;font-size:12.5px}
+.bdet{margin-top:10px;min-height:42px!important;font-size:13px}
+.bwin{text-align:center;padding:22px 14px;margin:6px 0 16px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#5a3d0e,#140d0c 70%);border:2px solid var(--gold);box-shadow:0 0 40px #ffd76a66;animation:popwin .8s cubic-bezier(.2,1.6,.4,1)}
+.bwin small{font:20px "Bebas Neue";letter-spacing:.5em;color:var(--gold)}
+.bwin b{display:block;font:800 26px/1.3 "Shippori Mincho B1",serif;color:#fff;text-shadow:0 0 20px #ffd76a;margin:6px 0;word-break:keep-all}
+.bwin p{margin:0 0 8px;color:#f0e6d2}.bwin em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.brkh{font:800 18px "Shippori Mincho B1",serif;text-align:center;margin:18px 0 10px;color:var(--gold)}
+.brk h3{margin:0 0 8px;font-size:15px}.brk ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.brk li{display:grid;grid-template-columns:20px auto 1fr auto;align-items:center;gap:6px;padding:6px 8px;border-left:4px solid var(--c);background:#0d0908;border-radius:6px;font-size:12.5px}
+.brk li span{font:16px "Bebas Neue";color:var(--gold)}.brk li b{color:var(--c);white-space:nowrap}.brk li em{font-style:normal;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}.brk li strong{color:#fff}
+#bPoster{margin:6px 0 14px}
+/*/BATTLE-CSS*/
+/*TOP-CSS*//* ===== トップ（モード選択） ===== */
+.thero{text-align:center;margin:2px 0 12px}
+.thero h1{margin:0;font:clamp(30px,8.6vw,46px)/1 "Bebas Neue";white-space:nowrap;letter-spacing:.08em;background:linear-gradient(180deg,#fff6d8,#e8c165 55%,#a7843a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #e8c16555)}
+.thero p{margin:8px 0 0;font:800 15px "Shippori Mincho B1",serif;color:#f4ead6;letter-spacing:.1em}
+.tmodes{display:grid;gap:12px}
+.tcard{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1c1311,#0e0909);border:1px solid var(--gold2);box-shadow:0 0 0 1px #000,0 16px 40px #000a,inset 0 1px 0 #ffffff14;transition:transform .15s,box-shadow .2s}
+.tcard:hover{box-shadow:0 0 0 1px var(--gold),0 0 30px #e8c16544,0 16px 40px #000a}
+.tcard:active{transform:scale(.98)}
+.trib{position:absolute;top:12px;left:-30px;z-index:3;transform:rotate(-35deg);width:120px;text-align:center;padding:4px 0;font:800 12px sans-serif;letter-spacing:.1em;color:#1a1207;background:linear-gradient(90deg,#ffe39a,#d9a93f);box-shadow:0 2px 8px #000a}
+.tvis{position:relative;flex:none;height:108px;overflow:hidden;border-bottom:1px solid #3a2a1c}
+.tv1{background:radial-gradient(circle at 50% 120%,#7a1020,#1a0a0a 70%)}
+.tv1b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;padding:10px;border-radius:12px;background:radial-gradient(circle,#ffe7a3 0 2.4px,#ffcf5a66 3.2px,transparent 4.2px) 0 0/18px 18px,#3b2a10;box-shadow:0 0 0 2px var(--gold2),0 10px 30px #000;animation:chase 1.2s steps(2) infinite}
+.tv1b i{width:52px;height:60px;display:grid;place-items:center;border-radius:6px;background:#060404;border:1px solid #2b1f18;font:normal 40px "Bebas Neue";color:var(--gold);text-shadow:0 0 12px #ffd76a;animation:tq 1.6s ease-in-out infinite}
+.tv1b i:nth-child(2){animation-delay:.25s}.tv1b i:nth-child(3){animation-delay:.5s}
+@keyframes tq{50%{transform:translateY(-4px);color:#fff}}
+.tv1w{position:absolute;right:14px;bottom:10px;width:34px;height:34px;border-radius:50%;background:conic-gradient(#e8c165 0 25%,#7a1020 0 50%,#e8c165 0 75%,#7a1020 0);box-shadow:0 0 0 3px #1a0a0a,0 0 0 5px var(--gold2);animation:tspin 6s linear infinite}
+@keyframes tspin{to{transform:rotate(360deg)}}
+.tv2{background:radial-gradient(circle at 50% 130%,#2a1a40,#0a0712 70%)}
+.tv2 .sp{position:absolute;bottom:-10px;width:70px;height:170px;transform-origin:50% 100%;background:linear-gradient(0deg,var(--c),transparent);opacity:.45;filter:blur(2px);clip-path:polygon(40% 100%,60% 100%,100% 0,0 0)}
+.tv2 .s1{--c:#e8c165;left:calc(50% - 35px);animation:tsw 3s ease-in-out infinite}
+.tv2 .s2{--c:#ff7a59;left:12%;transform:rotate(18deg);animation:tsw2 3.4s ease-in-out infinite}
+.tv2 .s3{--c:#6fc3ff;right:12%;transform:rotate(-18deg);animation:tsw3 3.2s ease-in-out infinite}
+@keyframes tsw{50%{transform:rotate(6deg)}}@keyframes tsw2{50%{transform:rotate(28deg)}}@keyframes tsw3{50%{transform:rotate(-28deg)}}
+.tv2>b{position:absolute;left:50%;top:10px;transform:translateX(-50%);font:36px/1 "Bebas Neue";letter-spacing:.15em;color:#fff;text-shadow:0 0 16px #e8c165,0 0 30px #ff7a59}
+.tv2c{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:32px;line-height:1;filter:drop-shadow(0 0 12px #ffd76a)}
+.tv2c i{font-style:normal}
+.ttx{padding:12px 16px 14px;display:grid;gap:3px}
+.ttx small{font:14px "Bebas Neue";letter-spacing:.3em;color:var(--gold)}
+.ttx b{font:800 22px "Shippori Mincho B1",serif;color:#fff}
+.ttx p{margin:0;font-size:13px;line-height:1.65;color:var(--dim)}
+.tst{font-size:11.5px;color:#cbbd9f;min-height:0}.tst:empty{display:none}
+.ttx em{justify-self:start;margin-top:6px;font-style:normal;font-weight:800;font-size:14px;color:#1a1207;background:linear-gradient(#ffe39a,#d9a93f);padding:8px 18px;border-radius:20px;box-shadow:0 3px 0 #8a6421}
+
+.tback{margin-top:10px;min-height:44px!important;font-size:13px}
+/*/TOP-CSS*/
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5664916908094892" crossorigin="anonymous"></script>
 </head>
@@ -401,6 +545,18 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="hbtns"><button class="ib" id="snd" aria-label="効果音">🔊</button><button class="ib" id="hib" aria-label="過去作品">🎞</button><button class="ib" id="trb" aria-label="トロフィー">🏆</button></div>
 </header>
 <div class="best" id="best"></div>
+
+<section id="sTop" hidden>
+ <div class="thero"><h1>CINEMA ROULETTE</h1><p>ゲームモードを選択してください</p></div>
+ <div class="tmodes">
+  <button class="tcard" id="tOrig"><span class="trib">おすすめ</span>
+   <div class="tvis tv1" aria-hidden="true"><div class="tv1b"><i>?</i><i>?</i><i>?</i></div><span class="tv1w"></span></div>
+   <div class="ttx"><small>ORIGINAL</small><b>オリジナル映画を作る</b><p>ルーレットでジャンル・監督・主演・助演・悪役を決定し、自分だけのオリジナル映画を制作するモード。</p><span class="tst" id="tSt1"></span><em>▶ はじめる</em></div></button>
+  <button class="tcard" id="tBat">
+   <div class="tvis tv2" aria-hidden="true"><span class="sp s1"></span><span class="sp s2"></span><span class="sp s3"></span><b>VS</b><div class="tv2c"><i>🏆</i></div></div>
+   <div class="ttx"><small>BATTLE</small><b>対戦モード</b><p>プレイヤーと2つのAI映画会社が、それぞれオリジナル映画を制作して競い合うモード。</p><span class="tst" id="tSt2"></span><em>▶ はじめる</em></div></button>
+ </div>
+</section>
 
 <section id="sCast">
  <div class="seqbar" id="seqBar" hidden></div>
@@ -441,6 +597,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
   <button class="sub seqgo" id="seqb" hidden>🎞 続編・リブートを撮る</button>
   <button class="sub" id="hib2">🎞 過去作品を見る</button>
   <button class="sub" id="trb2">🏆 トロフィーを見る</button>
+  <button class="sub" id="toTop">🏠 モード選択へ</button>
  </div>
  <div class="about"><h4>本サービスについて</h4><p>本サービスは、実在する映画監督・俳優などの名前を使用した、架空の映画制作シミュレーションゲームです。生成される映画、キャスティング、ストーリー、評価、興行成績はすべてフィクションであり、実在する人物・団体の出演、承認、協力を意味するものではありません。</p></div>
 </section>
@@ -462,6 +619,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="res" id="fdetail" style="margin-top:14px"></div>
  <div class="after"><button class="sub" id="fback2">← 過去作品の一覧へ</button></div>
 </section>
+<section id="sBattle" hidden><div id="bMain"></div></section>
 <footer class="sf"><nav class="sf-nav" aria-label="サイト内リンク"><a href="./" aria-current="page"><span aria-hidden="true">🎰</span>ゲームで遊ぶ</a><a href="howto.html"><span aria-hidden="true">🔰</span>遊び方</a><a href="guide.html"><span aria-hidden="true">🎬</span>特別演出ガイド</a><a href="roster.html"><span aria-hidden="true">📖</span>監督・俳優図鑑</a><a href="sitemap.html"><span aria-hidden="true">🗺</span>サイトマップ</a><a href="mailto:cinema.roulettejp@gmail.com"><span aria-hidden="true">✉️</span>お問い合わせ</a><a href="privacy.html" class="wide"><span aria-hidden="true">🔒</span>プライバシーポリシー・運営者情報</a></nav><div class="sf-copy">© 2026 シネマ・ルーレット</div></footer>
 </div>
 
@@ -640,7 +798,7 @@ function reset(){
  $("#combos").innerHTML="";$("#seqBar").hidden=true;
  show("sCast");ui();
 }
-function show(id){for(const s of["sCast","sEval","sPoster","sHist","sFilm"])$("#"+s).hidden=s!==id;scrollTo({top:0,behavior:RM?"auto":"smooth"})}
+function show(id){$("#best").hidden=id==="sTop"||id==="sBattle";for(const s of["sTop","sCast","sEval","sPoster","sHist","sFilm","sBattle"])$("#"+s).hidden=s!==id;scrollTo({top:0,behavior:RM?"auto":"smooth"})}
 function ui(){
  SLOTS.forEach((s,i)=>{const r=$("#r"+i);r.classList.toggle("active",i===S.idx&&S.idx<5);r.classList.toggle("done",!!S.picks[i]);const tt=S.picks[i]?.t||0;for(const c of["legend","superstar","star"])r.classList.toggle(c,TIER_CLS[tt]===c);
   r.querySelector(".tag")?.remove();if(tt)r.insertAdjacentHTML("beforeend",`<span class="tag t${tt}">${TIER_NAMES[tt]}</span>`);
@@ -769,7 +927,7 @@ const seqEligible=f=>{const se=f&&f.se;return !!se&&(SEQ_OK.includes((bizTier(se
 const nextEmpty=k=>{while(k<5&&S.picks[k])k++;return k};
 const baseOf=f=>f.ser&&f.ser.base?f.ser.base:[String(f.j.title).split("：")[0],String(f.j.original_title||"").split(":")[0]];
 const serOf=f=>f.ser||{id:f.id,part:1,base:baseOf(f)};
-function seqState(f){if(!f||!f.picks)return"none";const sr=serOf(f);if(sr.part>=3||(ST.history||[]).some(h=>h.ser&&h.ser.id===sr.id&&h.ser.part>sr.part))return"none";return seqEligible(f)?"ok":"lock"}
+function seqState(f){if(!f||!f.picks||f.battle)return"none";const sr=serOf(f);if(sr.part>=3||(ST.history||[]).some(h=>h.ser&&h.ser.id===sr.id&&h.ser.part>sr.part))return"none";return seqEligible(f)?"ok":"lock"}
 const canSequel=f=>seqState(f)==="ok";
 const SEQ_LOCK="🔒 続編はヒット作・アカデミー賞ノミネート作品だけ撮れます";
 function setRow(i,p){const st=$("#r"+i).querySelector(".strip");st.innerHTML=p?`<div class="it q"><span>?</span></div><div class="it hit"><span>${esc(p.n).replace(/([・＆])/g,"$1<wbr>")}</span></div><div class="it q"><span>?</span></div>`:'<div class="it q"><span>?</span></div><div class="it q"><span>?</span></div><div class="it q"><span>?</span></div>';place(st,1);if(p)fitAll(st)}
@@ -1624,16 +1782,240 @@ $("#bkLoad").addEventListener("click",async()=>{const v=$("#bkIn").value.trim();
  let o;try{o=await bkUnpack(v)}catch(e){bkMsg("コードを読み取れませんでした。途中で切れていないか確認してください。",false);return}
  const b=$("#bkLoad");if(!b.classList.contains("ask")){b.classList.add("ask");b.textContent=`今の記録を上書きして読み込む（${(o.history||[]).length}作品）`;clearTimeout(bkAsk);bkAsk=setTimeout(()=>{b.classList.remove("ask");b.textContent="読み込む"},6000);bkMsg("もう一度押すと、今の記録はこのコードの内容に置き換わります。",false);return}
  clearTimeout(bkAsk);for(const k of Object.keys(ST))delete ST[k];Object.assign(ST,o);save();bkMsg("読み込みました。画面を更新します…",true);setTimeout(()=>location.reload(),900)});
+/*BATTLE-JS*/
+/* ===== 対戦モード ===== */
+const B_EXCL=["ロマンティック・コメディ","ラブストーリー"];
+const B_ROUND=["ジャンル","監督","主演","助演","悪役"];
+const B_COL=["#e8c165","#ff7a59","#6fc3ff"];
+const B_PRE=["ペンギン","オウル","ドルフィン","パンダ","コアラ","ラビット","ホエール","ペリカン","フラミンゴ","ビーバー","ペガサス","ハミングバード","カメレオン","アルパカ","ハリネズミ","カワウソ","シロクマ","クジャク","ツバメ","オルカ","ムース","ヤマネコ","カピバラ","アホウドリ"];
+const B_SUF=["・ピクチャーズ","・スタジオ","・フィルムズ"];
+const B_SHUF=a=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
+function bNames(){const p=B_SHUF(B_PRE).slice(0,3);return p.map(x=>({pre:x,name:x+rnd(B_SUF)}))}
+let B=null;
+const bS=i=>B.st[i];
+const bShort=st=>st.ai?st.pre:"あなた";
+const bWbr=t=>esc(t).replace(/([・＆])/g,"$1<wbr>");
+function openBattle(){ac();const nm=bNames();
+ B={phase:"intro",round:0,order:[],cand:[],turn:0,busy:false,
+  st:[{id:"P",ai:null,...nm[0],picks:[null,null,null,null,null]},{id:"A",ai:"A",...nm[1],picks:[null,null,null,null,null]},{id:"B",ai:"B",...nm[2],picks:[null,null,null,null,null]}]};
+ show("sBattle");bIntro()}
+function bIntro(){const d=["あなたが経営する映画会社。ドラフトで最高の映画を作り上げよう","AI映画会社。スターと大作で、興行収入の頂点を狙う","AI映画会社。作家性と演技力で、アカデミー賞の栄冠を狙う"],t=["あなたの会社","AI・興行重視","AI・作品の質重視"],ic=["🎬","💰","🏆"];
+ $("#bMain").innerHTML=`<div class="bhead"><small>BATTLE MODE</small><h2>対戦モード</h2><p>3つの映画会社が、同じ候補からジャンル・監督・主演・助演・悪役をドラフト。完成した映画の完成度・興行・アカデミー賞で競い合います。</p></div>
+ <div class="bvs">${B.st.map((st,i)=>`<div class="bstc${i===0?" me":""}" style="--c:${B_COL[i]}"><div class="bic">${ic[i]}</div><div class="bsti"><span class="btyp">${t[i]}</span><b>${bWbr(st.name)}</b><small>${d[i]}</small></div>${i===0?`<button class="brr" id="bReroll" aria-label="社名を変える">🎲</button>`:""}</div>`).join(`<div class="bvsx">VS</div>`)}</div>
+ <div class="brule"><b>ドラフトのルール</b><ul><li>ラウンドごとにルーレットで候補が3つ決まり、3社が1つずつ指名します</li><li>選ぶ順番は毎ラウンド入れ替わり、前のラウンドで最後だった会社が最初になります</li><li>最後の会社は、残った1つに自動で決まります</li></ul></div>
+ <button class="go" id="bStart">🎬 ドラフト開始</button><button class="sub tback" id="bTop">← モード選択へ戻る</button>`}
+function bStart(){B.phase="draft";B.round=0;B.order=B_SHUF([0,1,2]);bRound()}
+function bRound(){B.cand=[];B.turn=0;B.busy=false;bDraftHTML();bMsg(`${B_ROUND[B.round]}の候補をルーレットで決めます`);$("#bGo").textContent=`🎰 ${B_ROUND[B.round]}の候補を回す`;$("#bGo").hidden=false;$("#bGo").disabled=false}
+function bDraftHTML(){const r=B.round;
+ $("#bMain").innerHTML=`<div class="bround"><small>ROUND ${r+1} / 5</small><h2>${B_ROUND[r]}${r===0?"選択":"ドラフト"}</h2></div>
+ <div class="border" id="bOrder"></div>
+ <div class="bboard"><div class="binner" id="bCands">${[0,1,2].map(k=>`<div class="bc" id="bc${k}"><div class="bwin"><div class="strip"><div class="it q"><span>?</span></div></div></div></div>`).join("")}</div></div>
+ <p class="bmsg" id="bMsg"></p>
+ <div class="bctl"><button class="go" id="bGo"></button><button class="go eval" id="bNext" hidden></button></div>
+ <div class="bteams" id="bTeams"></div>
+ <button class="sub bquit" id="bQuit">対戦をやめる</button>`;
+ bOrder();bTeams()}
+function bOrder(){$("#bOrder").innerHTML=B.order.map((si,k)=>{const st=bS(si),cur=B.phase==="draft"&&B.cand.length&&k===B.turn,dn=k<B.turn;
+ return `<div class="bo${cur?" cur":""}${dn?" dn":""}" style="--c:${B_COL[si]}"><span>${k+1}</span><b>${bWbr(bShort(st))}</b>${dn?"<i>✓</i>":""}</div>`}).join('<span class="boa">›</span>')}
+function bTeams(){$("#bTeams").innerHTML=`<table><thead><tr><th></th>${B.st.map((st,i)=>`<th style="--c:${B_COL[i]}">${bWbr(st.pre)}${st.ai?"":"<small>（あなた）</small>"}</th>`).join("")}</tr></thead><tbody>${B_ROUND.map((lab,r)=>`<tr${r===B.round&&B.phase==="draft"?' class="now"':""}><th>${lab}</th>${B.st.map((st,i)=>{const p=st.picks[r];return `<td style="--c:${B_COL[i]}">${p?`<span class="t${p.t||0}">${bWbr(p.n)}</span>`:"<em>—</em>"}</td>`}).join("")}</tr>`).join("")}</tbody></table>`}
+function bMsg(h){$("#bMsg").innerHTML=h}
+function bPool(r){if(r===0)return SLOTS[0].pool.filter(p=>!B_EXCL.includes(p.n));
+ if(r===1)return DIRECTORS.slice();const used=new Set(B.st.flatMap(st=>st.picks.slice(2).filter(Boolean).map(p=>p.n)));return ACTORS.filter(p=>!used.has(p.n))}
+/* 候補カードのヒント（プレイヤー視点。AIも同じ公開情報だけで判断する） */
+function bHints(p,r,st){const g=st.picks[0]&&st.picks[0].n,own=st.picks.slice(1).filter(Boolean).map(x=>x.n),n=p.n,h=[];
+ if(r===0){if((PRESTIGE[n]||0)>=.6)h.push(["🏆","賞レースに強い"]);else if((BIG[n]||0)>=.7||(POP[n]||0)>=.5)h.push(["💰","興行に強い"])}
+ else if(r===1){if(SIG[n]===g)h.push(["⭐","十八番ジャンル"]);else if((AFF[n]||[]).includes(g))h.push(["◎","得意ジャンル"])}
+ else if(own.some(o=>isGolden(o,n)))h.push(["🤝","黄金コンビ"]);else if(own.some(o=>isOscarPair(o,n)))h.push(["🏆","受賞コンビ"]);
+ else if(r===4&&(has(n,"V")||VILLAINS.includes(n)))h.push(["😈","悪役が得意"]);else if(fits(n,g))h.push(["◎","ジャンル適性"]);
+ return h}
+async function bSpin(){if(B.busy)return;B.busy=true;ac();$("#bGo").hidden=true;const r=B.round,pool=bPool(r),tg=B_SHUF(pool).slice(0,3);
+ bMsg("ルーレット回転中…");
+ await Promise.all(tg.map((p,k)=>{const st=$(`#bc${k} .strip`),N=30,T=N-2,list=["?"];for(let x=1;x<N;x++)list.push(rnd(pool).n);list[T]=p.n;if(list[T-1]===p.n)list[T-1]=rnd(pool.filter(q=>q.n!==p.n)).n;
+  st.innerHTML=list.map((n,x)=>`<div class="it${n==="?"?" q":""}${x===T?" hit":""}"><span>${bWbr(n)}</span></div>`).join("");place(st,0);fitAll(st);
+  const dur=RM?500:1500+k*450;return animate(st,0,T,dur,eOut,k===0?SFX.tick:null).then(()=>{place(st,T);SFX.stop();buzz(20)})}));
+ B.cand=tg.map(p=>({p,by:null}));B.busy=false;bCands();bOrder();bTurn()}
+function bCands(){const r=B.round,me=bS(0);
+ B.cand.forEach((c,k)=>{const el=$("#bc"+k),p=c.p,t=p.t||0,hs=[];
+  el.className="bc ready"+(c.by!=null?" taken":"")+(t?" t"+t:"");el.style.setProperty("--c",c.by!=null?B_COL[c.by]:"transparent");
+  el.innerHTML=`<button class="bcb" data-k="${k}"${c.by!=null?" disabled":""}><span class="bn">${bWbr(p.n)}</span>${c.by!=null?`<span class="bby">${bWbr(bShort(bS(c.by)))}が指名</span>`:(t||hs.length)?`<span class="bh">${t?`<b class="tg t${t}">${TIER_NAMES[t]}</b>`:""}${hs.map(h=>`<i>${h[0]} ${h[1]}</i>`).join("")}</span>`:""}</button>`});
+ const mine=B.order[B.turn]===0&&B.turn<3&&!B.busy&&B.cand.filter(c=>c.by==null).length>1;$("#bCands").classList.toggle("pick",mine)}
+function bAIScore(st,r,p){const g=st.picks[0]&&st.picks[0].n,own=st.picks.slice(1).filter(Boolean).map(x=>x.n),n=p.n,t=p.t||0,R=Math.random;
+ const duo=own.filter(o=>isGolden(o,n)).length,osc=own.filter(o=>isOscarPair(o,n)).length,fit=r>=2&&g&&fits(n,g)?1:0,vil=has(n,"V")||VILLAINS.includes(n),act=has(n,"D");
+ const aff=r===1&&(AFF[n]||[]).includes(g),sig=r===1&&SIG[n]===g,done=r===1&&(DONE[n]||[]).includes(g);let v,why;
+ if(st.ai==="A"){
+  if(r===0){v=(BIG[n]||0)*3+(POP[n]||0)*2.5+R()*1.6;why=(BIG[n]||0)>=.6||(POP[n]||0)>=.5?"興行的に強いジャンル":"手堅く当たりそうなジャンル"}
+  else if(r===1){v=t*2+(aff||sig?2:done?1:0)+R()*1.5;why=t>=2?"話題性抜群の大物監督":aff||sig?"ジャンルを知り尽くした監督":"ヒットを狙える監督"}
+  else{v=t*(r===2?2.2:1.5)+fit*2+(r===4&&vil?2.5:0)+(r!==4&&has(n,"A")&&(BIG[g]||0)>=.4?1:0)+duo*2.5+R()*1.5;
+   why=duo?"黄金コンビの成立":r===4&&vil?"悪役の迫力":t>=2?"スター性と集客力":fit?"ジャンルとの相性":"観客受けの良さ"}}
+ else{
+  if(r===0){v=(PRESTIGE[n]||0)*3+R()*1.6;why=(PRESTIGE[n]||0)>=.5?"賞レースに強いジャンル":"作家性を発揮できるジャンル"}
+  else if(r===1){v=(sig?3.5:aff?3:done?1.5:0)+t*1+R()*1.5;why=sig?"十八番ジャンルの名匠":aff?"ジャンルを知り尽くした名匠":t>=2?"作家性の強い巨匠":"新しい才能への期待"}
+  else{v=(act?(r===2?3:2.5):0)+fit*(r===2?2:1.5)+t*.7+osc*3+duo*2+(r===4&&vil?2:0)+R()*1.5;
+   why=osc?"アカデミー賞コンビの再結成":duo?"黄金コンビの成立":act?"確かな演技力":r===4&&vil?"悪役の説得力":fit?"ジャンルとの相性":"役柄との相性"}}
+ return{v,why}}
+function bTurn(){bOrder();bTeams();if(B.turn>=3)return bRoundEnd();
+ const si=B.order[B.turn],st=bS(si),left=B.cand.map((c,k)=>k).filter(k=>B.cand[k].by==null);bCands();
+ if(left.length===1){bMsg(`<b style="color:${B_COL[si]}">${esc(bShort(st))}</b>は、残った「${esc(B.cand[left[0]].p.n)}」に決定`);B.busy=true;setTimeout(()=>bChoose(left[0],null),RM?300:1300);return}
+ if(st.ai){B.busy=true;bCands();bMsg(`<b style="color:${B_COL[si]}">${esc(st.name)}</b>が検討中<span class="dots">…</span>`);
+  setTimeout(()=>{let best=null;for(const k of left){const s=bAIScore(st,B.round,B.cand[k].p);if(!best||s.v>best.v)best={...s,k}}bChoose(best.k,best.why)},RM?300:1100+Math.random()*700);return}
+ bMsg(`<b style="color:${B_COL[0]}">あなたの番です。</b>候補をタップして指名してください`)}
+function bChoose(k,why){const si=B.order[B.turn],st=bS(si),c=B.cand[k];if(!c||c.by!=null)return;
+ c.by=si;st.picks[B.round]=c.p;B.busy=false;
+ const t=c.p.t||0;(t===3?SFX.legend:t===2?SFX.superstar:SFX.chime)();buzz(25);
+ if(why)bMsg(`<b style="color:${B_COL[si]}">${esc(bShort(st))}</b>は「${esc(c.p.n)}」を指名<small>（${why}）</small>`);
+ else if(si===0)bMsg(`<b style="color:${B_COL[0]}">あなた</b>は「${esc(c.p.n)}」を指名`);
+ B.turn++;bCands();bOrder();bTeams();const el=$("#bc"+k);el.classList.add("pop");
+ setTimeout(bTurn,RM?200:900)}
+function bRoundEnd(){bCands();const last=B.round===4;$("#bNext").hidden=false;
+ if(!last){B.order=[B.order[2],B.order[0],B.order[1]];$("#bNext").textContent=`次へ：${B_ROUND[B.round+1]}ドラフト`}
+ else{$("#bNext").textContent="🎬 3社の映画を制作する"}}
+function bNext(){if(B.round<4){B.round++;bRound();scrollTo({top:0,behavior:RM?"auto":"smooth"})}else bProduce()}
+/* --- 映画制作 --- */
+function bMake(st,usedT){const sv=S;let f;
+ S={picks:st.picks.slice(),idx:5,retake:0,spinning:false,combos:[],specials:[],seq:null};S.combos=calcCombos();S.specials=calcSpecials();
+ try{let j,k=0;do{j=generate()}while(usedT.has(j.title)&&++k<8);usedT.add(j.title);
+  const bonus=Math.round(Math.min(1.5,S.specials.reduce((x,y)=>x+y.bonus,0))*10)/10;
+  const c=clamp(clamp(j.critic_score)+bonus),a=clamp(clamp(j.audience_score)+bonus),avg=Math.round((c+a)*5)/10;
+  let rk=RANKS.find(r=>avg>=r.min);const bd=badgesOf(c,a);if(j.chem)bd.unshift("まさかの化学反応");if(j.dark)bd.unshift("ダークホース");
+  if(rk.r==="S"){const kind=(c-a)+(PRESTIGE[st.picks[0].n]||0)+(Math.random()-.5)*.3>0?"oscar":"hit";rk={...rk,...S_KINDS[kind],kind}}
+  const se=season(c,a,rk,S.picks);se.dom=Math.round(se.gross*(.3+Math.random()*.15)/1e4)*1e4;
+  f={j,c,a,avg,rk,bd,se,picks:S.picks.slice(),combos:S.combos.slice(),sp:S.specials.slice()}}finally{S=sv}
+ return f}
+/* 同じ年のアカデミー賞：同じ部門で複数作品が受賞圏内なら、受賞は1作品だけ */
+function bResolveAwards(){const byCat={};B.films.forEach((f,si)=>f.se.cats.forEach(x=>(byCat[x.cat]=byCat[x.cat]||[]).push({si,x})));
+ for(const arr of Object.values(byCat)){const w=arr.filter(o=>o.x.win);if(w.length<2)continue;let best=null;for(const o of w){const v=B.films[o.si].c+(PRESTIGE[B.films[o.si].picks[0].n]||0)*.3+gauss()*.7;if(!best||v>best.v)best={o,v}}w.forEach(o=>{o.x.win=o===best.o})}
+ B.films.forEach(f=>{f.se.wins=f.se.cats.filter(x=>x.win).length;f.se.bestPic=f.se.cats.some(x=>x.cat==="作品賞"&&x.win)});
+ const ord=["作品賞","監督賞","主演賞","助演賞","脚本賞"];
+ const key=c=>{const i=ord.indexOf(c);return i<0?-1:4-i};B.cats=Object.keys(byCat).sort((a,b)=>key(a)-key(b)).map(cat=>({cat,noms:byCat[cat]}))}
+/* 採点（100点満点） */
+function bScore(f){const se=f.se,r=se.gross/se.budget,lg=Math.log10(Math.max(1,se.gross));
+ const q=Math.round(f.avg*2.5*10)/10,scale=15*Math.max(0,Math.min(1,(lg-7)/(Math.log10(2e9)-7))),roi=r>=4?10:r>=1?3+7*(r-1)/3:r>=.5?3*(r-.5)/.5:0;
+ const bo=Math.round((scale+roi)*10)/10,nm=Math.min(25,se.noms*3),wn=Math.min(25,se.wins*5);
+ return{q,bo,scale:Math.round(scale*10)/10,roi:Math.round(roi*10)/10,nm,wn,total:Math.round((q+bo+nm+wn)*10)/10}}
+async function bProduce(){if(B.phase!=="draft")return;B.phase="produce";const usedT=new Set((ST.history||[]).slice(0,60).map(h=>h.j.title));
+ B.films=B.st.map(st=>bMake(st,usedT));bResolveAwards();B.films.forEach(f=>f.sc=bScore(f));
+ B.show=[...B_SHUF([1,2]),0];
+ $("#bMain").innerHTML=`<div class="bround"><small>PRODUCTION</small><h2>映画制作</h2></div>
+ <div class="bprod">${B.st.map((st,i)=>`<div class="bpr" style="--c:${B_COL[i]}"><b>${bWbr(st.name)}</b><span>『${esc(B.films[i].j.title)}』</span><div class="bbar"><i id="bbar${i}"></i></div><small id="bph${i}">準備中</small></div>`).join("")}</div>
+ <p class="bmsg">3社が一斉にクランクイン！</p>`;scrollTo({top:0});
+ const PH=["クランクイン","撮影中","編集中","完成！"];
+ for(let s=0;s<4;s++){B.st.forEach((st,i)=>{const b=$("#bbar"+i);if(b){b.style.width=((s+1)*25-(s<3?Math.random()*8:0))+"%"}const t=$("#bph"+i);if(t)t.textContent=PH[s]});SFX.tick();await sleep(RM?150:650)}
+ SFX.chime();await sleep(RM?200:600);bFilm(0)}
+function bCastHTML(f){const [g,d,l,s,v]=f.picks;return `<div class="bcast"><span><i>ジャンル</i>${esc(g.n)}</span><span><i>監督</i>${bWbr(d.n)}</span><span><i>主演</i>${bWbr(l.n)}</span><span><i>助演</i>${bWbr(s.n)}</span><span><i>悪役</i>${bWbr(v.n)}</span></div>`}
+async function bFilm(k){const si=B.show[k],st=bS(si),f=B.films[si],se=f.se,j=f.j,bz=bizTier(se);B.view=k;
+ const rv=(j.critic_review||"").split("。").filter(Boolean),short=rv.slice(0,3).join("。")+"。",more=rv.length>3;
+ $("#bMain").innerHTML=`<div class="bround"><small>FILM ${k+1} / 3</small><h2 style="color:${B_COL[si]}">${bWbr(st.name)}${st.ai?"":"<em class=\"bme\">あなた</em>"}</h2></div>
+ <div class="card bfc" style="--c:${B_COL[si]}"><h2 class="ttl">${esc(j.title)}</h2><div class="orig">${esc(j.original_title||"")}</div><p class="tagl">${esc(j.tagline||"")}</p>${bCastHTML(f)}<p class="syn">${esc(j.synopsis||"")}</p>
+ ${f.sp.length?`<div class="bsp">${f.sp.map(x=>`<span>${esc(x.en)}<small>${esc(x.sub)}</small></span>`).join("")}</div>`:""}</div>
+ <div class="scores"><div class="card sc"><div class="k">🎬 批評家スコア</div><div class="v" id="bvC">0.0</div></div><div class="card sc"><div class="k">🍿 観客スコア</div><div class="v" id="bvA">0.0</div></div></div>
+ <div class="card bfr fade" id="bfR"><div class="rankbox"><div class="stamp" id="bStamp"></div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>${esc(f.rk.sub)}</span>${f.bd.length?`<div class="bbd">${f.bd.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`:""}</div></div></div>
+ <div class="card fade" id="bfRev"><h3>批評</h3><p class="rev" id="bRevT">${esc(short)}</p>${more?`<button class="bmore" id="bMore">続きを読む</button>`:""}<div class="by">— ${esc(j.critic_name||"")}（${esc(j.critic_outlet||"")}）</div></div>
+ <div class="card biz fade${hitTier(se)?" top":""}" id="bfBiz"><h3>興行成績</h3>${bz?`<span class="tier ${bz.c}">${bz.t}</span>`:""}<div class="bizrow"><b id="bGr">$0</b><span>世界興行収入</span></div>
+  <div class="bbo"><span>北米 <b>${fmtUSD(se.dom)}</b></span><span>海外 <b>${fmtUSD(se.gross-se.dom)}</b></span><span>製作費 <b>${fmtUSD(se.budget)}</b></span><span>収益率 <b>${(se.gross/se.budget).toFixed(1)}倍</b></span></div>${se.reason?`<small>${esc(se.reason)}</small>`:""}</div>
+ <div class="card aw fade${se.noms?"":" zero"}" id="bfAw"><h3>アカデミー賞 ${se.noms?`${se.noms}部門ノミネート`:"ノミネートなし"}</h3>${se.noms?`<ul>${se.cats.map(x=>`<li><span class="aw">・</span>${esc(x.cat)}${x.who?`<small>${esc(x.who)}</small>`:""}</li>`).join("")}</ul><p class="bnote">受賞作は、授賞式で発表されます</p>`:`<p class="bnote">今年の賞レースには絡めなかった</p>`}${se.razzie&&se.razzie.length?`<p class="bnote" style="color:var(--bad)">🍅 ラジー賞 ${se.razzie.length}部門受賞…</p>`:""}</div>
+ <div class="card fans fade" id="bfFans"><h3>ファンの声</h3>${(j.fans||[]).slice(0,2).map(fanHTML).join("")}</div>
+ <div class="bctl fade" id="bfNext"><button class="go${k===2?" eval":""}" id="bNextFilm">${k<2?"次の作品へ ▶":"🏆 アカデミー賞授賞式へ"}</button></div>`;
+ scrollTo({top:0});SFX.chime();await sleep(RM?100:500);
+ await countUp($("#bvC"),f.c);await sleep(RM?50:200);await countUp($("#bvA"),f.a);SFX.stop();
+ const sp=$("#bStamp");sp.textContent=f.rk.r;sp.className=`stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}`;fadeIn("#bfR");(f.rk.r==="S"?SFX.legend:f.rk.r==="F"?SFX.stop:SFX.chime)();
+ await sleep(RM?100:600);fadeIn("#bfRev");fadeIn("#bfBiz");
+ {const el=$("#bGr"),n=RM?5:24;for(let x=1;x<=n;x++){el.textContent=fmtUSD(se.gross*(1-Math.pow(1-x/n,3)));if(x%3===0)SFX.count();await sleep(40)}el.textContent=fmtUSD(se.gross);if(hitTier(se)){SFX.legend();burst&&burst("star",30,["#ffd76a","#fff"])}}
+ await sleep(RM?100:500);fadeIn("#bfAw");if(se.noms)SFX.chime();await sleep(RM?50:300);fadeIn("#bfFans");fadeIn("#bfNext")}
+/* --- 授賞式 --- */
+function bCeremony(){B.phase="ceremony";B.ci=0;
+ $("#bMain").innerHTML=`<div class="bround"><small>THE ACADEMY AWARDS</small><h2>アカデミー賞授賞式</h2></div>
+ <p class="bmsg">3作品が、同じ年の賞レースで激突。${B.cats.length?`ノミネートは計${B.cats.reduce((x,c)=>x+c.noms.length,0)}部門。`:""}</p>
+ <div id="bCer"></div><div class="bctl"><button class="go" id="bCerNext" ${B.cats.length?"":"hidden"}>🎤 最初の部門を発表</button><button class="sub" id="bCerAll" ${B.cats.length>1?"":"hidden"}>まとめて発表</button><button class="go eval" id="bFinal" hidden>🏆 最終結果発表へ</button></div>`;
+ scrollTo({top:0});if(!B.cats.length){$("#bCer").innerHTML=`<div class="card" style="text-align:center">今年のアカデミー賞では、3作品とも1部門もノミネートされなかった…</div>`;$("#bFinal").hidden=false}}
+function bCatHTML(c,open){const w=c.noms.find(o=>o.x.win);return `<div class="card bcat${open?(w?" won":" lost"):""}"><h3>${esc(c.cat)}</h3><ul>${c.noms.map(o=>{const f=B.films[o.si];return `<li class="${open&&o.x.win?"win":""}" style="--c:${B_COL[o.si]}"><b>『${esc(f.j.title)}』</b>${o.x.who?`<small>${esc(o.x.who)}</small>`:""}<em>${bWbr(bShort(bS(o.si)))}</em>${open&&o.x.win?"<i>🏆 受賞</i>":""}</li>`}).join("")}</ul>${open&&!w?`<p class="bnote">受賞は、ほかの作品の手に渡った</p>`:""}</div>`}
+async function bCerNext(all){const box=$("#bCer");$("#bCerNext").disabled=true;
+ while(B.ci<B.cats.length){const c=B.cats[B.ci];box.insertAdjacentHTML("beforeend",bCatHTML(c,false));const el=box.lastElementChild;el.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
+  if(!all){SFX.tick();await sleep(RM?100:c.cat==="作品賞"?1800:1100)}
+  el.outerHTML=bCatHTML(c,true);const w=c.noms.find(o=>o.x.win);if(w){(c.cat==="作品賞"?SFX.legend:SFX.chime)();if(!all&&burst)burst("star",c.cat==="作品賞"?60:24,["#ffd76a","#fff",B_COL[w.si]])}
+  B.ci++;if(!all)break}
+ const done=B.ci>=B.cats.length;$("#bCerNext").disabled=false;$("#bCerNext").hidden=done;$("#bCerAll").hidden=done;$("#bFinal").hidden=!done;
+ if(!done)$("#bCerNext").textContent=`🎤 次の部門を発表（${B.cats.length-B.ci}部門）`;
+ if(done){$("#bCer").insertAdjacentHTML("beforeend",`<div class="card bsum">${B.st.map((st,i)=>`<div style="--c:${B_COL[i]}"><b>${bWbr(bShort(st))}</b><span>${B.films[i].se.noms}ノミネート・<strong>${B.films[i].se.wins}受賞</strong></span></div>`).join("")}</div>`);$("#bFinal").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"})}}
+/* --- 最終結果発表 --- */
+const bRank=()=>[0,1,2].sort((x,y)=>{const a=B.films[x].sc,b=B.films[y].sc;return b.total-a.total||b.q-a.q||b.bo-a.bo});
+const bBar=(lab,v,c)=>`<div class="bbar2"><span>${lab}</span><div><i style="width:${v/25*100}%;background:${c}"></i></div><b>${v.toFixed(1)}</b></div>`;
+function bPlaceHTML(si,pl){const st=bS(si),f=B.films[si],sc=f.sc,md=["🥇","🥈","🥉"][pl];
+ return `<div class="card bpl p${pl+1}" style="--c:${B_COL[si]}"><div class="bplh"><span class="bmd">${md}</span><div><small>${pl+1}位</small><b>${bWbr(st.name)}</b>${st.ai?"":"<em class=\"bme\">あなた</em>"}<p>『${esc(f.j.title)}』</p></div><strong>${sc.total.toFixed(1)}<small>点</small></strong></div>
+ ${bBar("完成度",sc.q,B_COL[si])}${bBar("興行",sc.bo,B_COL[si])}${bBar("ノミネート",sc.nm,B_COL[si])}${bBar("受賞",sc.wn,B_COL[si])}
+ <button class="sub bdet" data-si="${si}">🎞 作品の詳細を見る</button></div>`}
+async function bFinal(){B.phase="final";const R=bRank();B.rank=R;
+ $("#bMain").innerHTML=`<div class="bround"><small>FINAL RESULTS</small><h2>最終結果発表</h2></div><p class="bmsg" id="bFm">今年もっとも輝いた映画会社は――</p><div id="bPl"></div><div id="bWin"></div><div id="bRk"></div>
+ <div class="bctl" id="bEnd" hidden><button class="go" id="bAgain">🎬 もう一度対戦する</button><button class="sub" id="bQuit2">モード選択へ戻る</button></div>`;scrollTo({top:0});
+ for(const pl of [2,1,0]){if(pl===0){$("#bFm").innerHTML="そして、栄えある第1位は…";SFX.hint3&&SFX.hint3();await sleep(RM?200:1800)}
+  else{$("#bFm").textContent=`第${pl+1}位の発表です`;await sleep(RM?100:900)}
+  $("#bPl").insertAdjacentHTML("afterbegin",bPlaceHTML(R[pl],pl));const el=$("#bPl").firstElementChild;el.classList.add("pop");(pl===0?SFX.legend:SFX.chime)();buzz(pl===0?[40,60,40]:25);
+  if(pl>0)await sleep(RM?100:1100)}
+ const w=R[0],ws=bS(w);$("#bFm").textContent="";
+ $("#bWin").innerHTML=`<div class="bwin" style="--c:${B_COL[w]}"><small>WINNER</small><b>${bWbr(ws.name)}</b><p>『${esc(B.films[w].j.title)}』 ${B.films[w].sc.total.toFixed(1)}点</p><em>${w===0?"🏆 おめでとうございます！あなたの会社が優勝しました":`${esc(ws.pre)}が優勝。あなたは${R.indexOf(0)+1}位でした`}</em></div>`;
+ if(burst){burst("star",80,["#ffd76a","#fff",B_COL[w]]);setTimeout(()=>burst("conf",90,["#ffd76a","#ff7a59","#6fc3ff","#fff"]),300)}
+ $("#bWin").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
+ const R2=(lab,key,fmt)=>{const o=[0,1,2].sort((a,b)=>key(B.films[b])-key(B.films[a]));const rk=o.map(si=>1+o.filter(x=>key(B.films[x])>key(B.films[si])).length);return `<div class="card brk"><h3>${lab}</h3><ol>${o.map((si,k)=>`<li style="--c:${B_COL[si]}"><span>${rk[k]}</span><b>${bWbr(bShort(bS(si)))}</b><em>『${esc(B.films[si].j.title)}』</em><strong>${fmt(B.films[si])}</strong></li>`).join("")}</ol></div>`};
+ $("#bRk").innerHTML=`<h3 class="brkh">部門別ランキング</h3>`+R2("💰 世界興行収入",f=>f.se.gross,f=>fmtUSD(f.se.gross))+R2("🎬 映画の完成度",f=>f.avg,f=>f.avg.toFixed(1))+R2("🎖 アカデミー賞ノミネート数",f=>f.se.noms,f=>f.se.noms+"部門")+R2("🏆 アカデミー賞受賞数",f=>f.se.wins,f=>f.se.wins+"部門");
+ bSave();$("#bEnd").insertAdjacentHTML("afterbegin",`<p class="bmsg">通算成績：${ST.battle.played}戦 ${ST.battle.wins}勝（2位${ST.battle.places[1]}回・3位${ST.battle.places[2]}回）</p><div class="share"><button class="xbtn" id="bX"><b>𝕏</b> で結果をポスト</button></div>`);
+ $("#bEnd").hidden=false}
+/* 対戦成績の保存（1試合につき1回）。あなたの作品は過去作品にも残す（続編の対象外） */
+function bSave(){if(B.saved)return;B.saved=true;const pl=B.rank.indexOf(0),f=B.films[0];
+ const bt=ST.battle||(ST.battle={played:0,wins:0,places:[0,0,0],best:null});bt.played++;bt.places[pl]++;if(pl===0)bt.wins++;
+ if(!bt.best||f.sc.total>bt.best.score)bt.best={score:f.sc.total,title:f.j.title};
+ const e={id:Date.now(),date:new Date().toISOString(),j:f.j,c:f.c,a:f.a,avg:f.avg,rk:f.rk,bd:["対戦モード "+(pl+1)+"位",...f.bd],se:f.se,sp:f.sp,picks:f.picks.map(p=>({n:p.n,t:p.t||0})),combos:f.combos,battle:{place:pl+1,score:f.sc.total,studio:B.st[0].name}};
+ ST.history=[e,...(ST.history||[])].slice(0,300);save()}
+function bShareText(){const R=B.rank,pl=R.indexOf(0)+1,f=B.films[0],md=["🥇","🥈","🥉"];
+ const head=pl===1?`🏆 シネマ・ルーレット対戦モードで優勝！`:`🎬 シネマ・ルーレット対戦モードで${pl}位`;
+ const mine=`『${f.j.title}』（${f.picks[0].n}）${f.sc.total.toFixed(1)}点`;
+ const lines=R.map((si,k)=>`${md[k]}${si===0?"わたし":bS(si).pre}『${B.films[si].j.title}』${B.films[si].sc.total.toFixed(1)}点`);
+ const build=(o)=>[head,o.mine?mine:"",o.rank?lines.join("\n"):"",o.cta?(pl===1?"AI映画会社に勝てるか挑戦してみて👇":"あなたはAI映画会社に勝てる？👇"):"","#シネマルーレット"].filter(Boolean).join("\n");
+ for(const o of [{rank:1,cta:1},{rank:1},{mine:1,cta:1},{mine:1}]){const t=build(o);if(xw(t)+24<=278)return t}return build({})}
+function bDetail(si){const st=bS(si),f=B.films[si],se=f.se,j=f.j,sc=f.sc,bz=bizTier(se);B.detailY=scrollY;
+ $("#bMain").innerHTML=`<button class="sub back" id="bBack">← 最終結果へ戻る</button>
+ <div class="bround"><small style="color:${B_COL[si]}">${esc(st.name)}</small></div>
+ <div class="poster" id="bPoster">${posterHTML(f,"b")}</div>
+ <div class="card"><h2 class="ttl" style="font-size:26px">${esc(j.title)}</h2><div class="orig">${esc(j.original_title||"")}</div><p class="tagl">${esc(j.tagline||"")}</p><p class="syn">${esc(j.synopsis||"")}</p></div>
+ <div class="card"><h3>キャスト・制作情報</h3>${bCastHTML(f)}<div class="bbo"><span>製作 <b>${bWbr(st.name)}</b></span><span>製作費 <b>${fmtUSD(se.budget)}</b></span></div></div>
+ <div class="card"><h3>評価</h3><div class="bbo"><span>批評家 <b>${f.c.toFixed(1)}</b></span><span>観客 <b>${f.a.toFixed(1)}</b></span><span>ランク <b>${f.rk.r}：${esc(f.rk.name)}</b></span><span>総合スコア <b>${sc.total.toFixed(1)}点</b></span></div><p class="rev" style="margin-top:10px">${esc(j.critic_review||"")}</p><div class="by">— ${esc(j.critic_name||"")}（${esc(j.critic_outlet||"")}）</div></div>
+ <div class="card biz${hitTier(se)?" top":""}"><h3>興行成績</h3>${bz?`<span class="tier ${bz.c}">${bz.t}</span>`:""}<div class="bizrow"><b>${fmtUSD(se.gross)}</b><span>${rankLabel(se.rankY)}</span></div><div class="bbo"><span>北米 <b>${fmtUSD(se.dom)}</b></span><span>海外 <b>${fmtUSD(se.gross-se.dom)}</b></span><span>製作費 <b>${fmtUSD(se.budget)}</b></span><span>収益率 <b>${(se.gross/se.budget).toFixed(1)}倍</b></span></div></div>
+ <div class="card aw${se.noms?"":" zero"}"><h3>アカデミー賞 ${se.noms?`${se.noms}部門ノミネート${se.wins?`・${se.wins}部門受賞`:""}`:"ノミネートなし"}</h3>${se.noms?`<ul>${awardListHTML(se,true)}</ul>`:""}</div>
+ <div class="card"><h3>採点の内訳</h3>${bBar("完成度",sc.q,B_COL[si])}${bBar("興行",sc.bo,B_COL[si])}<p class="bnote" style="margin:-2px 0 6px 64px">規模 ${sc.scale.toFixed(1)}点＋収益率 ${sc.roi.toFixed(1)}点</p>${bBar("ノミネート",sc.nm,B_COL[si])}${bBar("受賞",sc.wn,B_COL[si])}</div>
+ <button class="sub" id="bBack2">← 最終結果へ戻る</button>`;scrollTo({top:0})}
+function bBackFinal(){const R=B.rank,w=R[0],ws=bS(w);bFinalStatic();setTimeout(()=>scrollTo({top:B.detailY||0}),0)}
+function bFinalStatic(){const R=B.rank,w=R[0],ws=bS(w);
+ $("#bMain").innerHTML=`<div class="bround"><small>FINAL RESULTS</small><h2>最終結果発表</h2></div><div id="bPl">${[0,1,2].map(pl=>bPlaceHTML(R[pl],pl)).join("")}</div><div id="bWin"></div><div id="bRk"></div><div class="bctl" id="bEnd"><div class="share"><button class="xbtn" id="bX"><b>𝕏</b> で結果をポスト</button></div><button class="go" id="bAgain">🎬 もう一度対戦する</button><button class="sub" id="bQuit2">モード選択へ戻る</button></div>`;
+ const saved=B._rk;$("#bWin").innerHTML=B._win;$("#bRk").innerHTML=saved}
+$("#sBattle").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.id==="bReroll"){const used=new Set(B.st.map(s=>s.pre));let x;do{x=rnd(B_PRE)}while(used.has(x));B.st[0].pre=x;B.st[0].name=x+rnd(B_SUF);SFX.tick();bIntro();return}
+ if(t.id==="bStart")return bStart();
+ if(t.id==="bGo")return bSpin();
+ if(t.id==="bNext")return bNext();
+ if(t.id==="bNextFilm")return B.view<2?bFilm(B.view+1):bCeremony();
+ if(t.id==="bMore"){$("#bRevT").textContent=B.films[B.show[B.view]].j.critic_review;t.remove();return}
+ if(t.id==="bCerNext")return bCerNext(false);
+ if(t.id==="bCerAll")return bCerNext(true);
+ if(t.id==="bFinal")return bFinal();
+ if(t.classList.contains("bdet")){B._win=$("#bWin").innerHTML;B._rk=$("#bRk").innerHTML;return bDetail(+t.dataset.si)}
+ if(t.id==="bBack"||t.id==="bBack2")return bBackFinal();
+ if(t.id==="bAgain")return openBattle();
+ if(t.id==="bX"){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(bShareText())+"&url="+encodeURIComponent(SITE),"_blank","noopener");return}
+ if(t.id==="bQuit2"||t.id==="bTop"){B=null;show("sTop");tStats();return}
+ if(t.id==="bQuit"){if(!t.classList.contains("ask")){t.classList.add("ask");t.textContent="もう一度押すと対戦を終了します";setTimeout(()=>{t.classList.remove("ask");t.textContent="対戦をやめる"},3000);return}B=null;show("sTop");tStats();return}
+ if(t.classList.contains("bcb")){if(B.busy||B.turn>=3||B.order[B.turn]!==0)return;const k=+t.dataset.k;if(B.cand[k].by!=null)return;if(B.cand.filter(c=>c.by==null).length<2)return;bChoose(k,null)}});
+
+/* --- トップ（モード選択） --- */
+function tStats(){$("#tSt1").textContent=ST.films?`これまで${ST.films}本撮影`+(ST.best?` ・ 自己ベスト ${ST.best.avg.toFixed(1)}（${ST.best.rank}）`:""):"";
+ const bt=ST.battle;$("#tSt2").textContent=B&&B.phase!=="final"&&B.phase!=="intro"?"▶ 対戦の続きから再開できます":bt&&bt.played?`対戦成績 ${bt.played}戦${bt.wins}勝`+(bt.best?` ・ 最高 ${bt.best.score.toFixed(1)}点`:""):""}
+function goTop(){if(EVAL_ON||S.spinning||(B&&B.busy))return;$("#modal").hidden=true;$("#bkModal").hidden=true;show("sTop");tStats()}
+function goOrig(){ac();const done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);if(done&&S.idx>=5){reset();return}show("sCast")}
+function goBattle(){ac();if(B&&B.phase!=="final"&&B.phase!=="intro"){show("sBattle");return}openBattle()}
+$("#tOrig").addEventListener("click",goOrig);$("#tBat").addEventListener("click",goBattle);$("#toTop").addEventListener("click",goTop);
+/*/BATTLE-JS*/
 $("#next").addEventListener("click",poster);
 $("#again").addEventListener("click",reset);$("#seqb2").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#seqb").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
-$("#logo").addEventListener("click",e=>{e.preventDefault();$("#modal").hidden=true;
- const on=id=>!$(id).hidden,done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);
- if(EVAL_ON||S.spinning)return;
- if(done&&S.idx>=5){reset();return}
- if(on("#sCast")){scrollTo({top:0,behavior:RM?"auto":"smooth"});return}
- show("sCast")});
-reset();
+$("#logo").addEventListener("click",e=>{e.preventDefault();goTop()});
+reset();show("sTop");tStats();
 }
 </script>
 </body>
