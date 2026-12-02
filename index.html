@@ -521,12 +521,23 @@ if(!ST.hall&&ST.history&&ST.history.length)ST.hall=[...ST.history].sort((x,y)=>y
 /* sound */
 let AC=null;
 const ACK=()=>window.AudioContext||window.webkitAudioContext;
-const ac=()=>{if(!ST.sound)return null;try{if(!AC)AC=new(ACK())();if(AC.state!=="running"&&AC.state!=="closed")AC.resume().catch(()=>{})}catch(e){AC=null}return AC};
-/* 他アプリから戻った後に音が止まる対策（iOSは"interrupted"のまま戻らないことがある） */
-function audioUnlock(){if(!ST.sound)return;try{if(AC&&AC.state!=="running"){try{AC.close()}catch(e){}AC=null}if(!AC)AC=new(ACK())();if(AC.state!=="running")AC.resume().catch(()=>{});const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){AC=null}}
-["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
-const audioWake=()=>{if(AC&&document.visibilityState==="visible"&&AC.state!=="running")AC.resume().catch(()=>{})};
-document.addEventListener("visibilitychange",audioWake);window.addEventListener("pageshow",audioWake);window.addEventListener("focus",audioWake);
+/* 音声エンジン：途中で鳴らなくなる問題への対策
+   - iOSは通知音・着信・画面ロック等で AudioContext が "interrupted" になり、復帰後も無音のまま "running" と報告することがある
+   - そのため「中断を検知したら、次のタップで作り直す」「時計が止まっていたら作り直す」を行う */
+let AC_STALE=false,AC_T=0,AC_W=0,AC_BORN=0;
+function acNew(){try{if(AC&&AC.state!=="closed")AC.close().catch(()=>{})}catch(e){}AC=null;AC_STALE=false;
+ try{AC=new(ACK())();AC.onstatechange=()=>{if(!AC)return;if(AC.state==="interrupted"||AC.state==="suspended"){AC_STALE=true;if(document.visibilityState==="visible")AC.resume().catch(()=>{})}};AC_T=AC.currentTime;AC_W=AC_BORN=performance.now()}catch(e){AC=null}return AC}
+function acStalled(){if(!AC||AC.state!=="running")return false;const now=performance.now(),t=AC.currentTime,dw=now-AC_W,stalled=dw>1500&&t-AC_T<.05;if(dw>500){AC_T=t;AC_W=now}return stalled}
+const ac=()=>{if(!ST.sound)return null;if(!AC||AC.state==="closed")acNew();if(AC&&AC.state!=="running")AC.resume().catch(()=>{});return AC};
+function audioUnlock(e){if(!ST.sound)return;
+ const fresh=AC&&performance.now()-AC_BORN<1200;
+ if(!AC||AC.state==="closed"||(!fresh&&(AC_STALE||AC.state!=="running"||acStalled())))acNew();
+ if(!AC)return;if(AC.state!=="running")AC.resume().catch(()=>{});
+ try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(x){}}
+/* iOSは pointerdown では音声の再開が許可されないため、touchend / click / keydown で行う */
+["touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){AC_STALE=true}else if(AC&&AC.state!=="running")AC.resume().catch(()=>{})});
+window.addEventListener("pageshow",e=>{if(e.persisted)AC_STALE=true});
 function tone(f,d,type="sine",v=.12,delay=0,to){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,v=.08,delay=0,freq=1200){const a=ac();if(!a)return;const t=a.currentTime+delay,b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="bandpass";f.frequency.value=freq;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(a.destination);s.start(t)}
 const SFX={
