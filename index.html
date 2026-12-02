@@ -184,7 +184,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .nr{font:clamp(34px,10vw,52px)/1 "Bebas Neue";text-align:center;color:#fff;letter-spacing:.06em;text-shadow:0 0 20px #ff3b8b,0 0 40px #ff3b8b;animation:pulse .6s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(1.06)}}
 /* poster */
-#poster.short{aspect-ratio:auto;padding:14px 16px 12px}#poster.short .porig{margin:4px 0 6px}#poster.short .ptag{margin:0 0 8px}#poster.short .pscore{margin-bottom:8px}#poster.short .pq{margin:0 0 8px}
+.poster.short{aspect-ratio:auto;padding:14px 16px 12px}.poster.short .porig{margin:4px 0 6px}.poster.short .ptag{margin:0 0 8px}.poster.short .pscore{margin-bottom:8px}.poster.short .pq{margin:0 0 8px}
 .poster{position:relative;max-width:440px;margin:0 auto;aspect-ratio:2/3.05;border-radius:6px;overflow:hidden;background:#090607;box-shadow:0 30px 80px #000c,0 0 0 1px #3a2a1c;display:flex;flex-direction:column;text-align:center;padding:18px 18px 14px}
 .poster svg.art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .poster>*:not(svg){position:relative;z-index:1}
@@ -1284,12 +1284,13 @@ function posterHTML(f,u){
 }
 function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
 const svh=()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:100svh;width:0;visibility:hidden";document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h||Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||innerHeight)};
-/* ポスター＋シェア＋もう一本撮る が1画面に収まるよう高さを調整 */
-function fitPoster(){const el=$("#poster"),ag=$("#again");if($("#sPoster").hidden)return;el.style.height="";el.classList.remove("short");
+/* ポスター＋シェア（＋もう一本撮る）が1画面に収まるよう高さを調整 */
+function fitOne(el,ag,sec){if($(sec).hidden||!ag)return;el.style.height="";el.classList.remove("short");
  const r=el.getBoundingClientRect(),nat=r.height,top=r.top+scrollY,below=ag.getBoundingClientRect().bottom-r.bottom,vh=Math.min(svh(),innerHeight);
  let h=Math.min(nat,Math.floor(vh-top-below-12));if(h>=nat)return;el.style.height=h+"px";el.classList.add("short");
  if(el.scrollHeight>el.clientHeight+1)el.style.height=el.scrollHeight+"px"}
-addEventListener("resize",()=>{if(!$("#sPoster").hidden&&scrollY<40)fitPoster()});
+function fitPoster(){fitOne($("#poster"),$("#again"),"#sPoster");fitOne($("#fposter"),$("#fdetail .share"),"#sFilm")}
+addEventListener("resize",()=>{if(scrollY<40)fitPoster()});
 /* share */
 let SHARE_F=null;const SITE="https://cinema-roulette.com/";
 const xw=t=>[...t].reduce((n,c)=>n+(c.codePointAt(0)>0x10FF?2:1),0);
@@ -1355,7 +1356,7 @@ function openFilm(id){const f=(ST.history||[]).find(x=>x.id===id)||(ST.hall||[])
  <div class="card rev"><h3>批評</h3><p>${esc(j.critic_review||"")}</p><div class="by">— ${esc(j.critic_name||"")}（${esc(j.critic_outlet||"")}）</div></div>
  <div class="card fans"><h3>ファンの声</h3>${(j.fans||[]).map(fanHTML).join("")}</div>
  ${hallIdx>=0?`<p class="note">${["🥇","🥈","🥉"][hallIdx]} ベスト3の作品は自動で保存されるため、消せません。</p>`:`<button class="sub del" data-id="${f.id}">この作品を記録から消す</button>`}`;
- show("sFilm")}
+ show("sFilm");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
 $("#hib").addEventListener("click",openHist);$("#hib2").addEventListener("click",openHist);
 $("#hback").addEventListener("click",()=>{S.idx>=5&&FILM?show("sPoster"):show("sCast")});
 $("#fback").addEventListener("click",openHist);$("#fback2").addEventListener("click",openHist);
