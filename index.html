@@ -210,6 +210,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .pb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 .pb span{font-size:10px;border:1px solid var(--gold2);color:var(--gold);padding:1px 6px;border-radius:9px}
 .after{margin-top:18px;display:grid;gap:10px}
+.evnext{display:grid;gap:10px;margin-top:6px}.evnext .seqgo{margin-top:0}
 .share{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;padding:10px 12px 12px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0,#3a2312 0,#1a0f0b 55%,#0e0807 100%);border:1px solid #8a6a2e;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #e8c16522,inset 0 1px 0 #ffe7a833,0 8px 24px #000a,0 0 22px #e8c16518}
 .share[hidden]{display:none}
 .share::before{content:"✦ この1本をシェア ✦";grid-column:1/-1;text-align:center;font:800 13px/1.2 "Shippori Mincho B1",serif;letter-spacing:.18em;background:linear-gradient(90deg,#b8862f,#ffe7a8 50%,#b8862f);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -419,7 +420,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
   <div class="card rev fade" id="cRev"><h3>批評</h3><p id="rRev"></p><div class="by" id="rBy"></div></div>
   <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
   <div class="card fans fade" id="cFans"><h3>ファンの声</h3><div id="rFans"></div></div>
-    <button class="go fade" id="next">次へ</button>
+    <div class="evnext fade" id="evNext"><button class="go" id="again2">次の作品を撮る</button><button class="sub seqgo" id="seqb2" hidden>🎞 続編を撮る</button><button class="sub" id="next">🖼 ポスターを見る</button></div>
  </div>
 </section>
 
@@ -427,7 +428,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="poster" id="poster"></div>
  <div class="after">
   <div class="share"><button class="xbtn" id="xpost"><b>𝕏</b> でポスト</button><button class="sub" id="ximg">🖼 画像で共有</button></div>
-  <button class="go" id="again">もう一本撮る</button>
+  <button class="go" id="again">次の作品を撮る</button>
   <button class="sub seqgo" id="seqb" hidden>🎞 続編を撮る</button>
   <button class="sub" id="hib2">🎞 過去作品を見る</button>
   <button class="sub" id="trb2">🏆 トロフィーを見る</button>
@@ -1269,7 +1270,7 @@ async function evaluate(){
  $("#rPts").innerHTML=(j.points||[]).map(p=>`<li><span class="mk m${"◎○△✕".indexOf(p.mark)}">${p.mark}</span>${esc(p.label)}</li>`).join("");
  $("#rRev").textContent=j.critic_review||"";$("#rBy").textContent=`— ${j.critic_name||""}（${j.critic_outlet||""}）`;
  $("#rFans").innerHTML=(j.fans||[]).map(fanHTML).join("");
- $("#loading").hidden=true;$("#res").hidden=false;$("#next").hidden=true;$("#evShare").hidden=true;
+ $("#loading").hidden=true;$("#res").hidden=false;$("#evNext").hidden=true;$("#evShare").hidden=true;
  fadeIn("#cTitle");SFX.chime();await sleep(RM?200:1400);
  fadeIn("#cCrit");fadeIn("#cAud");await sleep(300);
  await countUp($("#vCrit"),c);SFX.stop();if(bonus)$("#bCrit").textContent=`コンビボーナス +${bonus.toFixed(1)} 込み`;
@@ -1311,7 +1312,7 @@ async function evaluate(){
   overlay("ov cultov","",3400);eventFX("cult",`伝説の<br>カルト映画に！<small>酷評をよそに、熱狂的なファンが離さない</small>`,3200);BGM.cult();buzz([150,80,150]);await sleep(RM?400:3300)}
  else $("#cFans").querySelector("h3").textContent="ファンの声";
  record();
- fadeIn("#cPts");await sleep(300);fadeIn("#cRev");SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");await sleep(300);fadeIn("#cFans");await sleep(300);EVAL_ON=false;$("#next").hidden=false;fadeIn("#next");
+ fadeIn("#cPts");await sleep(300);fadeIn("#cRev");SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");await sleep(300);fadeIn("#cFans");await sleep(300);EVAL_ON=false;{const e=FILM&&FILM.entry,b=$("#seqb2"),ok=!!e&&seqState(e)==="ok";b.hidden=!ok;if(ok)b.textContent=`🎞 続編・リブートを撮る（シリーズ第${serOf(e).part+1}作）`}$("#evNext").hidden=false;fadeIn("#evNext");
 }
 function boxOffice(v){const d=document.createElement("div");d.className="ov boxo";d.innerHTML='<div><small>全世界興行収入</small><b>$0</b><span>WORLDWIDE BOX OFFICE</span></div>';document.body.appendChild(d);
  const b=d.querySelector("b"),t0=performance.now(),dur=RM?300:2200;const f=n=>{const k=Math.min(1,(n-t0)/dur),x=Math.round(v*(1-Math.pow(1-k,3)));b.textContent="$"+x.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>d.remove(),4600)}
@@ -1491,7 +1492,7 @@ function posterHTML(f,u){
  <div class="pbill">${esc(gn.n)}<br>Directed by <b>${esc(d.n)}</b>
   ${(f.bd.length||f.combos.length||f.rk.kind||awardBadges(f.se).length)?`<div class="pb">${awardBadges(f.se).map(b=>`<span class="pa">${esc(b)}</span>`).join("")}${f.rk.kind?`<span>${esc(f.rk.name)}</span>`:""}${f.bd.map(b=>`<span>${esc(b)}</span>`).join("")}${f.combos.map(c=>`<span>GOLDEN DUO ${esc(c[0])}×${esc(c[1])}</span>`).join("")}${(f.sp||[]).filter(x=>x.type!=="duo").map(x=>`<span>${esc(x.en)}</span>`).join("")}</div>`:""}</div>`;
 }
-function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;{const e=FILM.entry,st=seqState(e),b=$("#seqb");b.hidden=st==="none";b.disabled=st!=="ok";b.classList.toggle("locked",st==="lock");b.textContent=st==="ok"?`🎞 続編を撮る（シリーズ第${serOf(e).part+1}作）`:SEQ_LOCK}show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
+function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;{const e=FILM.entry,st=seqState(e),b=$("#seqb");b.hidden=st==="none";b.disabled=st!=="ok";b.classList.toggle("locked",st==="lock");b.textContent=st==="ok"?`🎞 続編・リブートを撮る（シリーズ第${serOf(e).part+1}作）`:SEQ_LOCK}show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
 const svh=()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:100svh;width:0;visibility:hidden";document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h||Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||innerHeight)};
 /* ポスター＋シェア（＋もう一本撮る）が1画面に収まるよう高さを調整 */
 function fitOne(el,ag,sec){if($(sec).hidden||!ag)return;el.style.height="";el.classList.remove("short");
@@ -1579,7 +1580,7 @@ $("#fdetail").addEventListener("click",e=>{const b=e.target.closest(".del");if(!
  if(!b.classList.contains("ask")){b.classList.add("ask");b.textContent="もう一度押すと消えます";clearTimeout(delAsk);delAsk=setTimeout(()=>{b.classList.remove("ask");b.textContent="この作品を記録から消す"},3000);return}
  ST.history=(ST.history||[]).filter(x=>x.id!==+b.dataset.id);save();openHist()});
 $("#next").addEventListener("click",poster);
-$("#again").addEventListener("click",reset);
+$("#again").addEventListener("click",reset);$("#again2").addEventListener("click",reset);$("#seqb2").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#seqb").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#logo").addEventListener("click",e=>{e.preventDefault();$("#modal").hidden=true;
  const on=id=>!$(id).hidden,done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);
