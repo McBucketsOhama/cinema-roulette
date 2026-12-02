@@ -1791,19 +1791,20 @@ const B_STUDIOS=[["グランドクレスト","グランドクレスト・ピク�
 const B_SHUF=a=>{const o=a.slice();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
 function bNames(){return B_SHUF(B_STUDIOS).slice(0,3).map(([pre,name])=>({pre,name}))}
 let B=null;
+const bTop0=()=>{document.documentElement.scrollTop=0;document.body.scrollTop=0;scrollTo(0,0)};
 const bS=i=>B.st[i];
 const bShort=st=>st.ai?st.pre:"あなた";
 const bWbr=t=>esc(t).replace(/([・＆])/g,"$1<wbr>");
 function openBattle(){ac();const nm=bNames();
  B={phase:"intro",round:0,order:[],cand:[],turn:0,busy:false,
   st:[{id:"P",ai:null,...nm[0],picks:[null,null,null,null,null]},{id:"A",ai:"A",...nm[1],picks:[null,null,null,null,null]},{id:"B",ai:"B",...nm[2],picks:[null,null,null,null,null]}]};
- show("sBattle");bIntro()}
+ show("sBattle");bIntro();bTop0()}
 function bIntro(){const d=["あなたが経営する映画会社。ドラフトで最高の映画を作り上げよう","AI映画会社。スターと大作で、興行収入の頂点を狙う","AI映画会社。作家性と演技力で、アカデミー賞の栄冠を狙う"],t=["あなたの会社","AI・興行重視","AI・作品の質重視"],ic=["🎬","💰","🏆"];
  $("#bMain").innerHTML=`<div class="bhead"><small>BATTLE MODE</small><h2>対戦モード</h2><p>3つの映画会社が、同じ候補からジャンル・監督・主演・助演・悪役をドラフト。完成した映画の完成度・興行・アカデミー賞で競い合います。</p></div>
  <div class="bvs">${B.st.map((st,i)=>`<div class="bstc${i===0?" me":""}" style="--c:${B_COL[i]}"><div class="bic">${ic[i]}</div><div class="bsti"><span class="btyp">${t[i]}</span><b>${bWbr(st.name)}</b><small>${d[i]}</small></div>${i===0?`<button class="brr" id="bReroll" aria-label="社名を変える">🎲</button>`:""}</div>`).join(`<div class="bvsx">VS</div>`)}</div>
  <div class="brule"><b>ドラフトのルール</b><ul><li>ラウンドごとにルーレットで候補が3つ決まり、3社が1つずつ指名します</li><li>選ぶ順番は毎ラウンド入れ替わり、前のラウンドで最後だった会社が最初になります</li><li>最後の会社は、残った1つに自動で決まります</li></ul></div>
  <button class="go" id="bStart">🎬 ドラフト開始</button><button class="sub tback" id="bTop">← モード選択へ戻る</button>`}
-function bStart(){B.phase="draft";B.round=0;B.order=B_SHUF([0,1,2]);bRound()}
+function bStart(){B.phase="draft";B.round=0;B.order=B_SHUF([0,1,2]);bRound();bTop0()}
 function bRound(){B.cand=[];B.turn=0;B.busy=false;bDraftHTML();bMsg(`${B_ROUND[B.round]}の候補をルーレットで決めます`);$("#bGo").textContent=`🎰 ${B_ROUND[B.round]}の候補を回す`;$("#bGo").hidden=false;$("#bGo").disabled=false}
 function bDraftHTML(){const r=B.round;
  $("#bMain").innerHTML=`<div class="bround"><small>ROUND ${r+1} / 5</small><h2>${B_ROUND[r]}${r===0?"選択":"ドラフト"}</h2></div>
@@ -1868,7 +1869,7 @@ function bChoose(k,why){const si=B.order[B.turn],st=bS(si),c=B.cand[k];if(!c||c.
 function bRoundEnd(){bCands();const last=B.round===4;$("#bNext").hidden=false;
  if(!last){B.order=[B.order[2],B.order[0],B.order[1]];$("#bNext").textContent=`次へ：${B_ROUND[B.round+1]}ドラフト`}
  else{$("#bNext").textContent="🎬 3社の映画を制作する"}}
-function bNext(){if(B.round<4){B.round++;bRound();scrollTo({top:0,behavior:RM?"auto":"smooth"})}else bProduce()}
+function bNext(){if(B.round<4){B.round++;bRound();bTop0()}else bProduce()}
 /* --- 映画制作 --- */
 function bMake(st,usedT){const sv=S;let f;
  S={picks:st.picks.slice(),idx:5,retake:0,spinning:false,combos:[],specials:[],seq:null};S.combos=calcCombos();S.specials=calcSpecials();
@@ -1998,16 +1999,16 @@ $("#sBattle").addEventListener("click",e=>{const t=e.target.closest("button");if
  if(t.id==="bBack"||t.id==="bBack2")return bBackFinal();
  if(t.id==="bAgain")return openBattle();
  if(t.id==="bX"){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(bShareText())+"&url="+encodeURIComponent(SITE),"_blank","noopener");return}
- if(t.id==="bQuit2"||t.id==="bTop"){B=null;show("sTop");tStats();return}
- if(t.id==="bQuit"){if(!t.classList.contains("ask")){t.classList.add("ask");t.textContent="もう一度押すと対戦を終了します";setTimeout(()=>{t.classList.remove("ask");t.textContent="対戦をやめる"},3000);return}B=null;show("sTop");tStats();return}
+ if(t.id==="bQuit2"||t.id==="bTop"){B=null;show("sTop");tStats();bTop0();return}
+ if(t.id==="bQuit"){if(!t.classList.contains("ask")){t.classList.add("ask");t.textContent="もう一度押すと対戦を終了します";setTimeout(()=>{t.classList.remove("ask");t.textContent="対戦をやめる"},3000);return}B=null;show("sTop");tStats();bTop0();return}
  if(t.classList.contains("bcb")){if(B.busy||B.turn>=3||B.order[B.turn]!==0)return;const k=+t.dataset.k;if(B.cand[k].by!=null)return;if(B.cand.filter(c=>c.by==null).length<2)return;bChoose(k,null)}});
 
 /* --- トップ（モード選択） --- */
 function tStats(){$("#tSt1").textContent=ST.films?`これまで${ST.films}本撮影`+(ST.best?` ・ 自己ベスト ${ST.best.avg.toFixed(1)}（${ST.best.rank}）`:""):"";
  const bt=ST.battle;$("#tSt2").textContent=B&&B.phase!=="final"&&B.phase!=="intro"?"▶ 対戦の続きから再開できます":bt&&bt.played?`対戦成績 ${bt.played}戦${bt.wins}勝`+(bt.best?` ・ 最高 ${bt.best.score.toFixed(1)}点`:""):""}
-function goTop(){if(EVAL_ON||S.spinning||(B&&B.busy))return;$("#modal").hidden=true;$("#bkModal").hidden=true;show("sTop");tStats()}
+function goTop(){if(EVAL_ON||S.spinning||(B&&B.busy))return;$("#modal").hidden=true;$("#bkModal").hidden=true;show("sTop");tStats();bTop0()}
 function goOrig(){ac();const done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);if(done&&S.idx>=5){reset();return}show("sCast")}
-function goBattle(){ac();if(B&&B.phase!=="final"&&B.phase!=="intro"){show("sBattle");return}openBattle()}
+function goBattle(){ac();if(B&&B.phase!=="final"&&B.phase!=="intro"){show("sBattle");bTop0();return}openBattle()}
 $("#tOrig").addEventListener("click",goOrig);$("#tBat").addEventListener("click",goBattle);$("#toTop").addEventListener("click",goTop);
 /*/BATTLE-JS*/
 $("#next").addEventListener("click",poster);
