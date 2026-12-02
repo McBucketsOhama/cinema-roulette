@@ -395,7 +395,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 /* ===== 対戦モード ===== */
 #sBattle .bhead,#sBattle .bround{text-align:center;margin:4px 0 12px}
 .bhead small,.bround small{font:15px "Bebas Neue";letter-spacing:.3em;color:var(--gold)}
-.bhead h2,.bround h2{font:800 26px "Shippori Mincho B1",serif;margin:2px 0 6px;color:#fff;text-shadow:0 0 18px #e8c16566}
+.bhead h2,.bround h2{word-break:keep-all;overflow-wrap:anywhere;font:800 clamp(19px,6vw,26px)/1.3 "Shippori Mincho B1",serif;margin:2px 0 6px;color:#fff;text-shadow:0 0 18px #e8c16566}
 .bhead p{font-size:13px;line-height:1.7;color:var(--dim);margin:0}
 .bvs{display:grid;gap:6px;margin:14px 0}
 .bvsx{text-align:center;font:22px "Bebas Neue";letter-spacing:.2em;color:var(--gold2);line-height:1}
@@ -422,7 +422,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .bc{--ih:66px;position:relative;height:var(--ih);border-radius:8px;overflow:hidden;background:#060404;border:1px solid #2b1f18;transition:.25s}
 .bc .bwin{position:absolute;inset:0;overflow:hidden}
 .bc .bwin::after{content:"";position:absolute;inset:0;box-shadow:inset 0 10px 10px -8px #000,inset 0 -10px 10px -8px #000;pointer-events:none}
-.bc .it{height:calc(var(--ih) - 2px)}
+.bc .it{height:var(--ih)}
 .bc.ready{border-color:#4a3726}
 .bc.t3{box-shadow:inset 0 0 0 2px var(--gold),0 0 18px #ffd76a66;background:radial-gradient(#4a3510,#0b0703)}
 .bc.t2{box-shadow:inset 0 0 0 2px #ff9ad5,0 0 14px #ff9ad544;background:radial-gradient(#3a1230,#0b0508)}
@@ -463,7 +463,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .bme{font-style:normal;font-size:11px;margin-left:6px;padding:2px 6px;border-radius:6px;background:var(--gold);color:#1a1207;vertical-align:middle}
 .bfc{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
 .bcast{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:10px 0}
-.bcast span{background:#0d0908;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.3;color:#f0e6d2;word-break:keep-all}
+.bcast span{min-width:0;background:#0d0908;border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:12px;line-height:1.3;color:#f0e6d2;word-break:keep-all;overflow-wrap:anywhere}
 .bcast i{display:block;font-style:normal;font-size:10px;color:var(--dim)}
 .bsp{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bsp span{font:12px "Bebas Neue";letter-spacing:.08em;color:#1a1207;background:var(--gold);padding:4px 7px 3px;border-radius:4px}.bsp small{font:10px sans-serif;margin-left:4px}
 .bbd{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.bbd span{font-size:11px;padding:2px 7px;border-radius:8px;border:1px solid var(--gold2);color:var(--gold)}
@@ -490,10 +490,10 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .bbar2>div{height:8px;border-radius:4px;background:#2a1e16;overflow:hidden}.bbar2 i{display:block;height:100%;border-radius:4px}
 .bbar2 b{text-align:right;color:#fff;font-size:12.5px}
 .bdet{margin-top:10px;min-height:42px!important;font-size:13px}
-.bwin{text-align:center;padding:22px 14px;margin:6px 0 16px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#5a3d0e,#140d0c 70%);border:2px solid var(--gold);box-shadow:0 0 40px #ffd76a66;animation:popwin .8s cubic-bezier(.2,1.6,.4,1)}
-.bwin small{font:20px "Bebas Neue";letter-spacing:.5em;color:var(--gold)}
-.bwin b{display:block;font:800 26px/1.3 "Shippori Mincho B1",serif;color:#fff;text-shadow:0 0 20px #ffd76a;margin:6px 0;word-break:keep-all}
-.bwin p{margin:0 0 8px;color:#f0e6d2}.bwin em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
+.bwinner{text-align:center;padding:22px 14px;margin:6px 0 16px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#5a3d0e,#140d0c 70%);border:2px solid var(--gold);box-shadow:0 0 40px #ffd76a66;animation:popwin .8s cubic-bezier(.2,1.6,.4,1)}
+.bwinner small{font:20px "Bebas Neue";letter-spacing:.5em;color:var(--gold)}
+.bwinner b{display:block;font:800 26px/1.3 "Shippori Mincho B1",serif;color:#fff;text-shadow:0 0 20px #ffd76a;margin:6px 0;word-break:keep-all}
+.bwinner p{margin:0 0 8px;color:#f0e6d2}.bwinner em{font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}
 .brkh{font:800 18px "Shippori Mincho B1",serif;text-align:center;margin:18px 0 10px;color:var(--gold)}
 .brk h3{margin:0 0 8px;font-size:15px}.brk ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .brk li{display:grid;grid-template-columns:20px auto 1fr auto;align-items:center;gap:6px;padding:6px 8px;border-left:4px solid var(--c);background:#0d0908;border-radius:6px;font-size:12.5px}
@@ -1900,7 +1900,7 @@ async function bProduce(){if(B.phase!=="draft")return;B.phase="produce";const us
  const PH=["クランクイン","撮影中","編集中","完成！"];
  for(let s=0;s<4;s++){B.st.forEach((st,i)=>{const b=$("#bbar"+i);if(b){b.style.width=((s+1)*25-(s<3?Math.random()*8:0))+"%"}const t=$("#bph"+i);if(t)t.textContent=PH[s]});SFX.tick();await sleep(RM?150:650)}
  SFX.chime();await sleep(RM?200:600);bFilm(0)}
-function bCastHTML(f){const [g,d,l,s,v]=f.picks;return `<div class="bcast"><span><i>ジャンル</i>${esc(g.n)}</span><span><i>監督</i>${bWbr(d.n)}</span><span><i>主演</i>${bWbr(l.n)}</span><span><i>助演</i>${bWbr(s.n)}</span><span><i>悪役</i>${bWbr(v.n)}</span></div>`}
+function bCastHTML(f){const [g,d,l,s,v]=f.picks;return `<div class="bcast"><span><i>ジャンル</i>${bWbr(g.n)}</span><span><i>監督</i>${bWbr(d.n)}</span><span><i>主演</i>${bWbr(l.n)}</span><span><i>助演</i>${bWbr(s.n)}</span><span><i>悪役</i>${bWbr(v.n)}</span></div>`}
 async function bFilm(k){const si=B.show[k],st=bS(si),f=B.films[si],se=f.se,j=f.j,bz=bizTier(se);B.view=k;
  const rv=(j.critic_review||"").split("。").filter(Boolean),short=rv.slice(0,3).join("。")+"。",more=rv.length>3;
  $("#bMain").innerHTML=`<div class="bround"><small>FILM ${k+1} / 3</small><h2 style="color:${B_COL[si]}">${bWbr(st.name)}${st.ai?"":"<em class=\"bme\">あなた</em>"}</h2></div>
@@ -1950,7 +1950,7 @@ async function bFinal(){B.phase="final";const R=bRank();B.rank=R;
   $("#bPl").insertAdjacentHTML("afterbegin",bPlaceHTML(R[pl],pl));const el=$("#bPl").firstElementChild;el.classList.add("pop");(pl===0?SFX.legend:SFX.chime)();buzz(pl===0?[40,60,40]:25);
   if(pl>0)await sleep(RM?100:1100)}
  const w=R[0],ws=bS(w);$("#bFm").textContent="";
- $("#bWin").innerHTML=`<div class="bwin" style="--c:${B_COL[w]}"><small>WINNER</small><b>${bWbr(ws.name)}</b><p>『${esc(B.films[w].j.title)}』 ${B.films[w].sc.total.toFixed(1)}点</p><em>${w===0?"🏆 おめでとうございます！あなたの会社が優勝しました":`${esc(ws.pre)}が優勝。あなたは${R.indexOf(0)+1}位でした`}</em></div>`;
+ $("#bWin").innerHTML=`<div class="bwinner" style="--c:${B_COL[w]}"><small>WINNER</small><b>${bWbr(ws.name)}</b><p>『${esc(B.films[w].j.title)}』 ${B.films[w].sc.total.toFixed(1)}点</p><em>${w===0?"🏆 おめでとうございます！あなたの会社が優勝しました":`${esc(ws.pre)}が優勝。あなたは${R.indexOf(0)+1}位でした`}</em></div>`;
  if(burst){burst("star",80,["#ffd76a","#fff",B_COL[w]]);setTimeout(()=>burst("conf",90,["#ffd76a","#ff7a59","#6fc3ff","#fff"]),300)}
  $("#bWin").scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
  const R2=(lab,key,fmt)=>{const o=[0,1,2].sort((a,b)=>key(B.films[b])-key(B.films[a]));const rk=o.map(si=>1+o.filter(x=>key(B.films[x])>key(B.films[si])).length);return `<div class="card brk"><h3>${lab}</h3><ol>${o.map((si,k)=>`<li style="--c:${B_COL[si]}"><span>${rk[k]}</span><b>${bWbr(bShort(bS(si)))}</b><em>『${esc(B.films[si].j.title)}』</em><strong>${fmt(B.films[si])}</strong></li>`).join("")}</ol></div>`};
