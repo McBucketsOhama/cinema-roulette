@@ -420,7 +420,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
   <div class="card rev fade" id="cRev"><h3>批評</h3><p id="rRev"></p><div class="by" id="rBy"></div></div>
   <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
   <div class="card fans fade" id="cFans"><h3>ファンの声</h3><div id="rFans"></div></div>
-    <div class="evnext fade" id="evNext"><button class="go" id="next">次へ</button><button class="sub seqgo" id="seqb2" hidden>🎞 続編を撮る</button></div>
+    <div class="evnext fade" id="evNext"><button class="go" id="next">次へ</button><button class="sub seqgo" id="seqb2" hidden>🎞 続編・リブートを撮る</button></div>
  </div>
 </section>
 
@@ -429,7 +429,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="after">
   <div class="share"><button class="xbtn" id="xpost"><b>𝕏</b> でポスト</button><button class="sub" id="ximg">🖼 画像で共有</button></div>
   <button class="go" id="again">次の作品を撮る</button>
-  <button class="sub seqgo" id="seqb" hidden>🎞 続編を撮る</button>
+  <button class="sub seqgo" id="seqb" hidden>🎞 続編・リブートを撮る</button>
   <button class="sub" id="hib2">🎞 過去作品を見る</button>
   <button class="sub" id="trb2">🏆 トロフィーを見る</button>
  </div>
@@ -1426,7 +1426,7 @@ function openRecs(){const R=ST.rec,ids=new Set([...(ST.history||[]),...(ST.hall|
  ${castRec(R)}
  ${zk("監督の十八番図鑑",ALLSIG,R.sig||[],ALLSIG.map(d=>[d,d,SIG[d]]).sort((x,y)=>((R.sig||[]).includes(y[0])?1:0)-((R.sig||[]).includes(x[0])?1:0)),"人",(a,b)=>`${esc(a)} — ${esc(b)}`,"？？？ — ？？？")}`:'<p class="note">まだ記録がありません。1本撮ると、ここに記録されます。</p>'}
 function seriesRec(){const H=ST.history||[],ids=[...new Set(H.filter(h=>h.ser&&h.ser.part>1).map(h=>h.ser.id))];
- if(!ids.length)return `<div class="rsec"><h3>シリーズ記録</h3><p class="note">ポスター画面や過去作品から「続編を撮る」でシリーズを作れます（第3作まで）</p></div>`;
+ if(!ids.length)return `<div class="rsec"><h3>シリーズ記録</h3><p class="note">ポスター画面や過去作品から「続編・リブートを撮る」でシリーズを作れます（第3作まで）</p></div>`;
  const rows=ids.map(id=>{const fs=H.filter(h=>(h.ser&&h.ser.id===id)||h.id===id).sort((a,b)=>((a.ser&&a.ser.part)||1)-((b.ser&&b.ser.part)||1));const tot=fs.reduce((x,f)=>x+((f.se&&f.se.gross)||0),0);
   return `<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(fs[0].ser?fs[0].ser.base[0]:fs[0].j.title)} シリーズ</b><small>${fs.map(f=>`${(f.ser&&f.ser.part)||1}作目 ${f.rk.r}`).join(" → ")}</small></span><em style="font-size:16px">${fmtUSD(tot)}</em></div>`}).join("");
  return `<div class="rsec"><h3>シリーズ記録</h3><p class="note">シリーズ累計の全世界興行収入</p>${rows}</div>`}
@@ -1558,7 +1558,7 @@ function openFilm(id){const f=(ST.history||[]).find(x=>x.id===id)||(ST.hall||[])
  const hallIdx=(ST.hall||[]).findIndex(x=>x.id===id);
  $("#fposter").innerHTML=posterHTML(f,"h");
  const j=f.j;
- SHARE_F=f;$("#fdetail").innerHTML=`<div class="share"><button class="xbtn" data-sh="x"><b>𝕏</b> でポスト</button><button class="sub" data-sh="img">🖼 画像で共有</button></div>${seqState(f)==="ok"?`<button class="sub seqgo" data-sq="${f.id}">🎞 続編を撮る（シリーズ第${serOf(f).part+1}作）</button>`:seqState(f)==="lock"?`<button class="sub seqgo locked" disabled>${SEQ_LOCK}</button>`:""}${f.ser&&f.ser.part>1?`<p class="note" style="text-align:center;margin:8px 0 0">🎞 シリーズ第${f.ser.part}作${f.ser.reboot?"（リブート）":""}</p>`:""}<div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
+ SHARE_F=f;$("#fdetail").innerHTML=`<div class="share"><button class="xbtn" data-sh="x"><b>𝕏</b> でポスト</button><button class="sub" data-sh="img">🖼 画像で共有</button></div>${seqState(f)==="ok"?`<button class="sub seqgo" data-sq="${f.id}">🎞 続編・リブートを撮る（シリーズ第${serOf(f).part+1}作）</button>`:seqState(f)==="lock"?`<button class="sub seqgo locked" disabled>${SEQ_LOCK}</button>`:""}${f.ser&&f.ser.part>1?`<p class="note" style="text-align:center;margin:8px 0 0">🎞 シリーズ第${f.ser.part}作${f.ser.reboot?"（リブート）":""}</p>`:""}<div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
  <div class="card"><h2 class="ttl" style="font-size:26px">${esc(j.title)}</h2><div class="orig">${esc(j.original_title||"")}</div><p class="tagl">${esc(j.tagline||"")}</p><p class="syn">${esc(j.synopsis||"")}</p></div>
  ${f.se?`<div class="card biz${hitTier(f.se)?" top":""}"><h3>興行成績</h3><span class="tier ${bizTier(f.se).c}">${bizTier(f.se).t}</span><div class="bizrow"><b>${fmtUSD(f.se.gross)}</b><span>${rankLabel(f.se.rankY)}</span></div><small>${f.se.reason?esc(f.se.reason)+" ・ ":""}製作費 ${fmtUSD(f.se.budget)}${f.se.flop?"…製作費割れ":""}</small></div>`:""}
  ${f.se&&!f.se.noms?`<div class="card aw zero"><h3>アカデミー賞 ノミネート0部門</h3><ul>${NOAW}</ul></div>`:""}
