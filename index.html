@@ -502,7 +502,13 @@ if(!ST.hall&&ST.history&&ST.history.length)ST.hall=[...ST.history].sort((x,y)=>y
 
 /* sound */
 let AC=null;
-const ac=()=>{if(!ST.sound)return null;try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){AC=null}return AC};
+const ACK=()=>window.AudioContext||window.webkitAudioContext;
+const ac=()=>{if(!ST.sound)return null;try{if(!AC)AC=new(ACK())();if(AC.state!=="running"&&AC.state!=="closed")AC.resume().catch(()=>{})}catch(e){AC=null}return AC};
+/* 他アプリから戻った後に音が止まる対策（iOSは"interrupted"のまま戻らないことがある） */
+function audioUnlock(){if(!ST.sound)return;try{if(AC&&AC.state!=="running"){try{AC.close()}catch(e){}AC=null}if(!AC)AC=new(ACK())();if(AC.state!=="running")AC.resume().catch(()=>{});const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){AC=null}}
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,audioUnlock,{capture:true,passive:true}));
+const audioWake=()=>{if(AC&&document.visibilityState==="visible"&&AC.state!=="running")AC.resume().catch(()=>{})};
+document.addEventListener("visibilitychange",audioWake);window.addEventListener("pageshow",audioWake);window.addEventListener("focus",audioWake);
 function tone(f,d,type="sine",v=.12,delay=0,to){const a=ac();if(!a)return;const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
 function noise(d,v=.08,delay=0,freq=1200){const a=ac();if(!a)return;const t=a.currentTime+delay,b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="bandpass";f.frequency.value=freq;s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(a.destination);s.start(t)}
 const SFX={
