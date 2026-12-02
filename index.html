@@ -392,8 +392,8 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
   <div id="nr" class="nr fade" hidden>NEW RECORD!</div>
   <div class="card pts fade" id="cPts"><h3>評価のポイント</h3><ul id="rPts"></ul></div>
   <div class="card rev fade" id="cRev"><h3>批評</h3><p id="rRev"></p><div class="by" id="rBy"></div></div>
+  <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
   <div class="card fans fade" id="cFans"><h3>ファンの声</h3><div id="rFans"></div></div>
-    <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
     <button class="go fade" id="next">次へ</button>
  </div>
 </section>
@@ -1132,7 +1132,7 @@ async function evaluate(){
   overlay("ov cultov","",3400);eventFX("cult",`伝説の<br>カルト映画に！<small>酷評をよそに、熱狂的なファンが離さない</small>`,3200);BGM.cult();buzz([150,80,150]);await sleep(RM?400:3300)}
  else $("#cFans").querySelector("h3").textContent="ファンの声";
  record();
- fadeIn("#cPts");await sleep(300);fadeIn("#cRev");await sleep(300);fadeIn("#cFans");await sleep(300);EVAL_ON=false;SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");$("#next").hidden=false;fadeIn("#next");
+ fadeIn("#cPts");await sleep(300);fadeIn("#cRev");SHARE_F=FILM;$("#evShare").hidden=false;fadeIn("#evShare");await sleep(300);fadeIn("#cFans");await sleep(300);EVAL_ON=false;$("#next").hidden=false;fadeIn("#next");
 }
 function boxOffice(v){const d=document.createElement("div");d.className="ov boxo";d.innerHTML='<div><small>全世界興行収入</small><b>$0</b><span>WORLDWIDE BOX OFFICE</span></div>';document.body.appendChild(d);
  const b=d.querySelector("b"),t0=performance.now(),dur=RM?300:2200;const f=n=>{const k=Math.min(1,(n-t0)/dur),x=Math.round(v*(1-Math.pow(1-k,3)));b.textContent="$"+x.toLocaleString("en-US");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>d.remove(),4600)}
