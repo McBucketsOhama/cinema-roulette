@@ -240,6 +240,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .sprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
 .sprow b{font:17px/1.1 "Bebas Neue";letter-spacing:.08em;color:#fff}.sprow em{font:normal 20px/1 "Bebas Neue";color:var(--gold);text-align:right}
 .sprow small{grid-column:1/-1;font-size:11px;color:var(--dim)}.sprow.lock b,.sprow.lock em{color:#5a4a3a}
+.crow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}.crow .no{text-align:center;font:20px/1 "Bebas Neue";color:var(--dim)}.crow b{display:block;font-size:14px}.crow small{display:block;font-size:11px;color:var(--dim)}.crow em{font:22px/1 "Bebas Neue";color:var(--gold);font-style:normal}.cprog{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}.cprog b{color:var(--ink)}.csub{margin:14px 0 6px;font:700 15px "Shippori Mincho B1",serif;color:var(--ink)}.clink{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:6px}
 .prog{height:8px;border-radius:4px;background:#2a1d14;overflow:hidden;margin:6px 0 10px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#b8892d,#ffe6a0)}
 details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}details.zk summary{cursor:pointer;font-weight:700;color:var(--gold);font-size:14px}
 .zl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13px}.zl li.no{color:#5a4a3a}.zl li.ok::before{content:"✓ ";color:#62d68a;font-weight:800}
@@ -1224,11 +1225,15 @@ function recAdd(f){const R=ST.rec,m=sumOf(f);R.n++;
  const best=(key,val)=>{if(val(m)>0&&(!R.best[key]||val(m)>val(R.best[key])))R.best[key]=m};
  best("budget",x=>x.budget);best("loss",x=>x.budget-x.gross);best("wins",x=>x.wins);best("noms",x=>x.noms);
  if(m.bp)R.bp=[m,...(R.bp||[])].slice(0,20),R.bpN=(R.bpN||0)+1;
+ if(R.cnt)cntAdd(f);
  (f.sp||[]).forEach(x=>{R.sp[x.type]=(R.sp[x.type]||0)+1;if(!R.spFirst[x.type])R.spFirst[x.type]={t:m.t,date:m.date};
   if(x.type==="duo"&&!R.duo.includes(pk(x.a,x.b)))R.duo.push(pk(x.a,x.b));if(x.type==="academy"&&!R.ac.includes(pk(x.a,x.b)))R.ac.push(pk(x.a,x.b));if(x.type==="sig"){R.sig=R.sig||[];if(!R.sig.includes(x.d))R.sig.push(x.d)}})}
+const ROLES=["","D","L","S","V"];
+function cntAdd(f){const C=ST.rec.cnt;(f.picks||[]).forEach((p,i)=>{if(!i||!p)return;const e=C[p.n]||(C[p.n]={n:0,D:0,L:0,S:0,V:0});e.n++;e[ROLES[i]]++})}
 function recInit(){if(ST.rec&&ST.rec.v===1)return;ST.rec={v:1,n:0,top:{},best:{},sp:{},spFirst:{},duo:[],ac:[],bp:[],bpN:0};
  const seen=new Map();[...(ST.history||[]),...(ST.hall||[])].forEach(f=>seen.set(f.id,f));[...seen.values()].sort((a,b)=>a.id-b.id).forEach(recAdd);save()}
 recInit();
+if(!ST.rec.cnt){ST.rec.cnt={};const seen=new Map();[...(ST.history||[]),...(ST.hall||[])].forEach(f=>seen.set(f.id,f));seen.forEach(cntAdd);save()}
 let rsort="avg";
 function openRecs(){const R=ST.rec,ids=new Set([...(ST.history||[]),...(ST.hall||[])].map(f=>f.id));
  const row=(m,i,val)=>`<button class="rrow${ids.has(m.id)?"":" gone"}" data-id="${m.id}"><span class="no${i<3?" m":""}">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span><b>${esc(m.t)}</b><small>${esc(m.g)} ・ 監督 ${esc(m.d)}</small><small>${m.r}ランク ・ ${fmtDate(m.date)}</small></span><em>${val}</em></button>`;
@@ -1255,7 +1260,20 @@ function openRecs(){const R=ST.rec,ids=new Set([...(ST.history||[]),...(ST.hall|
  <div class="rsec"><h3>特別な組み合わせの達成記録</h3><p class="note">達成 ${Object.keys(SPNAME).filter(k=>R.sp[k]).length} / ${Object.keys(SPNAME).length}種類</p>${spRows}</div>
  ${zk("ゴールデンデュオ図鑑",ALLDUO.map(([a,b])=>pk(a,b)),R.duo,duoNames)}
  ${zk("アカデミー賞受賞コンビ図鑑",ALLAC,R.ac,acNames)}
+ ${castRec(R)}
  ${zk("監督の十八番図鑑",ALLSIG,R.sig||[],ALLSIG.map(d=>[d,d,SIG[d]]).sort((x,y)=>((R.sig||[]).includes(y[0])?1:0)-((R.sig||[]).includes(x[0])?1:0)),"人",(a,b)=>`${esc(a)} — ${esc(b)}`,"？？？ — ？？？")}`:'<p class="note">まだ記録がありません。1本撮ると、ここに記録されます。</p>'}
+function castRec(R){const C=R.cnt||{},used=n=>(C[n]&&C[n].n)||0;
+ const ds=DIRECTORS.map(p=>p.n),as=ACTORS.map(p=>p.n),ud=ds.filter(used),ua=as.filter(used);
+ const rl=e=>[["主演",e.L],["助演",e.S],["悪役",e.V]].filter(x=>x[1]).map(x=>x[0]+x[1]).join("・");
+ const top=(L,k,role)=>L.filter(used).sort((a,b)=>used(b)-used(a)||a.localeCompare(b)).slice(0,k).map((n,i)=>`<div class="crow"><span class="no">${i<3?["🥇","🥈","🥉"][i]:i+1}</span><span><b>${esc(n)}</b>${role?`<small>${rl(C[n])}</small>`:""}</span><em>${used(n)}回</em></div>`).join("")||'<p class="note" style="text-align:left">まだ記録がありません</p>';
+ const pr=(lab,a,b)=>`<div class="cprog"><span>${lab}</span><b>${a} / ${b}人</b></div><div class="prog"><i style="width:${Math.round(100*a/b)}%"></i></div>`;
+ const un=(lab,L)=>{const u=L.filter(n=>!used(n));return u.length?`<details class="zk"><summary>まだ起用していない${lab}（${u.length}人）</summary><ul class="zl">${u.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>`:`<p class="note" style="text-align:left">🎉 ${lab}を全員起用しました！</p>`};
+ return `<div class="rsec"><h3>キャスティング記録</h3><p class="note">これまでに起用した監督・俳優の記録です</p>
+ ${pr("起用した監督",ud.length,ds.length)}${pr("起用した俳優",ua.length,as.length)}
+ <h4 class="csub">よく起用した監督</h4>${top(ds,5,false)}
+ <h4 class="csub">よく起用した俳優</h4>${top(as,10,true)}
+ ${un("監督",ds)}${un("俳優",as)}
+ <a class="sub clink" href="roster.html">📖 図鑑で起用状況を見る</a></div>`}
 function setTab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$("#hfilms").hidden=t!=="films";$("#hrecs").hidden=t!=="recs";if(t==="recs")openRecs()}
 function record(){
  const f=FILM;ST.films++;if(f.rk.r==="F")ST.fcount++;
