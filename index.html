@@ -420,7 +420,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
   <div class="card rev fade" id="cRev"><h3>批評</h3><p id="rRev"></p><div class="by" id="rBy"></div></div>
   <div class="share fade" id="evShare" hidden><button class="xbtn" id="xpost2"><b>𝕏</b> でポスト</button><button class="sub" id="ximg2">🖼 画像で共有</button></div>
   <div class="card fans fade" id="cFans"><h3>ファンの声</h3><div id="rFans"></div></div>
-    <div class="evnext fade" id="evNext"><button class="go" id="again2">次の作品を撮る</button><button class="sub seqgo" id="seqb2" hidden>🎞 続編を撮る</button><button class="sub" id="next">🖼 ポスターを見る</button></div>
+    <div class="evnext fade" id="evNext"><button class="go" id="next">次へ</button><button class="sub seqgo" id="seqb2" hidden>🎞 続編を撮る</button></div>
  </div>
 </section>
 
@@ -1580,7 +1580,7 @@ $("#fdetail").addEventListener("click",e=>{const b=e.target.closest(".del");if(!
  if(!b.classList.contains("ask")){b.classList.add("ask");b.textContent="もう一度押すと消えます";clearTimeout(delAsk);delAsk=setTimeout(()=>{b.classList.remove("ask");b.textContent="この作品を記録から消す"},3000);return}
  ST.history=(ST.history||[]).filter(x=>x.id!==+b.dataset.id);save();openHist()});
 $("#next").addEventListener("click",poster);
-$("#again").addEventListener("click",reset);$("#again2").addEventListener("click",reset);$("#seqb2").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
+$("#again").addEventListener("click",reset);$("#seqb2").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#seqb").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#logo").addEventListener("click",e=>{e.preventDefault();$("#modal").hidden=true;
  const on=id=>!$(id).hidden,done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);
