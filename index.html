@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0c0809">
 <meta name="description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="シネマ・ルーレット">
-<meta property="og:title" content="シネマ・ルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
+<meta property="og:site_name" content="ハリウッドシネマルーレット">
+<meta property="og:title" content="ハリウッドシネマルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
 <meta property="og:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta property="og:url" content="https://cinema-roulette.com/">
 <meta property="og:image" content="https://cinema-roulette.com/og-image.jpg">
@@ -18,12 +18,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="シネマ・ルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
+<meta name="twitter:title" content="ハリウッドシネマルーレット｜ルーレットで架空のハリウッド映画を撮ろう">
 <meta name="twitter:description" content="ルーレットで決まる監督とキャストで、架空のハリウッド映画を撮るブラウザゲーム。批評家・観客スコア、興行成績、アカデミー賞まで、あなたの1本が評価されます。AI映画会社とキャストを取り合う対戦モードも。">
 <meta name="twitter:image" content="https://cinema-roulette.com/og-image.jpg">
 <link rel="canonical" href="https://cinema-roulette.com/">
 <meta name="google-site-verification" content="b7TyxLxc6DqHzza8NvKKk0PjFpNpzJARvZYdrgrzNR4">
-<title>シネマ・ルーレット</title>
+<title>ハリウッドシネマルーレット</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
@@ -534,6 +534,15 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .ttx em{justify-self:start;margin-top:6px;font-style:normal;font-weight:800;font-size:14px;color:#1a1207;background:linear-gradient(#ffe39a,#d9a93f);padding:8px 18px;border-radius:20px;box-shadow:0 3px 0 #8a6421}
 
 .tback{margin-top:10px;min-height:44px!important;font-size:13px}
+
+/* ロゴ：ハリウッドサイン風 */
+.hw{display:flex;gap:.14em;line-height:1;margin-bottom:3px}
+.hw i{font-style:normal;display:inline-block;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 8px #ffffff88,0 2px 0 #0009}
+.hw i:nth-child(odd){transform:translateY(1px) rotate(-3deg)}.hw i:nth-child(even){transform:translateY(-1px) rotate(2deg)}
+.logo .hw{font-size:.5em}
+.logo small{letter-spacing:.06em!important;font-size:11px!important}
+.thero h1 .hw{justify-content:center;font-size:.46em;margin-bottom:6px;filter:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /*/TOP-CSS*/
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5664916908094892" crossorigin="anonymous"></script>
@@ -541,13 +550,13 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 <body>
 <div class="wrap">
 <header>
- <a class="logo" id="logo" href="./" aria-label="CINEMA ROULETTE（トップへ戻る）"><span aria-hidden="true">CINEMA R<span class="wheel"></span>ULETTE</span><small>シネマ・ルーレット</small></a>
+ <a class="logo" id="logo" href="./" aria-label="HOLLYWOOD CINEMA ROULETTE（トップへ戻る）"><span aria-hidden="true"><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span>CINEMA R<span class="wheel"></span>ULETTE</span><small>ハリウッドシネマルーレット</small></a>
  <div class="hbtns"><button class="ib" id="snd" aria-label="効果音">🔊</button><button class="ib" id="hib" aria-label="過去作品">🎞</button><button class="ib" id="trb" aria-label="トロフィー">🏆</button></div>
 </header>
 <div class="best" id="best"></div>
 
 <section id="sTop" hidden>
- <div class="thero"><h1>CINEMA ROULETTE</h1><p>ゲームモードを選択してください</p></div>
+ <div class="thero"><h1><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span>CINEMA ROULETTE<span class="vh">（HOLLYWOOD CINEMA ROULETTE）</span></h1><p>ゲームモードを選択してください</p></div>
  <div class="tmodes">
   <button class="tcard" id="tOrig"><span class="trib">おすすめ</span>
    <div class="tvis tv1" aria-hidden="true"><div class="tv1b"><i>?</i><i>?</i><i>?</i></div><span class="tv1w"></span></div>
@@ -620,7 +629,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="after"><button class="sub" id="fback2">← 過去作品の一覧へ</button></div>
 </section>
 <section id="sBattle" hidden><div id="bMain"></div></section>
-<footer class="sf"><nav class="sf-nav" aria-label="サイト内リンク"><a href="./" aria-current="page"><span aria-hidden="true">🎰</span>ゲームで遊ぶ</a><a href="howto.html"><span aria-hidden="true">🔰</span>遊び方</a><a href="guide.html"><span aria-hidden="true">🎬</span>特別演出ガイド</a><a href="roster.html"><span aria-hidden="true">📖</span>監督・俳優図鑑</a><a href="sitemap.html"><span aria-hidden="true">🗺</span>サイトマップ</a><a href="mailto:cinema.roulettejp@gmail.com"><span aria-hidden="true">✉️</span>お問い合わせ</a><a href="privacy.html" class="wide"><span aria-hidden="true">🔒</span>プライバシーポリシー・運営者情報</a></nav><div class="sf-copy">© 2026 シネマ・ルーレット</div></footer>
+<footer class="sf"><nav class="sf-nav" aria-label="サイト内リンク"><a href="./" aria-current="page"><span aria-hidden="true">🎰</span>ゲームで遊ぶ</a><a href="howto.html"><span aria-hidden="true">🔰</span>遊び方</a><a href="guide.html"><span aria-hidden="true">🎬</span>特別演出ガイド</a><a href="roster.html"><span aria-hidden="true">📖</span>監督・俳優図鑑</a><a href="sitemap.html"><span aria-hidden="true">🗺</span>サイトマップ</a><a href="mailto:cinema.roulettejp@gmail.com"><span aria-hidden="true">✉️</span>お問い合わせ</a><a href="privacy.html" class="wide"><span aria-hidden="true">🔒</span>プライバシーポリシー・運営者情報</a></nav><div class="sf-copy">© 2026 ハリウッドシネマルーレット</div></footer>
 </div>
 
 <canvas id="fx"></canvas>
@@ -1684,7 +1693,7 @@ function shareText(f){const [gn,d,l]=f.picks,se=f.se||{},r=f.rk.r,ht=hitTier(f.s
  const res=se.bestPic?"アカデミー作品賞を受賞！🏆":se.wins?`アカデミー賞${se.wins}部門を受賞！🏆`:se.razzie&&se.razzie.length?"ラジー賞を受賞…🍅":(ht==="歴史的ヒット"||ht==="メガヒット")?`興収${fmtUSD(se.gross)}の${ht}に！💰`:se.event==="phenom"?"社会現象に！🔥":se.noms?`アカデミー賞${se.noms}部門にノミネート！🎖`:se.cult?"まさかのカルト映画に🌙":ht?`${ht}に！💰`:bz&&bz.t==="大コケ"?"まさかの大コケ…💸":({S:"批評家絶賛の傑作に！✨",A:"ヒット作に！🎉",B:"なかなかの良作に🎬",C:"可もなく不可もない凡作に😌",D:"深夜に光るB級映画に🍿",F:"伝説の失敗作に…🫠"})[r];
  const sr=f.ser||(f.entry&&f.entry.ser),pre=sr&&sr.reboot?"リブート版":sr&&sr.part>1?(sr.part===3?"シリーズ完結編":"シリーズ第2作"):"";
  const cta=r==="F"||r==="D"?"あなたはもっといい映画を撮れる？👇":rnd(["あなたなら何を撮る？👇","ルーレットで映画を撮ってみて👇","あなたも監督になってみて👇"]);
- const build=(o)=>[`🎬 ${d.n}監督`+(o.cast?`×${l.n}主演`:"")+`の${gn.n}`,`${pre}『${f.j.title}』を撮ったら、${res}`,`批評家${f.c.toFixed(1)}／観客${f.a.toFixed(1)}`+(o.rk?`【${r}ランク】`:""),o.q&&q?`「${q}」`:"",o.cta?cta:"","#シネマルーレット"].filter(Boolean).join("\n");
+ const build=(o)=>[`🎬 ${d.n}監督`+(o.cast?`×${l.n}主演`:"")+`の${gn.n}`,`${pre}『${f.j.title}』を撮ったら、${res}`,`批評家${f.c.toFixed(1)}／観客${f.a.toFixed(1)}`+(o.rk?`【${r}ランク】`:""),o.q&&q?`「${q}」`:"",o.cta?cta:"","#ハリウッドシネマルーレット"].filter(Boolean).join("\n");
  for(const o of [{cast:1,rk:1,q:1,cta:1},{cast:1,rk:1,cta:1},{cast:1,rk:1},{cast:0,rk:1,cta:1},{cast:0,rk:1},{cast:0,rk:0}]){const t=build(o);if(xw(t)+24<=278)return t}return build({})}
 function postX(f){if(!f)return;window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText(f))+"&url="+encodeURIComponent(SITE),"_blank","noopener")}
 const RKC={S:"#ffd76a",A:"#ff9b54",B:"#7fd3ff",C:"#c7bba4",D:"#b58cff",F:"#ff4d5e"},SCC={good:"#62d68a",mid:"#f2c14e",bad:"#ef5b5b"};
@@ -1695,7 +1704,7 @@ async function shareCard(f){try{await Promise.all(['800 60px "Shippori Mincho B1
  g=x.createRadialGradient(W/2,300,10,W/2,300,520);g.addColorStop(0,`hsla(${(h+40)%360},90%,65%,.45)`);g.addColorStop(1,"hsla(0,0%,0%,0)");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.save();x.translate(W/2,300);for(let i=0;i<24;i++){x.rotate(Math.PI/12);x.fillStyle=`hsla(${(h+40)%360},90%,75%,.05)`;x.beginPath();x.moveTo(0,0);x.lineTo(-14,-700);x.lineTo(14,-700);x.fill()}x.restore();
  x.strokeStyle="#e8c165";x.lineWidth=4;x.strokeRect(22,22,W-44,H-44);x.lineWidth=1;x.strokeStyle="#a7843a";x.strokeRect(34,34,W-68,H-68);
- x.textBaseline="alphabetic";x.fillStyle="#e8c165";x.font=`40px ${BEB}`;x.textAlign="left";x.fillText("CINEMA ROULETTE",64,96);x.font=`700 18px ${MIN}`;x.fillStyle="#b9a98a";x.fillText("シネマ・ルーレット",66,124);
+ x.textBaseline="alphabetic";x.fillStyle="#e8c165";x.font=`40px ${BEB}`;x.textAlign="left";x.fillText("HOLLYWOOD CINEMA ROULETTE",64,96);x.font=`700 18px ${MIN}`;x.fillStyle="#b9a98a";x.fillText("ハリウッドシネマルーレット",66,124);
  x.textAlign="right";x.font=`700 24px ${MIN}`;x.fillStyle="#f4ead6";x.fillText(gn.n,W-64,92);
  const fitF=(t,font,max,size,min)=>{let z=size;do{x.font=font.replace("$",z);if(x.measureText(t).width<=max)break;z-=2}while(z>min);return z};
  x.textAlign="center";const T=f.j.title;let z=fitF(T,`800 $px ${MIN}`,W-160,92,40);x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=20;
@@ -1777,7 +1786,7 @@ $("#bkCopy").addEventListener("click",async()=>{if(!BK)return;let ok=false;
  try{await navigator.clipboard.writeText(BK);ok=true}catch(e){}
  if(!ok){try{const t=document.createElement("textarea");t.value=BK;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();t.setSelectionRange(0,BK.length);ok=document.execCommand("copy");t.remove()}catch(e){}}
  bkMsg(ok?"コピーしました。メモアプリなどに貼り付けて保存してください。":"コピーできませんでした。「メモアプリなどに送る」をお試しください。",ok)});
-$("#bkShare").addEventListener("click",async()=>{if(!BK)return;try{await navigator.share({title:"シネマ・ルーレット 引き継ぎコード",text:BK})}catch(e){}});
+$("#bkShare").addEventListener("click",async()=>{if(!BK)return;try{await navigator.share({title:"ハリウッドシネマルーレット 引き継ぎコード",text:BK})}catch(e){}});
 $("#bkLoad").addEventListener("click",async()=>{const v=$("#bkIn").value.trim();if(!v){bkMsg("引き継ぎコードを貼り付けてください。",false);return}
  let o;try{o=await bkUnpack(v)}catch(e){bkMsg("コードを読み取れませんでした。途中で切れていないか確認してください。",false);return}
  const b=$("#bkLoad");if(!b.classList.contains("ask")){b.classList.add("ask");b.textContent=`今の記録を上書きして読み込む（${(o.history||[]).length}作品）`;clearTimeout(bkAsk);bkAsk=setTimeout(()=>{b.classList.remove("ask");b.textContent="読み込む"},6000);bkMsg("もう一度押すと、今の記録はこのコードの内容に置き換わります。",false);return}
@@ -1965,10 +1974,10 @@ function bSave(){if(B.saved)return;B.saved=true;const pl=B.rank.indexOf(0),f=B.f
  const e={id:Date.now(),date:new Date().toISOString(),j:f.j,c:f.c,a:f.a,avg:f.avg,rk:f.rk,bd:["対戦モード "+(pl+1)+"位",...f.bd],se:f.se,sp:f.sp,picks:f.picks.map(p=>({n:p.n,t:p.t||0})),combos:f.combos,battle:{place:pl+1,score:f.sc.total,studio:B.st[0].name}};
  ST.history=[e,...(ST.history||[])].slice(0,300);save()}
 function bShareText(){const R=B.rank,pl=R.indexOf(0)+1,f=B.films[0],md=["🥇","🥈","🥉"];
- const head=pl===1?`🏆 シネマ・ルーレット対戦モードで優勝！`:`🎬 シネマ・ルーレット対戦モードで${pl}位`;
+ const head=pl===1?`🏆 ハリウッドシネマルーレット対戦モードで優勝！`:`🎬 ハリウッドシネマルーレット対戦モードで${pl}位`;
  const mine=`『${f.j.title}』（${f.picks[0].n}）${f.sc.total.toFixed(1)}点`;
  const lines=R.map((si,k)=>`${md[k]}${si===0?"わたし":bS(si).pre}『${B.films[si].j.title}』${B.films[si].sc.total.toFixed(1)}点`);
- const build=(o)=>[head,o.mine?mine:"",o.rank?lines.join("\n"):"",o.cta?(pl===1?"AI映画会社に勝てるか挑戦してみて👇":"あなたはAI映画会社に勝てる？👇"):"","#シネマルーレット"].filter(Boolean).join("\n");
+ const build=(o)=>[head,o.mine?mine:"",o.rank?lines.join("\n"):"",o.cta?(pl===1?"AI映画会社に勝てるか挑戦してみて👇":"あなたはAI映画会社に勝てる？👇"):"","#ハリウッドシネマルーレット"].filter(Boolean).join("\n");
  for(const o of [{rank:1,cta:1},{rank:1},{mine:1,cta:1},{mine:1}]){const t=build(o);if(xw(t)+24<=278)return t}return build({})}
 function bDetail(si){const st=bS(si),f=B.films[si],se=f.se,j=f.j,sc=f.sc,bz=bizTier(se);B.detailY=scrollY;
  $("#bMain").innerHTML=`<button class="sub back" id="bBack">← 最終結果へ戻る</button>
