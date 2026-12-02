@@ -374,6 +374,11 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 @media (max-width:340px){.ib{width:38px;height:38px}.hbtns{gap:4px}.logo small{letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.wheel,.board,.combo,.nr,.reel,.rt.on,.row.hot2 .win,.row.hot3 .win,.cband{animation:none}}
 .sf{margin-top:32px;padding:18px 0 8px;border-top:1px solid #3a2a1c;text-align:center}.sf-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px;margin:0 auto}@media(min-width:560px){.sf-nav{grid-template-columns:repeat(3,1fr)}}.sf-nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;border:1px solid #3a2a1c;border-radius:10px;background:#17100f;color:#d8ccb4;font-size:13px;font-weight:700;text-decoration:none;line-height:1.3;white-space:normal}.sf-nav a:active{border-color:#e8c165}.sf-nav a.wide{grid-column:1/-1}.sf-nav a[aria-current]{border-color:#e8c16599;color:#e8c165;background:#221812}.sf-copy{margin-top:14px;font-size:12px;color:#b9a98a;letter-spacing:.05em}
+.seqbar{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#2a1a40,#1a1030);border:1px solid #8a6bd8;color:#e9dcff;font-size:13px;line-height:1.5;text-align:center}.seqbar b{color:#fff;font-size:14px}.seqbar small{display:block;color:#c9b8f0;font-size:12px;margin-top:2px}
+.kp{position:absolute;right:0;top:50%;transform:translateY(-50%);width:60px;height:44px;z-index:3;font:800 12px/1 inherit;white-space:nowrap;letter-spacing:-.02em;padding:0;border-radius:10px;border:1px solid #8a6bd8;background:#2a1a40;color:#e9dcff}.kp.chg{background:#8a6bd8;color:#fff;border-color:#c9b8f0}
+.seqgo{width:100%;min-height:52px;margin-top:10px;border-color:#8a6bd8!important;background:linear-gradient(180deg,#3a2560,#21143a)!important;color:#f1e8ff!important;font-weight:800}
+.combo.sp-seqall,.combo.sp-seqlead,.combo.sp-reboot{background:linear-gradient(100deg,#2a1a40,#d9c8ff 45%,#6b4fb8 55%,#d9c8ff);background-size:250% 100%;color:#1a1030}
+.evfx.sp.seqall div,.evfx.sp.seqlead div,.evfx.sp.reboot div{color:#e9dcff;text-shadow:0 0 28px #8a6bd8,0 0 60px #2a1a40,0 4px 0 #000}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5664916908094892" crossorigin="anonymous"></script>
 </head>
@@ -386,6 +391,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 <div class="best" id="best"></div>
 
 <section id="sCast">
+ <div class="seqbar" id="seqBar" hidden></div>
  <div class="board"><div class="inner" id="rows"></div></div>
  <div class="combos" id="combos"></div>
  <div class="ctl">
@@ -420,6 +426,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
  <div class="after">
   <div class="share"><button class="xbtn" id="xpost"><b>𝕏</b> でポスト</button><button class="sub" id="ximg">🖼 画像で共有</button></div>
   <button class="go" id="again">もう一本撮る</button>
+  <button class="sub seqgo" id="seqb" hidden>🎞 続編を撮る</button>
   <button class="sub" id="hib2">🎞 過去作品を見る</button>
   <button class="sub" id="trb2">🏆 トロフィーを見る</button>
  </div>
@@ -611,16 +618,17 @@ function reset(){
  S={picks:[null,null,null,null,null],idx:0,retake:1,spinning:false,combos:[],specials:[]};
  rowsEl.innerHTML=SLOTS.map((s,i)=>`<div class="row" id="r${i}"><div class="lab">${s.lab}</div><div class="win"><div class="strip"><div class="it q"><span>?</span></div><div class="it q"><span>?</span></div><div class="it q"><span>?</span></div></div></div><button class="rt" data-i="${i}" aria-label="${s.lab}を引き直す"><span class="ri">↻</span><span class="rl">引き直す</span></button></div>`).join("");
  rowsEl.querySelectorAll(".strip").forEach(st=>place(st,1));
- $("#combos").innerHTML="";
+ $("#combos").innerHTML="";$("#seqBar").hidden=true;
  show("sCast");ui();
 }
 function show(id){for(const s of["sCast","sEval","sPoster","sHist","sFilm"])$("#"+s).hidden=s!==id;scrollTo({top:0,behavior:RM?"auto":"smooth"})}
 function ui(){
  SLOTS.forEach((s,i)=>{const r=$("#r"+i);r.classList.toggle("active",i===S.idx&&S.idx<5);r.classList.toggle("done",!!S.picks[i]);const tt=S.picks[i]?.t||0;for(const c of["legend","superstar","star"])r.classList.toggle(c,TIER_CLS[tt]===c);
   r.querySelector(".tag")?.remove();if(tt)r.insertAdjacentHTML("beforeend",`<span class="tag t${tt}">${TIER_NAMES[tt]}</span>`);
-  const b=r.querySelector(".rt");b.classList.toggle("on",S.retake>0&&!!S.picks[i]);b.disabled=S.spinning});
+  const b=r.querySelector(".rt");b.classList.toggle("on",S.retake>0&&!!S.picks[i]&&!(S.seq&&(!S.seq.locked||i===0)));b.disabled=S.spinning});
  const go=$("#go");go.disabled=S.spinning;go.classList.toggle("eval",S.idx>=5);
  go.textContent=S.idx>=5?"🎬 試写会を開く":`${SLOTS[S.idx].lab}を回す`;
+ if(S.seq&&!S.seq.locked){const n=S.keep.filter(k=>!k).length;go.textContent=n?`🎞 続編の撮影開始（${n}枠チェンジ）`:"🎞 続編の撮影開始（全員続投）";go.classList.remove("eval");SLOTS.forEach((s,i)=>$("#r"+i).classList.remove("active"))}
  const tk=$("#ticket");tk.classList.toggle("used",S.retake===0);tk.classList.toggle("ready",S.retake>0&&S.picks.some(Boolean));
  $("#tkT").textContent=S.retake>0?"🎟 リテイクチケット ×1":"🎟 リテイクチケット 使用済み";
  $("#tkS").innerHTML=S.retake>0?(S.picks.some(Boolean)?"<strong>「引き直す」</strong>で<strong>1枠だけ</strong>回し直せます":"決まった枠を<strong>1つだけ</strong>回し直せます"):"このゲームではもう引き直せません";
@@ -657,6 +665,10 @@ function calcSpecials(){
  if(v&&!VILLAINS.includes(v.n)&&!has(v.n,"V")&&has(v.n,"N"))out.push({type:"against",key:"against",en:"AGAINST TYPE",jp:"普段のイメージとは真逆の悪役に挑む、意外な配役",sub:`悪役：${v.n}`,bonus:.2});
  if(g){const w=[d,l,s,v].filter(p=>p&&(OSCARGENRE[p.n]||[]).includes(g));if(w.length)out.push({type:"oscargenre",key:"og:"+w.map(p=>p.n).join("|"),en:"ACADEMY GENRE",jp:"過去にこのジャンルでアカデミー賞を受賞した監督・俳優がいる",sub:`${w.map(p=>p.n).join(" × ")}（${g}）`,bonus:Math.min(.5,.2+.1*w.length),names:w.map(p=>p.n)})}
  if(s&&STEALERS.includes(s.n))out.push({type:"stealer",key:"stealer:"+s.n,en:"SCENE STEALER",jp:"主役を食うほどの存在感を持つ名脇役が、助演に入った",sub:`助演：${s.n}`,bonus:.3});
+ if(S.seq&&d&&l&&s&&v){const pv=S.seq.prevPicks,kept=[d,l,s,v].map((p,k)=>p.n===pv[k+1]),nk=kept.filter(Boolean).length;
+  if(nk===4)out.push({type:"seqall",key:"seqall",en:"ORIGINAL CAST",jp:"監督・主演・助演・悪役、前作の顔ぶれが全員続投",sub:`『${S.seq.prevTitle}』のオリジナルキャスト`,bonus:.4});
+  else if(nk===0)out.push({type:"reboot",key:"reboot",en:"REBOOT",jp:"キャストを一新して、シリーズが生まれ変わる",sub:`『${S.seq.prevTitle}』をリブート`,bonus:.1});
+  else if(kept[1])out.push({type:"seqlead",key:"seqlead",en:"RETURNING HERO",jp:"前作の主演が、ふたたびスクリーンに帰ってくる",sub:`主演：${l.n}`,bonus:.2})}
  const leg=[d,l,s,v].filter(p=>p&&p.t===3);if(leg.length>=3)out.push({type:"legends",key:"legends",en:"CINEMA LEGENDS",jp:"映画史を代表する監督・俳優など、3人以上の集結",sub:leg.map(p=>p.n).join(" × "),bonus:.5});
  return out}
 function calcCombos(){const n=castNames();return COMBOS.filter(([a,b])=>n.includes(a)&&n.includes(b))}
@@ -691,7 +703,7 @@ async function spin(i,retake){
  if(S.spinning)return;ac();S.spinning=true;clearAsk();
  const slot=SLOTS[i],taken=i>=2?[2,3,4].filter(j=>j!==i&&S.picks[j]).map(j=>S.picks[j].n):[];
  const cur=S.picks[i];
- let pool=slot.pool.filter(p=>!taken.includes(p.n)&&(!cur||p.n!==cur.n));
+ let pool=slot.pool.filter(p=>!taken.includes(p.n)&&(!cur||p.n!==cur.n)&&!(S.seq&&!S.keep[i]&&p.n===S.seq.prevPicks[i]));
  {/* ロマンティック・コメディでは主演と助演を異なる性別に固定 */
   const RCS=["ロマンティック・コメディ","ラブストーリー"],g0=S.picks[0]&&S.picks[0].n,L=S.picks[2],Su=S.picks[3];
   const other=(i===3&&L)?L:(i===2&&Su)?Su:null;
@@ -711,21 +723,52 @@ async function spin(i,retake){
  await animate(st,0,T,dur,eOut,SFX.tick);place(st,T);clearTimeout(hintT);row.classList.remove("hot2","hot3");
  SFX.stop();buzz(30);
  S.picks[i]=target;
- if(!retake)S.idx=i+1;
+ if(!retake)S.idx=nextEmpty(i+1);
  S.spinning=false;
  if(target.t)tierFX(target,row,i);
+ updSpecials(target.t?(target.t===3?1300:700):150);
+ ui();
+}
+/* ===== 続編 ===== */
+const nextEmpty=k=>{while(k<5&&S.picks[k])k++;return k};
+const baseOf=f=>f.ser&&f.ser.base?f.ser.base:[String(f.j.title).split("：")[0],String(f.j.original_title||"").split(":")[0]];
+const serOf=f=>f.ser||{id:f.id,part:1,base:baseOf(f)};
+function canSequel(f){if(!f||!f.picks)return false;const sr=serOf(f);if(sr.part>=3)return false;return !(ST.history||[]).some(h=>h.ser&&h.ser.id===sr.id&&h.ser.part>sr.part)}
+function setRow(i,p){const st=$("#r"+i).querySelector(".strip");st.innerHTML=p?`<div class="it q"><span>?</span></div><div class="it hit"><span>${esc(p.n).replace(/([・＆])/g,"$1<wbr>")}</span></div><div class="it q"><span>?</span></div>`:'<div class="it q"><span>?</span></div><div class="it q"><span>?</span></div><div class="it q"><span>?</span></div>';place(st,1);if(p)fitAll(st)}
+function seqBarHTML(){const q=S.seq;return `<b>🎞 シリーズ第${q.part}作</b> ・ 『${esc(q.prevTitle)}』の${q.part===3?"完結編":"続編"}${q.locked?"":"<small>ジャンルは固定。「続投／チェンジ」を選んで撮影開始。チェンジした枠だけルーレットで決め直します</small>"}`}
+function startSequel(f){if(!canSequel(f))return;reset();const sr=serOf(f);
+ S.seq={sid:sr.id,part:sr.part+1,base:sr.base,prevId:f.id,prevTitle:f.j.title,prevGross:(f.se&&f.se.gross)||0,prevAvg:f.avg,prevPicks:f.picks.map(p=>p.n),locked:false};
+ S.keep=[true,true,true,true,true];
+ SLOTS.forEach((sl,i)=>{const o=sl.pool.find(p=>p.n===S.seq.prevPicks[i]);S.picks[i]=o||null;if(!o&&i>0)S.keep[i]=false;setRow(i,S.picks[i]);
+  if(i>0){$("#r"+i).insertAdjacentHTML("beforeend",`<button class="kp${S.keep[i]?"":" chg"}" data-i="${i}">${S.keep[i]?"続投":"チェンジ"}</button>`)}});
+ S.idx=5;$("#seqBar").innerHTML=seqBarHTML();$("#seqBar").hidden=false;SFX.chime();ui()}
+function seqToggle(i){if(!S.seq||S.seq.locked||S.spinning)return;S.keep[i]=!S.keep[i];
+ const o=SLOTS[i].pool.find(p=>p.n===S.seq.prevPicks[i]);if(S.keep[i]&&!o){S.keep[i]=false;return}
+ S.picks[i]=S.keep[i]?o:null;setRow(i,S.picks[i]);const b=$("#r"+i).querySelector(".kp");b.classList.toggle("chg",!S.keep[i]);b.textContent=S.keep[i]?"続投":"チェンジ";SFX.tick();ui()}
+function seqLock(){S.seq.locked=true;rowsEl.querySelectorAll(".kp").forEach(b=>b.remove());$("#seqBar").innerHTML=seqBarHTML();
+ S.specials=[];updSpecials(150);S.idx=nextEmpty(0);ui();if(S.idx<5)spin(S.idx,false)}
+function seqTitle(b,e,part,g,reboot){
+ const big=["アクション","SF","スーパーヒーロー","怪獣映画","パニック映画","スパイ・スリラー","バディコップ","強盗映画","ゾンビ映画","サメ映画","ファンタジー","タイムトラベル"],dark=["ホラー","サイコ・スリラー","ミステリー","フィルム・ノワール"],drama=["家族ドラマ","伝記映画","歴史大作","戦争映画","法廷ドラマ","犯罪ドラマ","西部劇","ロードムービー","スポーツ映画"];
+ const k=big.includes(g)?"big":dark.includes(g)?"dark":drama.includes(g)?"drama":"light";
+ if(reboot)return rnd([[`新・${b}`,`${e}: Reborn`],[`${b}：リブート`,`${e}: Reboot`]]);
+ const T={2:{big:[[`${b}2`,`${e} 2`],[`${b}：リターンズ`,`${e} Returns`],[`${b}：リベンジ`,`${e}: Revenge`],[`${b}：ライジング`,`${e} Rising`]],
+  dark:[[`${b}2`,`${e} 2`],[`${b}2：覚醒`,`${e} 2: Awakening`],[`${b}：リザレクション`,`${e}: Resurrection`]],
+  drama:[[`続・${b}`,`${e} Part II`],[`${b} 第二章`,`${e}: Chapter Two`]],
+  light:[[`${b}2`,`${e} 2`],[`${b}：アゲイン`,`${e} Again`],[`${b} ふたたび`,`${e}: Once More`]]},
+  3:{big:[[`${b}3`,`${e} 3`],[`${b}：ザ・ファイナル`,`${e}: The Final`]],dark:[[`${b}3`,`${e} 3`],[`${b}：最終章`,`${e}: The Final Chapter`]],
+  drama:[[`${b} 完結編`,`${e}: The Conclusion`],[`${b} 最終章`,`${e}: Final Chapter`]],light:[[`${b}3`,`${e} 3`],[`${b}：ファイナル`,`${e}: The Final`]]}};
+ return rnd(T[part][k])}
+function updSpecials(delay){
  const ns=calcSpecials(),fresh=ns.filter(x=>!(S.specials||[]).some(o=>o.key===x.key));S.specials=ns;S.combos=calcCombos();
  $("#combos").innerHTML=ns.map(x=>`<div class="combo sp-${x.type}${fresh.includes(x)?" new":""}"><b>✦ ${x.en} ✦</b><span class="why">${esc(x.jp)}</span><small>${esc(x.sub)} ・ <span class="nw">スコア +${x.bonus.toFixed(1)}</span></small></div>`).join("");
  if(fresh.length){const big=fresh.some(x=>["legends","trio","troupe","academy","oscargenre"].includes(x.type));setTimeout(()=>{big?BGM.win():SFX.combo();buzz(big?[100,60,100,60,240]:[80,50,80,50,160]);
-  const col={duo:["#ffd76a","#fff","#e8c165"],reunion:["#7de3ff","#fff","#3dd6ff"],trio:["#c79bff","#fff","#ffd76a"],legends:["#ffd76a","#ff4d5e","#fff"],troupe:["#7dffb3","#fff","#2fbf71"],academy:["#ffd76a","#fff","#c9a227"],stealer:["#e0a96d","#fff","#8fd3c7"],villain:["#c0122c","#fff","#3a0a10"],oscargenre:["#ffd76a","#fff","#c9a227"],masters:["#ffb347","#fff","#ff6a3d"],sig:["#7fe3ff","#fff","#ffd76a"],squad:["#ff6a6a","#fff","#c0c8d8"],against:["#ff9ad5","#fff","#ffd1ec"]}[fresh[0].type];burst("conf",big?160:90,col);
-  fresh.forEach((x,k)=>setTimeout(()=>eventFX("sp "+x.type,`<b>${x.en}</b><br><small>${esc(x.jp)}</small>`,2000),k*700))},target.t?(target.t===3?1300:700):150);
-  document.querySelector(".combo.new")?.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}
- ui();
-}
-$("#go").addEventListener("click",()=>{if(S.idx<5)spin(S.idx,false);else evaluate()});
+  const col={duo:["#ffd76a","#fff","#e8c165"],reunion:["#7de3ff","#fff","#3dd6ff"],trio:["#c79bff","#fff","#ffd76a"],legends:["#ffd76a","#ff4d5e","#fff"],troupe:["#7dffb3","#fff","#2fbf71"],academy:["#ffd76a","#fff","#c9a227"],stealer:["#e0a96d","#fff","#8fd3c7"],villain:["#c0122c","#fff","#3a0a10"],oscargenre:["#ffd76a","#fff","#c9a227"],masters:["#ffb347","#fff","#ff6a3d"],seqall:["#d9c8ff","#fff","#8a6bd8"],seqlead:["#d9c8ff","#fff","#8a6bd8"],reboot:["#d9c8ff","#fff","#8a6bd8"],sig:["#7fe3ff","#fff","#ffd76a"],squad:["#ff6a6a","#fff","#c0c8d8"],against:["#ff9ad5","#fff","#ffd1ec"]}[fresh[0].type];burst("conf",big?160:90,col);
+  fresh.forEach((x,k)=>setTimeout(()=>eventFX("sp "+x.type,`<b>${x.en}</b><br><small>${esc(x.jp)}</small>`,2000),k*700))},delay);
+  document.querySelector(".combo.new")?.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}}
+$("#go").addEventListener("click",()=>{if(S.spinning)return;if(S.seq&&!S.seq.locked){seqLock();return}if(S.idx<5)spin(S.idx,false);else evaluate()});
 let askT=0;
 function clearAsk(){rowsEl.querySelectorAll(".rt.ask").forEach(b=>{b.classList.remove("ask");b.querySelector(".rl").textContent="引き直す"})}
-rowsEl.addEventListener("click",e=>{const b=e.target.closest(".rt");if(!b||S.retake<=0||S.spinning)return;
+rowsEl.addEventListener("click",e=>{const kb=e.target.closest(".kp");if(kb){seqToggle(+kb.dataset.i);return}const b=e.target.closest(".rt");if(!b||S.retake<=0||S.spinning)return;if(S.seq&&(!S.seq.locked||+b.dataset.i===0))return;
  if(b.classList.contains("ask")){clearTimeout(askT);clearAsk();spin(+b.dataset.i,true);return}
  clearAsk();b.classList.add("ask");b.querySelector(".rl").textContent="押して確定";SFX.tick();askT=setTimeout(clearAsk,3000)});
 
@@ -957,6 +1000,15 @@ function generate(){
  let a=4.85+castT({3:.45,2:.35,1:.2})+({3:.3,2:.2,1:.15}[dp.t]||0)+(aff?.6:0)+leadV*.6+supV*.3+vilV*.8+q*.8+(POP[g]||0)*.3+gauss()*.9;
  if(dark){c+=.8+Math.random()*.6;a+=.9+Math.random()*.6;pts.unshift({v:2,mark:"◎",label:"無名の顔ぶれが生んだダークホース"})}
  if(chem){c+=.3+Math.random()*.5;a+=.3+Math.random()*.4;pts.unshift({v:2,mark:"◎",label:"まさかの化学反応が起きた"})}
+ let SQ=null;if(S.seq){const q0=S.seq,pv=q0.prevPicks,kd=dp.n===pv[1],kl=lp.n===pv[2],nk=[dp,lp,sp,vp].filter((p,k)=>p.n===pv[k+1]).length;
+  SQ={part:q0.part,sid:q0.sid,base:q0.base,prevTitle:q0.prevTitle,reboot:nk===0,all:nk===4,beyond:Math.random()<.1};
+  c-=(q0.part===3?.55:.35)*(.5+Math.random());a+=Math.max(-.3,Math.min(.4,(q0.prevAvg-6)*.12));
+  add(-.4,q0.part===3?"完結編のプレッシャー（批評はやや辛口）":"続編のジンクス（批評はやや辛口）");
+  if(SQ.all)add(.6,"オリジナルキャストが再集結");else if(SQ.reboot)add(.3,"キャストを一新したリブート");
+  if(!kl&&!SQ.reboot){a-=.35;add(-.4,"主演交代でファンの反応は複雑")}
+  if(!kd&&!SQ.reboot){c+=gauss()*.6;add(0,"監督交代で作風が一新")}
+  if(SQ.beyond){c+=.7;a+=.7;pts.unshift({v:2,mark:"◎",label:"前作を超える続編が誕生"})}
+  S.seq.beyond=SQ.beyond}
  const roll=chem||dark?1:Math.random(),mir=roll<.025,dis=!mir&&roll<.055;
  if(roll<.025){c=9.3+Math.random()*.6;a=Math.max(a,8+Math.random()*1.5);pts.unshift({v:2,mark:"◎",label:"説明できない奇跡が起きた"})}
  else if(roll<.055){c=.8+Math.random()*1.8;a=Math.min(a,1.5+Math.random()*2.5);pts.unshift({v:-2,mark:"✕",label:"撮影現場が大混乱"})}
@@ -973,7 +1025,10 @@ function generate(){
  let title,orig,tries=0;do{[title,orig]=makeTitle()}while((usedT.has(title)||BANT.has(orig))&&++tries<15);
  const synPool=gd.syn.filter(x=>!usedS.has(x)),synT=rnd(synPool.length?synPool:gd.syn);
  let synopsis=fill(synT,m);if(synopsis.length<105&&Math.random()<.5)synopsis+=fill(rnd(TWISTS),m);
- const tagline=Math.random()<.25?rnd(GTAGS):rnd(gd.tag);
+ let tagline=Math.random()<.25?rnd(GTAGS):rnd(gd.tag);
+ if(SQ){[title,orig]=seqTitle(SQ.base[0],SQ.base[1]||SQ.base[0],SQ.part,g,SQ.reboot);
+  synopsis=(SQ.reboot?"あの物語が、まったく新しい顔ぶれでよみがえる。":SQ.part===3?rnd(["シリーズ完結編。","長い物語に、ついに決着の時が来る。"]):rnd(["前作の出来事から数年。","あの日から三年。","すべてが終わったはずだった。"]))+synopsis;
+  if(Math.random()<.6)tagline=SQ.reboot?"伝説は、新しい顔で生まれ変わる。":SQ.part===3?rnd(["すべてに、決着をつける時が来た。","物語は、ここで完結する。"]):rnd(["物語は、まだ終わっていなかった。","あの伝説が、帰ってくる。","もう一度、あの場所へ。"])}
  if(c>=7.8){/* 名作扱いの批評では、否定的な一文を「欠点を超えた魅力」の表現に置き換えて矛盾を減らす */
   const UP={"{D}の作風と{G}の噛み合わせは、最後までいまひとつだ。":["{D}にとって{G}は畑違いのジャンルだが、その異物感がかえって独特の味わいを生んでいる。","{D}と{G}という異色の組み合わせが、ジャンルの定石を軽やかに裏切っていく。","{G}を撮る{D}という意外性が、そのまま作品の個性になった。"],
    "主演の{L}はどこか居心地が悪そうで、":["主演の{L}は意外な起用ながら、見事に役を自分のものにし、","イメージとは異なる役柄に挑んだ主演の{L}は、その違和感すら魅力に変え、"],
@@ -1000,7 +1055,7 @@ function generate(){
    "脚本も手堅くまとまっている。":["脚本は手堅いが、それ以上の驚きはない。"]};
   for(const k of ["dir","lead","vil","q"])if(DN[rv[k]])rv[k]=rnd(DN[rv[k]])}
  const rev=[(dark?"スター不在、それがどうした。":"")+fill(rnd(pickBand(OPEN,c)),m),fill(V(rv.dir),m),fill(V(rv.lead),m)+fill(V(rv.vil),m).replace(/^そして|^ただ、|^一方で/,""),fill(V(rv.q),m)];
- const dirTxt=rev[1],qTxt=rev[3],lvTxt=rev[2];const spl=[];
+ const dirTxt=rev[1],qTxt=rev[3],lvTxt=rev[2];const spl=[];if(SQ)spl.push(SQ.beyond?"前作を超える続編は生まれない――そんな定説を、本作は軽々と覆してみせた。":SQ.reboot?(c>=6?"キャストを一新したリブートは、シリーズに新しい命を吹き込んだ。":"顔ぶれを一新したものの、前作の面影ばかりがちらついてしまう。"):SQ.part===3?(c>=7?"三部作の締めくくりとして、これ以上ない幕引きだ。":c>=4.5?"三部作の完結編として、ひとまず物語をきれいに閉じている。":"三部作の完結編としては、あまりに寂しい幕切れだ。"):(c>=7?"続編にありがちな二番煎じに陥らず、シリーズをさらに一歩前へ進めている。":c>=4.5?"前作の熱量にはわずかに届かないが、シリーズのファンなら十分に楽しめる。":"前作の魅力を引き継げず、続編のジンクスをなぞってしまった。"));
  if(S.combos.length){const cb=rnd(S.combos);spl.push(low?`${cb[0]}と${cb[1]}の黄金コンビをもってしても、この出来は救えなかった。`:cb[0]===dp.n?`そして何より、${cb[0]}と${cb[1]}の黄金コンビ。この二人が組めば、やはり期待を裏切らない。`:`そして何より、${cb[0]}と${cb[1]}の黄金コンビ。二人が同じ画面にいるだけで、映画は特別なものになる。`)}
  {const re=(S.specials||[]).find(x=>x.type==="reunion");if(re&&!S.combos.length)spl.push(low?`${re.a}と${re.b}の再共演も、作品の弱さを補うには至らない。`:`かつて共演した${re.a}と${re.b}の再共演は、それだけで観る価値がある。`);
   if((S.specials||[]).some(x=>x.type==="trio"))spl.push(low?`${dp.n}と${lp.n}、${sp.n}。気心の知れた三人の再集結も、今回は空回りに終わった。`:`${dp.n}と${lp.n}、${sp.n}。気心の知れた三人の再集結が、作品に確かな安定感をもたらしている。`);
@@ -1049,7 +1104,8 @@ function generate(){
   return{name:ppl[i].name,handle:ppl[i].handle,text:body,stars,likes,time:rnd(["たった今","5分前","18分前","42分前","1時間前","3時間前","8時間前","昨日","2日前"])}});
  if(fans.length>=2&&Math.random()<.25){const a0=sent[0],a1=sent[1],kk=a0===a1?"same_"+a1:"diff_"+(a1==="neg"?"neg":"pos");if(REPLY[kk]){fans[1].text="@"+String(fans[0].handle||"").replace(/^@/,"")+" "+rnd(REPLY[kk]);fans[1].time=rnd(["たった今","2分前","10分前"])}}
  const oi=Math.floor(Math.random()*OUTLETS.length),outlet=OUTLETS[oi];
- return{title,original_title:orig,tagline,synopsis,synT,critic_score:c,audience_score:a,critic_review:rev.join(""),critic_name:CRITICS[oi],critic_outlet:outlet,fans,poster_quote:chem&&c>=7?"まさかの組み合わせが生んだ奇跡":dark&&c>=7?"今年最大のダークホース":rnd(pickBand(QUOTE,c)),poster_quote_by:outlet,points:pts,chem,dark};
+ if(SQ&&fans.length>2){const t2=sent[2],L2=lp.n;const FL={pos:[`前作からずっと待ってた！`,`前作超えたと思う。異論は認める`,`シリーズで一番好きかもしれない`,...(lp.n===S.seq.prevPicks[2]?[`${L2}が帰ってきてくれただけで泣ける`]:[])],mid:[`前作のほうが好きだけど、これはこれで`,`続編としては合格点。前作が良すぎた`],neg:[`続編あるある…前作で終わっておけば`,`前作の思い出を返してほしい`]};fans[2].text=rnd(FL[t2]||FL.mid)}
+ return{title,original_title:orig,tagline,synopsis,synT,critic_score:c,audience_score:a,critic_review:rev.join(""),seq:SQ,critic_name:CRITICS[oi],critic_outlet:outlet,fans,poster_quote:chem&&c>=7?"まさかの組み合わせが生んだ奇跡":dark&&c>=7?"今年最大のダークホース":rnd(pickBand(QUOTE,c)),poster_quote_by:outlet,points:pts,chem,dark};
 }
 const clamp=v=>Math.round(Math.max(0,Math.min(10,+v||0))*10)/10;
 const colorOf=v=>v>=7?"good":v>=4?"mid":"bad";
@@ -1067,7 +1123,7 @@ const TECH={"バディコップ":["編集賞","音響賞"],"SF":["視覚効果�
 const TECH_ALL=["撮影賞","編集賞","作曲賞","美術賞","衣装デザイン賞","音響賞","メイクアップ賞"];
 function season(c,a,rk,picks){
  const [gp,dp,lp,sp,vp]=picks,g=gp.n,ts=[dp,lp,sp,vp].reduce((x,p)=>x+(p.t||0),0);
- const budget=Math.round((15+ts*6+(BIG[g]||0)*120)*1e6);
+ const budget=Math.round((15+ts*6+(BIG[g]||0)*120)*1e6*(S.seq?1.25:1));
  const small=ts<=2&&(BIG[g]||0)<.5;
  let gross=budget*Math.exp((a-6)*.5+(POP[g]||0)*.4+gauss()*.5)*1.6*(small?.6:1);
  if(rk.kind==="hit")gross=Math.max(gross,(10+Math.random()*22)*1e8);
@@ -1076,6 +1132,7 @@ function season(c,a,rk,picks){
  const r0=Math.random();
  if(r0<.03){event="phenom";reason=rnd(PHENOM);gross*=3+Math.random()*3}
  else if(a>=7.3&&rankOf(gross)>30&&Math.random()<.2){event="longrun";reason=rnd(LONGRUN);gross*=1.8+Math.random()*.8}
+ if(S.seq&&S.seq.prevGross){const br=S.seq.prevGross*Math.max(.25,.55+.09*(a-6))*(S.seq.part===3?.9:1);gross=Math.max(gross*.6,.5*gross+.5*br);if(S.seq.beyond)gross=Math.max(gross,S.seq.prevGross*(1.1+Math.random()*.4))}
  gross=Math.round(gross/1e4)*1e4;
  const rankY=rankOf(gross);
  const flop=gross<budget,gem=a>=8&&rankY>50;
@@ -1167,7 +1224,7 @@ async function evaluate(){
  const j=generate();await sleep(RM?600:2400);
  const bonus=Math.round(Math.min(1.5,(S.specials||[]).reduce((x,y)=>x+y.bonus,0))*10)/10;
  const c=clamp(clamp(j.critic_score)+bonus),a=clamp(clamp(j.audience_score)+bonus),avg=Math.round((c+a)*5)/10;
- let rk=RANKS.find(r=>avg>=r.min);const bd=badgesOf(c,a);if(j.chem)bd.unshift("まさかの化学反応");if(j.dark)bd.unshift("ダークホース");
+ let rk=RANKS.find(r=>avg>=r.min);const bd=badgesOf(c,a);if(j.chem)bd.unshift("まさかの化学反応");if(j.seq){if(j.seq.beyond)bd.unshift("前作超え");bd.unshift(j.seq.reboot?"リブート":j.seq.part===3?"シリーズ完結編":"シリーズ第2作")}if(j.dark)bd.unshift("ダークホース");
  if(rk.r==="S"){const kind=(c-a)+(PRESTIGE[S.picks[0].n]||0)+(Math.random()-.5)*.3>0?"oscar":"hit";rk={...rk,...S_KINDS[kind],kind}}
  const se=season(c,a,rk,S.picks);
  FILM={j,c,a,avg,rk,bd,se,picks:S.picks.slice(),combos:S.combos.slice(),sp:(S.specials||[]).slice(),usedRetake:S.retake===0};
@@ -1187,6 +1244,7 @@ async function evaluate(){
  $("#rkName").textContent=`${rk.r}ランク：${rk.name}`;st.classList.toggle("hit",rk.kind==="hit");$("#rkSub").textContent=`総合 ${avg.toFixed(1)} ・ ${rk.sub}`;
  $("#badges").innerHTML=bd.map(b=>`<span class="badge">${esc(b)}</span>`).join("");
  if(j.chem){overlay("chemfx","<div>まさかの<br>化学反応！</div>",2600);SFX.combo();buzz([60,40,60,40,160]);burst("star",50,["#7dffb3","#fff","#3dd6ff"])}
+ if(j.seq&&j.seq.beyond){overlay("chemfx","<div>前作<br>超え！</div>",2600);SFX.combo();buzz([60,40,60,40,160]);burst("star",50,["#d9c8ff","#fff","#8a6bd8"])}
  if(j.dark){overlay("chemfx dh","<div>ダークホース<br>現る！</div>",2600);SFX.combo();buzz([60,40,60,40,160]);burst("star",50,["#ffb347","#fff","#ff6a3d"])}
  setTimeout(()=>rankFX(rk.r,rk.kind,se.gross),j.chem||j.dark?900:0);
  await sleep(RM?300:(rk.r==="S"?3200:1600));
@@ -1264,6 +1322,9 @@ const TROPHIES=[
  {id:"oscargenre",ic:"🏅",n:"栄光のジャンル",d:"ACADEMY GENREを成立させた"},
  {id:"academy",ic:"🏆",n:"受賞コンビ",d:"ACADEMY DUOを成立させた"},
  {id:"troupe",ic:"🎭",n:"監督の常連",d:"DIRECTOR'S TROUPEを成立させた"},
+ {id:"seq",ic:"🎞",n:"シリーズ化",d:"続編を撮った"},
+ {id:"tri",ic:"📚",n:"三部作完結",d:"シリーズ第3作を撮った"},
+ {id:"beyond",ic:"🚀",n:"前作超え",d:"前作超えの続編を撮った"},
  {id:"sig",ic:"🎥",n:"真骨頂",d:"SIGNATURE GENREを成立させた"},
  {id:"masters",ic:"🎓",n:"ジャンルの達人",d:"GENRE MASTERSを成立させた"},
  {id:"squad",ic:"🛡",n:"スペシャリスト集結",d:"ジャンルのスペシャリストを3人そろえた"},
@@ -1275,8 +1336,8 @@ const TROPHIES=[
  {id:"ten",ic:"🎞️",n:"10本の巨匠",d:"10本撮影した"},
  {id:"low",ic:"🕳️",n:"底なし沼",d:"総合2.0以下を記録"}];
 /* records */
-const SPNAME={duo:"GOLDEN DUO",academy:"ACADEMY DUO",reunion:"THE REUNION",trio:"PERFECT TRIO",troupe:"DIRECTOR'S TROUPE",sig:"SIGNATURE GENRE",masters:"GENRE MASTERS",squad:"GENRE SQUAD",against:"AGAINST TYPE",villain:"ICONIC VILLAIN",stealer:"SCENE STEALER",oscargenre:"ACADEMY GENRE",legends:"CINEMA LEGENDS"};
-const SPJP={duo:"黄金コンビ",academy:"アカデミー賞受賞コンビ",reunion:"再共演",trio:"完璧な3人",troupe:"監督ファミリー",sig:"監督の十八番",masters:"ジャンルの達人",squad:"得意ジャンルの俳優がそろう",against:"意外な配役",villain:"名悪役",stealer:"名脇役",oscargenre:"受賞ジャンル",legends:"伝説の集結"};
+const SPNAME={duo:"GOLDEN DUO",academy:"ACADEMY DUO",reunion:"THE REUNION",trio:"PERFECT TRIO",troupe:"DIRECTOR'S TROUPE",sig:"SIGNATURE GENRE",seqall:"ORIGINAL CAST",seqlead:"RETURNING HERO",reboot:"REBOOT",masters:"GENRE MASTERS",squad:"GENRE SQUAD",against:"AGAINST TYPE",villain:"ICONIC VILLAIN",stealer:"SCENE STEALER",oscargenre:"ACADEMY GENRE",legends:"CINEMA LEGENDS"};
+const SPJP={duo:"黄金コンビ",academy:"アカデミー賞受賞コンビ",reunion:"再共演",trio:"完璧な3人",troupe:"監督ファミリー",sig:"監督の十八番",seqall:"オリジナルキャスト再集結",seqlead:"主演続投",reboot:"リブート",masters:"ジャンルの達人",squad:"得意ジャンルの俳優がそろう",against:"意外な配役",villain:"名悪役",stealer:"名脇役",oscargenre:"受賞ジャンル",legends:"伝説の集結"};
 const pk=(a,b)=>[a,b].sort().join("|");
 const ALLDUO=[...new Map(COMBOS.map(([a,b])=>[pk(a,b),[a,b]])).values()];
 const ROSTER=new Set([...DIRECTORS,...ACTORS].map(p=>p.n));
@@ -1324,8 +1385,14 @@ function openRecs(){const R=ST.rec,ids=new Set([...(ST.history||[]),...(ST.hall|
  <div class="rsec"><h3>特別な組み合わせの達成記録</h3><p class="note">達成 ${Object.keys(SPNAME).filter(k=>R.sp[k]).length} / ${Object.keys(SPNAME).length}種類</p>${spRows}</div>
  ${zk("ゴールデンデュオ図鑑",ALLDUO.map(([a,b])=>pk(a,b)),R.duo,duoNames)}
  ${zk("アカデミー賞受賞コンビ図鑑",ALLAC,R.ac,acNames)}
+ ${seriesRec()}
  ${castRec(R)}
  ${zk("監督の十八番図鑑",ALLSIG,R.sig||[],ALLSIG.map(d=>[d,d,SIG[d]]).sort((x,y)=>((R.sig||[]).includes(y[0])?1:0)-((R.sig||[]).includes(x[0])?1:0)),"人",(a,b)=>`${esc(a)} — ${esc(b)}`,"？？？ — ？？？")}`:'<p class="note">まだ記録がありません。1本撮ると、ここに記録されます。</p>'}
+function seriesRec(){const H=ST.history||[],ids=[...new Set(H.filter(h=>h.ser&&h.ser.part>1).map(h=>h.ser.id))];
+ if(!ids.length)return `<div class="rsec"><h3>シリーズ記録</h3><p class="note">ポスター画面や過去作品から「続編を撮る」でシリーズを作れます（第3作まで）</p></div>`;
+ const rows=ids.map(id=>{const fs=H.filter(h=>(h.ser&&h.ser.id===id)||h.id===id).sort((a,b)=>((a.ser&&a.ser.part)||1)-((b.ser&&b.ser.part)||1));const tot=fs.reduce((x,f)=>x+((f.se&&f.se.gross)||0),0);
+  return `<div class="crow" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(fs[0].ser?fs[0].ser.base[0]:fs[0].j.title)} シリーズ</b><small>${fs.map(f=>`${(f.ser&&f.ser.part)||1}作目 ${f.rk.r}`).join(" → ")}</small></span><em style="font-size:16px">${fmtUSD(tot)}</em></div>`}).join("");
+ return `<div class="rsec"><h3>シリーズ記録</h3><p class="note">シリーズ累計の全世界興行収入</p>${rows}</div>`}
 function castRec(R){const C=R.cnt||{},used=n=>(C[n]&&C[n].n)||0;
  const ds=DIRECTORS.map(p=>p.n),as=ACTORS.map(p=>p.n),ud=ds.filter(used),ua=as.filter(used);
  const rl=e=>[["主演",e.L],["助演",e.S],["悪役",e.V]].filter(x=>x[1]).map(x=>x[0]+x[1]).join("・");
@@ -1342,6 +1409,7 @@ function setTab(t){document.querySelectorAll(".tab").forEach(b=>b.classList.togg
 function record(){
  const f=FILM;ST.films++;if(f.rk.r==="F")ST.fcount++;
  const entry={id:Date.now(),date:new Date().toISOString(),j:f.j,c:f.c,a:f.a,avg:f.avg,rk:f.rk,bd:f.bd,se:f.se,sp:f.sp,picks:f.picks.map(p=>({n:p.n,t:p.t||0})),combos:f.combos};
+ entry.ser=f.j.seq?{id:f.j.seq.sid,part:f.j.seq.part,base:f.j.seq.base,reboot:!!f.j.seq.reboot}:{id:entry.id,part:1,base:[String(f.j.title).split("：")[0],String(f.j.original_title||"").split(":")[0]]};f.entry=entry;
  ST.history=[entry,...(ST.history||[])].slice(0,300);recAdd(entry);
  const prevHall=(ST.hall||[]).map(x=>x.id);
  ST.hall=[...(ST.hall||[]),entry].sort((x,y)=>y.avg-x.avg||x.id-y.id).slice(0,3);
@@ -1350,7 +1418,7 @@ function record(){
  const prev=ST.best;
  if(!prev||f.avg>prev.avg){ST.best={avg:f.avg,rank:f.rk.r,title:f.j.title};if(prev){$("#nr").hidden=false;fadeIn("#nr");SFX.record();burst("star",40,["#ff3b8b","#fff"])}}
  const legs=f.picks.filter(p=>p.t===3).length,allstar=f.picks.slice(1).every(p=>p.t>0),got=[];
- const chk={phenom:f.se.event==="phenom",longrun:f.se.event==="longrun",cult:!!f.se.cult,awdh:!!f.se.awdh,gem:!!f.se.gem,stealer:(f.sp||[]).some(x=>x.type==="stealer"),villain:(f.sp||[]).some(x=>x.type==="villain"),oscargenre:(f.sp||[]).some(x=>x.type==="oscargenre"),academy:(f.sp||[]).some(x=>x.type==="academy"),troupe:(f.sp||[]).some(x=>x.type==="troupe"),masters:(f.sp||[]).some(x=>x.type==="masters"),sig:(f.sp||[]).some(x=>x.type==="sig"),squad:(f.sp||[]).some(x=>x.type==="squad"),against:(f.sp||[]).some(x=>x.type==="against"),reunion:(f.sp||[]).some(x=>x.type==="reunion"),trio:(f.sp||[]).some(x=>x.type==="trio"),legends:(f.sp||[]).some(x=>x.type==="legends"),mega:f.se.gross>=1e9,historic:f.se.gross>=2.5e9,top10:f.se.rankY<=10,top1:f.se.rankY===1,nom:f.se.noms>0,oscarwin:f.se.wins>0,bestpic:f.se.bestPic,razzie:f.se.razzie.length>0,dark:!!f.j.dark,chem:!!f.j.chem,first:1,s:f.rk.kind==="oscar",sb:f.rk.kind==="hit",a:"SA".includes(f.rk.r),f3:ST.fcount>=3,leg3:legs>=3,allstar,combo:f.combos.length>0,combo2:f.combos.length>=2,gap:Math.abs(f.c-f.a)>=3,perfect:f.c>=10||f.a>=10,noret:!f.usedRetake&&"SA".includes(f.rk.r),ten:ST.films>=10,low:f.avg<=2};
+ const chk={phenom:f.se.event==="phenom",longrun:f.se.event==="longrun",cult:!!f.se.cult,awdh:!!f.se.awdh,gem:!!f.se.gem,stealer:(f.sp||[]).some(x=>x.type==="stealer"),villain:(f.sp||[]).some(x=>x.type==="villain"),oscargenre:(f.sp||[]).some(x=>x.type==="oscargenre"),academy:(f.sp||[]).some(x=>x.type==="academy"),troupe:(f.sp||[]).some(x=>x.type==="troupe"),masters:(f.sp||[]).some(x=>x.type==="masters"),sig:(f.sp||[]).some(x=>x.type==="sig"),seq:!!f.j.seq,tri:!!(f.j.seq&&f.j.seq.part===3),beyond:!!(f.j.seq&&f.j.seq.beyond),squad:(f.sp||[]).some(x=>x.type==="squad"),against:(f.sp||[]).some(x=>x.type==="against"),reunion:(f.sp||[]).some(x=>x.type==="reunion"),trio:(f.sp||[]).some(x=>x.type==="trio"),legends:(f.sp||[]).some(x=>x.type==="legends"),mega:f.se.gross>=1e9,historic:f.se.gross>=2.5e9,top10:f.se.rankY<=10,top1:f.se.rankY===1,nom:f.se.noms>0,oscarwin:f.se.wins>0,bestpic:f.se.bestPic,razzie:f.se.razzie.length>0,dark:!!f.j.dark,chem:!!f.j.chem,first:1,s:f.rk.kind==="oscar",sb:f.rk.kind==="hit",a:"SA".includes(f.rk.r),f3:ST.fcount>=3,leg3:legs>=3,allstar,combo:f.combos.length>0,combo2:f.combos.length>=2,gap:Math.abs(f.c-f.a)>=3,perfect:f.c>=10||f.a>=10,noret:!f.usedRetake&&"SA".includes(f.rk.r),ten:ST.films>=10,low:f.avg<=2};
  for(const t of TROPHIES)if(chk[t.id]&&!ST.trophies.includes(t.id)){ST.trophies.push(t.id);got.push(t)}
  save();ui();
  got.forEach((t,i)=>setTimeout(()=>{toast("🏆 トロフィー獲得！",`${t.ic} ${t.n} — ${t.d}`);SFX.trophy()},1200+i*700));
@@ -1387,7 +1455,7 @@ function posterHTML(f,u){
  <div class="pbill">${esc(gn.n)}<br>Directed by <b>${esc(d.n)}</b>
   ${(f.bd.length||f.combos.length||f.rk.kind||awardBadges(f.se).length)?`<div class="pb">${awardBadges(f.se).map(b=>`<span class="pa">${esc(b)}</span>`).join("")}${f.rk.kind?`<span>${esc(f.rk.name)}</span>`:""}${f.bd.map(b=>`<span>${esc(b)}</span>`).join("")}${f.combos.map(c=>`<span>GOLDEN DUO ${esc(c[0])}×${esc(c[1])}</span>`).join("")}${(f.sp||[]).filter(x=>x.type!=="duo").map(x=>`<span>${esc(x.en)}</span>`).join("")}</div>`:""}</div>`;
 }
-function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
+function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;{const e=FILM.entry,ok=canSequel(e);$("#seqb").hidden=!ok;if(ok)$("#seqb").textContent=`🎞 続編を撮る（シリーズ第${serOf(e).part+1}作）`}show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
 const svh=()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:100svh;width:0;visibility:hidden";document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h||Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||innerHeight)};
 /* ポスター＋シェア（＋もう一本撮る）が1画面に収まるよう高さを調整 */
 function fitOne(el,ag,sec){if($(sec).hidden||!ag)return;el.style.height="";el.classList.remove("short");
@@ -1436,7 +1504,7 @@ async function shareImg(f){if(!f)return;const blob=await shareCard(f);if(!blob)r
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cinema-roulette.png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("画像を保存しました","Xなどに添付してシェアしてください")}
 $("#xpost").addEventListener("click",()=>postX(SHARE_F));$("#ximg").addEventListener("click",()=>shareImg(SHARE_F));$("#xpost2").addEventListener("click",()=>postX(SHARE_F));$("#ximg2").addEventListener("click",()=>shareImg(SHARE_F));
-$("#fdetail").addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;b.dataset.sh==="x"?postX(SHARE_F):shareImg(SHARE_F)});
+$("#fdetail").addEventListener("click",e=>{const q=e.target.closest("[data-sq]");if(q){const f=(ST.history||[]).find(x=>x.id===+q.dataset.sq)||(ST.hall||[]).find(x=>x.id===+q.dataset.sq);if(f)startSequel(f);return}const b=e.target.closest("[data-sh]");if(!b)return;b.dataset.sh==="x"?postX(SHARE_F):shareImg(SHARE_F)});
 /* history */
 let hsort="new";
 const fmtDate=iso=>{try{const d=new Date(iso);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`}catch(e){return ""}};
@@ -1451,7 +1519,7 @@ function openFilm(id){const f=(ST.history||[]).find(x=>x.id===id)||(ST.hall||[])
  const hallIdx=(ST.hall||[]).findIndex(x=>x.id===id);
  $("#fposter").innerHTML=posterHTML(f,"h");
  const j=f.j;
- SHARE_F=f;$("#fdetail").innerHTML=`<div class="share"><button class="xbtn" data-sh="x"><b>𝕏</b> でポスト</button><button class="sub" data-sh="img">🖼 画像で共有</button></div><div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
+ SHARE_F=f;$("#fdetail").innerHTML=`<div class="share"><button class="xbtn" data-sh="x"><b>𝕏</b> でポスト</button><button class="sub" data-sh="img">🖼 画像で共有</button></div>${canSequel(f)?`<button class="sub seqgo" data-sq="${f.id}">🎞 続編を撮る（シリーズ第${serOf(f).part+1}作）</button>`:""}${f.ser&&f.ser.part>1?`<p class="note" style="text-align:center;margin:8px 0 0">🎞 シリーズ第${f.ser.part}作${f.ser.reboot?"（リブート）":""}</p>`:""}<div class="card"><div class="rankbox"><div class="stamp in r${f.rk.r}${f.rk.kind==="hit"?" hit":""}" style="transform:rotate(-8deg)">${f.rk.r}</div><div class="rk"><b>${f.rk.r}ランク：${esc(f.rk.name)}</b><span>総合 ${f.avg.toFixed(1)} ・ 批評家 ${f.c.toFixed(1)} ・ 観客 ${f.a.toFixed(1)}</span><span style="display:block">${fmtDate(f.date)} 撮影</span></div></div></div>
  <div class="card"><h2 class="ttl" style="font-size:26px">${esc(j.title)}</h2><div class="orig">${esc(j.original_title||"")}</div><p class="tagl">${esc(j.tagline||"")}</p><p class="syn">${esc(j.synopsis||"")}</p></div>
  ${f.se?`<div class="card biz${hitTier(f.se)?" top":""}"><h3>興行成績</h3><span class="tier ${bizTier(f.se).c}">${bizTier(f.se).t}</span><div class="bizrow"><b>${fmtUSD(f.se.gross)}</b><span>${rankLabel(f.se.rankY)}</span></div><small>${f.se.reason?esc(f.se.reason)+" ・ ":""}製作費 ${fmtUSD(f.se.budget)}${f.se.flop?"…製作費割れ":""}</small></div>`:""}
  ${f.se&&!f.se.noms?`<div class="card aw zero"><h3>アカデミー賞 ノミネート0部門</h3><ul>${NOAW}</ul></div>`:""}
@@ -1476,6 +1544,7 @@ $("#fdetail").addEventListener("click",e=>{const b=e.target.closest(".del");if(!
  ST.history=(ST.history||[]).filter(x=>x.id!==+b.dataset.id);save();openHist()});
 $("#next").addEventListener("click",poster);
 $("#again").addEventListener("click",reset);
+$("#seqb").addEventListener("click",()=>{if(FILM&&FILM.entry)startSequel(FILM.entry)});
 $("#logo").addEventListener("click",e=>{e.preventDefault();$("#modal").hidden=true;
  const on=id=>!$(id).hidden,done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);
  if(EVAL_ON||S.spinning)return;
