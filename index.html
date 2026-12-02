@@ -208,7 +208,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .pb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 .pb span{font-size:10px;border:1px solid var(--gold2);color:var(--gold);padding:1px 6px;border-radius:9px}
 .after{margin-top:18px;display:grid;gap:10px}
-.share{display:grid;grid-template-columns:1fr 1fr;gap:10px}#fdetail .share{margin-bottom:14px}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;padding:10px 12px 12px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0,#3a2312 0,#1a0f0b 55%,#0e0807 100%);border:1px solid #8a6a2e;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #e8c16522,inset 0 1px 0 #ffe7a833,0 8px 24px #000a,0 0 22px #e8c16518}
+.share[hidden]{display:none}
+.share::before{content:"✦ この1本をシェア ✦";grid-column:1/-1;text-align:center;font:800 13px/1.2 "Shippori Mincho B1",serif;letter-spacing:.18em;background:linear-gradient(90deg,#b8862f,#ffe7a8 50%,#b8862f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.share button{position:relative;overflow:hidden;min-height:56px;border-radius:12px;font-weight:800;font-size:16px;letter-spacing:.04em;transition:transform .12s,filter .12s}
+.share button:active{transform:translateY(2px) scale(.98);filter:brightness(1.15)}
+.share .xbtn{background:linear-gradient(180deg,#3a3a3a 0,#111 45%,#000 100%);color:#fff;border:1.5px solid #e8c165;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 0 1px #000,0 3px 0 #6b4f1c,0 6px 16px #000b;text-shadow:0 1px 2px #000}
+.share .xbtn b{font-size:21px}
+.share .sub{background:linear-gradient(180deg,#a3202e 0,#6a0f19 50%,#3d0910 100%);color:#fff3cf;border:1.5px solid #ffd76a;box-shadow:inset 0 1px 0 #ffffff45,inset 0 0 0 1px #2a0508,0 3px 0 #5a1218,0 6px 16px #000b;text-shadow:0 1px 2px #000a}
+.share button::after{content:"";position:absolute;top:-10%;left:-70%;width:45%;height:120%;background:linear-gradient(100deg,transparent,#ffffff3a 50%,transparent);transform:skewX(-20deg);animation:shsweep 3.6s ease-in-out infinite;pointer-events:none}
+.share .sub::after{animation-delay:.35s}
+@keyframes shsweep{0%,62%{left:-70%}100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.share button::after{animation:none;display:none}}#fdetail .share{margin-bottom:14px}
 .xbtn{min-height:52px;border-radius:12px;background:#000;color:#fff;border:1px solid #555;font-weight:700;font-size:15px}.xbtn b{font-size:19px;margin-right:2px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:#1a1210;border:1px solid var(--line);border-radius:14px;padding:4px}
 .tab{min-height:42px;border-radius:10px;background:transparent;color:var(--dim);font-weight:700;font-size:15px}.tab.on{background:var(--gold);color:#1a1207}
