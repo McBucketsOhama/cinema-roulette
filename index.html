@@ -542,7 +542,8 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .hw{display:flex;gap:.14em;line-height:1;margin-bottom:3px}
 .hw i{font-style:normal;display:inline-block;color:#fff;-webkit-text-fill-color:#fff;text-shadow:0 0 8px #ffffff88,0 2px 0 #0009}
 .hw i:nth-child(odd){transform:translateY(1px) rotate(-3deg)}.hw i:nth-child(even){transform:translateY(-1px) rotate(2deg)}
-.logo .hw{font-size:.5em}
+.logo .lg{display:inline-flex;flex-direction:column;align-items:center}.logo .lt{display:block}
+.logo .hw{font-size:.5em;justify-content:center}
 .logo small{letter-spacing:.06em!important;font-size:11px!important}
 .thero h1 .hw{justify-content:center;font-size:.46em;margin-bottom:6px;filter:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -553,7 +554,7 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 <body>
 <div class="wrap">
 <header>
- <a class="logo" id="logo" href="./" aria-label="HOLLYWOOD CINEMA ROULETTE（トップへ戻る）"><span aria-hidden="true"><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span>CINEMA R<span class="wheel"></span>ULETTE</span><small>ハリウッドシネマルーレット</small></a>
+ <a class="logo" id="logo" href="./" aria-label="HOLLYWOOD CINEMA ROULETTE（トップへ戻る）"><span class="lg" aria-hidden="true"><span class="hw" aria-hidden="true"><i>H</i><i>O</i><i>L</i><i>L</i><i>Y</i><i>W</i><i>O</i><i>O</i><i>D</i></span><span class="lt">CINEMA R<span class="wheel"></span>ULETTE</span></span><small>ハリウッドシネマルーレット</small></a>
  <div class="hbtns"><button class="ib" id="snd" aria-label="効果音">🔊</button><button class="ib" id="hib" aria-label="過去作品">🎞</button><button class="ib" id="trb" aria-label="トロフィー">🏆</button></div>
 </header>
 <div class="best" id="best"></div>
