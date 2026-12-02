@@ -1282,10 +1282,11 @@ function posterHTML(f,u){
  <div class="pbill">${esc(gn.n)}<br>Directed by <b>${esc(d.n)}</b>
   ${(f.bd.length||f.combos.length||f.rk.kind||awardBadges(f.se).length)?`<div class="pb">${awardBadges(f.se).map(b=>`<span class="pa">${esc(b)}</span>`).join("")}${f.rk.kind?`<span>${esc(f.rk.name)}</span>`:""}${f.bd.map(b=>`<span>${esc(b)}</span>`).join("")}${f.combos.map(c=>`<span>GOLDEN DUO ${esc(c[0])}×${esc(c[1])}</span>`).join("")}${(f.sp||[]).filter(x=>x.type!=="duo").map(x=>`<span>${esc(x.en)}</span>`).join("")}</div>`:""}</div>`;
 }
-function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;show("sPoster");fitPoster()}
+function poster(){$("#poster").innerHTML=posterHTML(FILM,"p");SHARE_F=FILM;show("sPoster");scrollTo(0,0);fitPoster();requestAnimationFrame(()=>{fitPoster();scrollTo(0,0)})}
+const svh=()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:100svh;width:0;visibility:hidden";document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h||Math.min(innerHeight,(window.visualViewport&&visualViewport.height)||innerHeight)};
 /* ポスター＋シェア＋もう一本撮る が1画面に収まるよう高さを調整 */
 function fitPoster(){const el=$("#poster"),ag=$("#again");if($("#sPoster").hidden)return;el.style.height="";el.classList.remove("short");
- const r=el.getBoundingClientRect(),nat=r.height,top=r.top+scrollY,below=ag.getBoundingClientRect().bottom-r.bottom,vh=(window.visualViewport&&visualViewport.height)||innerHeight;
+ const r=el.getBoundingClientRect(),nat=r.height,top=r.top+scrollY,below=ag.getBoundingClientRect().bottom-r.bottom,vh=Math.min(svh(),innerHeight);
  let h=Math.min(nat,Math.floor(vh-top-below-12));if(h>=nat)return;el.style.height=h+"px";el.classList.add("short");
  if(el.scrollHeight>el.clientHeight+1)el.style.height=el.scrollHeight+"px"}
 addEventListener("resize",()=>{if(!$("#sPoster").hidden&&scrollY<40)fitPoster()});
