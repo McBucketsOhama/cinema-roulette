@@ -553,6 +553,9 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 .tv3s i{font-style:normal;font:22px "Bebas Neue";color:#e8c165;padding:8px 10px;border-radius:6px;background:#0d0908;border:1px solid #4a3726;box-shadow:0 6px 16px #000a}
 .tv3s i:nth-child(2){transform:translateY(-8px)}.tv3s i:nth-child(3){transform:translateY(-16px);color:#fff;border-color:var(--gold)}
 .tv3c{position:absolute;right:14px;bottom:8px;font-size:28px}
+
+.tinst{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:14px 0 4px;padding:11px;border-radius:12px;text-align:center;font-size:13.5px;font-weight:700;color:#e8c165;border:1px dashed var(--gold2);background:#140d0c}.tinst[hidden]{display:none}
+#instM .mbox{text-align:left}#instM ol{margin:8px 0 12px;padding-left:1.3em;font-size:13.5px;line-height:1.8;color:#f0e6d2}#instM b{color:var(--gold)}
 /*/TOP-CSS*/
 /*CAREER-CSS*//* ===== キャリアモード ===== */
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 5px;padding:4px 10px;border-radius:10px;background:linear-gradient(90deg,#3a2a0e,#1a120c);border:1px solid var(--gold2);font-size:12.5px}
@@ -641,6 +644,10 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
 .crpy.txt{font-size:clamp(44px,14vw,72px)}
 /*/CAREER-CSS*/
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5664916908094892" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -664,6 +671,7 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
    <div class="tvis tv3" aria-hidden="true"><div class="tv3s"><i>2027</i><i>2028</i><i>2029</i><i>…</i></div><b class="tv3c">🎬</b></div>
    <div class="ttx"><small>CAREER</small><b>プロデューサーキャリア</b><p>映画プロデューサーとして作品を撮り続け、通算の興行収入とアカデミー賞で「プロデューサーレベル」を上げていくモード。</p><span class="tst" id="tSt3"></span><em>▶ はじめる</em></div></button>
  </div>
+ <button class="tinst" id="tInst" hidden>📲 ホーム画面に追加して、アプリとして遊ぶ</button>
 </section>
 
 <section id="sCast">
@@ -737,6 +745,7 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
 <div class="toasts" id="toasts"></div>
 <div class="modal" id="cAllyM" hidden></div>
 <div id="cRp" hidden></div>
+<div class="modal" id="instM" hidden></div>
 <div class="modal" id="bkModal" hidden><div class="mbox bk"><h2>💾 データの引き継ぎ</h2>
 <p class="bkn">撮った作品・ベスト3・トロフィーなどの記録を「引き継ぎコード」にして保存できます。機種変更やブラウザのデータ削除に備えて、ときどき保存しておくと安心です。<br>※コードは長いので、メモアプリでの保存がおすすめです（LINEなどでは途中で切れることがあります）。</p>
 <h3>① コードを書き出す</h3><div class="bkcode" id="bkOut">作成中…</div>
@@ -2122,6 +2131,17 @@ function goTop(){if(EVAL_ON||S.spinning||(B&&B.busy))return;$("#modal").hidden=t
 function goOrig(){ac();if(S.career){reset();show("sCast");bTop0();return}const done=FILM&&S.picks[0]&&FILM.picks[0]===S.picks[0]&&FILM.picks.every((p,i)=>S.picks[i]&&p.n===S.picks[i].n);if(done&&S.idx>=5){reset();return}show("sCast")}
 function goBattle(){ac();if(B&&B.phase!=="final"&&B.phase!=="intro"){show("sBattle");bTop0();return}openBattle()}
 $("#tOrig").addEventListener("click",goOrig);$("#tBat").addEventListener("click",goBattle);$("#toTop").addEventListener("click",goTop);
+
+/* --- PWA（ホーム画面に追加） --- */
+let PWA_EVT=null;const PWA_ON=location.hostname==="cinema-roulette.com",PWA_STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(PWA_ON&&"serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+if(PWA_ON&&!PWA_STANDALONE)$("#tInst").hidden=false;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();PWA_EVT=e});
+addEventListener("appinstalled",()=>{$("#tInst").hidden=true});
+$("#tInst").addEventListener("click",async()=>{if(PWA_EVT){PWA_EVT.prompt();try{const r=await PWA_EVT.userChoice;if(r.outcome==="accepted")$("#tInst").hidden=true}catch(e){}PWA_EVT=null;return}
+ const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const m=$("#instM");m.innerHTML=`<div class="mbox"><h2>📲 ホーム画面に追加</h2>${ios?`<ol><li>Safariで、画面下の<b>共有ボタン（□に↑）</b>をタップ</li><li>メニューを下にスクロールして<b>「ホーム画面に追加」</b>をタップ</li><li>右上の<b>「追加」</b>をタップ</li></ol>`:`<ol><li>Chromeで、右上の<b>︙（メニュー）</b>をタップ</li><li><b>「アプリをインストール」</b>または<b>「ホーム画面に追加」</b>をタップ</li><li><b>「インストール」</b>をタップ</li></ol>`}<p class="bnote">ホーム画面のアイコンから、全画面のアプリとして起動できます。</p><button class="close" id="instX">閉じる</button></div>`;m.hidden=false});
+$("#instM").addEventListener("click",e=>{if(e.target.id==="instM"||e.target.id==="instX")$("#instM").hidden=true});
 /*/BATTLE-JS*/
 /*CAREER-JS*/
 /* ===== プロデューサーキャリアモード ===== */
