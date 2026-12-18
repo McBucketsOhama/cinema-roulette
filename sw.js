@@ -1,5 +1,5 @@
 // ハリウッドシネマルーレット service worker
-const V="cr-20261219074258";
+const V="cr-20261219083300";
 const CORE=["/","/index.html","/howto.html","/genres.html","/guide.html","/roster.html","/privacy.html","/sitemap.html","/favicon.svg","/icon-192.png","/icon-512.png","/apple-touch-icon.png","/manifest.webmanifest"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
