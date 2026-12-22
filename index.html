@@ -556,6 +556,14 @@ details.zk{background:var(--panel);border:1px solid var(--line);border-radius:12
 
 .tinst{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;margin:14px 0 4px;padding:11px;border-radius:12px;text-align:center;font-size:13.5px;font-weight:700;color:#e8c165;border:1px dashed var(--gold2);background:#140d0c}.tinst[hidden]{display:none}
 #instM .mbox{text-align:left}#instM ol{margin:8px 0 12px;padding-left:1.3em;font-size:13.5px;line-height:1.8;color:#f0e6d2}#instM b{color:var(--gold)}
+
+.tabout{margin:22px 0 4px;padding:16px 16px 10px;border:1px solid #3a2a1c;border-radius:14px;background:#120c0b;color:#e6dcc6;font-size:13.5px;line-height:1.85}
+.tabout h2{margin:0 0 8px;font:800 19px/1.4 "Shippori Mincho B1",serif;color:#e8c165}
+.tabout h3{margin:16px 0 6px;font-size:14.5px;color:#fff}
+.tabout p{margin:0 0 8px}.tabout ol,.tabout ul{margin:0 0 8px;padding-left:1.3em}.tabout li{margin:4px 0}
+.tabout b,.tabout strong{color:#f4ead6}.tabout a{color:#e8c165}
+.tabout details{border-top:1px solid #2c2018;padding:8px 0}.tabout summary{cursor:pointer;font-weight:700;color:#f4ead6}.tabout details p{margin:6px 0 0;color:#d8ccb4}
+.tlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tlinks a{padding:7px 12px;border:1px solid #4a3726;border-radius:18px;background:#17100f;text-decoration:none;font-size:13px}
 /*/TOP-CSS*/
 /*CAREER-CSS*//* ===== キャリアモード ===== */
 .cbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 5px;padding:4px 10px;border-radius:10px;background:linear-gradient(90deg,#3a2a0e,#1a120c);border:1px solid var(--gold2);font-size:12.5px}
@@ -674,6 +682,34 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
    <div class="ttx"><small>CAREER</small><b>プロデューサーキャリア</b><p>映画プロデューサーとして作品を撮り続け、通算の興行収入とアカデミー賞で「プロデューサーレベル」を上げていくモード。</p><span class="tst" id="tSt3"></span><em>▶ はじめる</em></div></button>
  </div>
  <button class="tinst" id="tInst" hidden>📲 ホーム画面に追加して、アプリとして遊ぶ</button>
+
+ <div class="tabout" role="region" aria-labelledby="tabH">
+  <h2 id="tabH">ハリウッドシネマルーレットとは</h2>
+  <p>ハリウッドシネマルーレットは、ルーレットを回して<strong>架空のハリウッド映画</strong>を作る、無料のブラウザゲームです。ジャンル・監督・主演・助演・悪役の5つをルーレットで決めると、その組み合わせからタイトル、キャッチコピー、あらすじ、批評家と観客の評価、興行収入、アカデミー賞の結果までが自動で生まれます。同じ組み合わせでも毎回ちがう映画になるので、何本撮っても新しい1本に出会えます。</p>
+  <h3>遊び方の流れ</h3>
+  <ol>
+   <li><b>ルーレットを回す</b>：ジャンル、監督、主演、助演、悪役の順に5回ルーレットを回します。気に入らない枠は「引き直す」で1回だけ回し直せます。</li>
+   <li><b>特別演出をねらう</b>：実際に何度も組んだ監督と俳優の「GOLDEN DUO」や、監督の十八番ジャンルが当たる「SIGNATURE GENRE」など、組み合わせしだいでボーナスが発動します。</li>
+   <li><b>試写会を開く</b>：映画が完成し、タイトルとあらすじが発表されます。</li>
+   <li><b>評価と興行収入</b>：批評家スコア・観客スコア・ランクに加えて、興行収入と年間ランキングが決まります。</li>
+   <li><b>アカデミー賞</b>：出来がよければ各部門にノミネートされ、最後に作品賞の発表があります。</li>
+   <li><b>ポスターをシェア</b>：完成した映画はポスターになり、XなどのSNSにシェアできます。</li>
+  </ol>
+  <h3>3つのゲームモード</h3>
+  <ul>
+   <li><b>オリジナル映画を作る</b>：好きなだけ1本ずつ映画を作る基本モード。はじめての方はここからどうぞ。人気作の続編やリブートも撮れます。</li>
+   <li><b>対戦モード</b>：あなたと2つのAI映画会社が、同じ年に1本ずつ映画を公開して、興行収入と賞レースで競います。</li>
+   <li><b>プロデューサーキャリア</b>：最大10本まで映画を撮り続け、通算の興行収入とアカデミー賞で「プロデューサーレベル」を上げていくモード。アイテムやランダムイベント、続編制作もあります。</li>
+  </ul>
+  <h3>ゲームのデータ</h3>
+  <p>登場するジャンルは31種類、監督は93人、俳優は264人。監督にはそれぞれ得意ジャンルと十八番ジャンル、俳優にはタイプ（アクション派・演技派・悪役が得意など）と得意ジャンルが設定されていて、組み合わせによって評価が上下します。詳しくは<a href="genres.html">ジャンル別ガイド</a>、<a href="roster.html">監督・俳優図鑑</a>、<a href="guide.html">特別演出ガイド</a>で紹介しています。</p>
+  <h3>よくある質問</h3>
+  <details><summary>無料で遊べますか？登録は必要ですか？</summary><p>すべて無料で、会員登録やログインも不要です。スマホでもパソコンでも、ブラウザからすぐに遊べます。ホーム画面に追加すると、アプリのように起動できます。</p></details>
+  <details><summary>登場する映画は実在しますか？</summary><p>ゲームで作られる映画のタイトルやあらすじはすべて架空のものです。実在する監督・俳優の名前は、ゲームの配役として登場します。</p></details>
+  <details><summary>作った映画は保存できますか？</summary><p>作った映画はブラウザに自動で記録され、「過去の作品」から見返せます。機種変更などに備えて、「過去の作品」画面からデータを引き継ぐためのコードを発行することもできます。</p></details>
+  <details><summary>高評価やアカデミー賞をとるコツは？</summary><p>ジャンルに合った監督と俳優をそろえるのが基本です。GOLDEN DUOなどの特別演出が重なると評価が大きく上がります。攻略のヒントは<a href="columns.html">攻略コラム</a>にまとめています。</p></details>
+  <p class="tlinks"><a href="howto.html">🔰 遊び方を詳しく見る</a><a href="columns.html">📝 攻略コラム</a><a href="news.html">📰 お知らせ・更新履歴</a></p>
+ </div>
 </section>
 
 <section id="sCast">
@@ -740,7 +776,7 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
 </section>
 <section id="sCareer" hidden><div id="cMain"></div></section>
 <section id="sBattle" hidden><div id="bMain"></div></section>
-<footer class="sf"><nav class="sf-nav" aria-label="サイト内リンク"><a href="./" aria-current="page"><span aria-hidden="true">🎰</span>ゲームで遊ぶ</a><a href="howto.html"><span aria-hidden="true">🔰</span>遊び方</a><a href="genres.html"><span aria-hidden="true">🎞</span>ジャンル別ガイド</a><a href="guide.html"><span aria-hidden="true">🎬</span>特別演出ガイド</a><a href="roster.html"><span aria-hidden="true">📖</span>監督・俳優図鑑</a><a href="sitemap.html"><span aria-hidden="true">🗺</span>サイトマップ</a><a href="mailto:cinema.roulettejp@gmail.com" class="wide"><span aria-hidden="true">✉️</span>お問い合わせ</a><a href="privacy.html" class="wide"><span aria-hidden="true">🔒</span>プライバシーポリシー・運営者情報</a></nav><div class="sf-copy">© 2026 ハリウッドシネマルーレット</div></footer>
+<footer class="sf"><nav class="sf-nav" aria-label="サイト内リンク"><a href="./" aria-current="page"><span aria-hidden="true">🎰</span>ゲームで遊ぶ</a><a href="howto.html"><span aria-hidden="true">🔰</span>遊び方</a><a href="genres.html"><span aria-hidden="true">🎞</span>ジャンル別ガイド</a><a href="guide.html"><span aria-hidden="true">🎬</span>特別演出ガイド</a><a href="roster.html"><span aria-hidden="true">📖</span>監督・俳優図鑑</a><a href="columns.html"><span aria-hidden="true">📝</span>攻略コラム</a><a href="news.html"><span aria-hidden="true">📰</span>お知らせ</a><a href="sitemap.html"><span aria-hidden="true">🗺</span>サイトマップ</a><a href="mailto:cinema.roulettejp@gmail.com" class="wide"><span aria-hidden="true">✉️</span>お問い合わせ</a><a href="privacy.html" class="wide"><span aria-hidden="true">🔒</span>プライバシーポリシー・運営者情報</a></nav><div class="sf-copy">© 2026 ハリウッドシネマルーレット</div></footer>
 </div>
 
 <canvas id="fx"></canvas>
