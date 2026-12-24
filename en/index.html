@@ -1341,7 +1341,8 @@ function generate(){
  let q=gauss()*1.7;
  // 監督×ジャンル
  const aff=(AFF[dp.n]||[]).includes(g),done=!aff&&(DONE[dp.n]||[]).includes(g);
- const leadMis=!fits(lp.n,g)&&!has(lp.n,"D"),u=(!aff&&!done)+leadMis+!has(vp.n,"V");
+ const PV=S.seq&&S.seq.prevPicks,kL=!!PV&&lp.n===PV[2],kS=!!PV&&sp.n===PV[3],kV=!!PV&&vp.n===PV[4];
+ const leadMis=!kL&&!fits(lp.n,g)&&!has(lp.n,"D"),u=(!aff&&!done)+leadMis+!has(vp.n,"V");
  const chem=u>=2&&Math.random()<(u>=3?.07:.035);if(chem)q=Math.max(q,.3+Math.random()*.4);
  const tierSum=[dp,lp,sp,vp].reduce((x,p)=>x+p.t,0),dark=!chem&&tierSum<=4&&Math.random()<.05;if(dark)q=Math.max(q,1.2+Math.random()*.5);
  const bold=!chem&&!aff&&q>.8;
@@ -1355,18 +1356,21 @@ function generate(){
  else if(fits(lp.n,g)){leadV=1;leadL="{L} is perfectly cast";rv.lead="{L} is perfectly cast in the lead."}
  else if(has(lp.n,"D")){leadV=.4;leadL="{L} brings serious acting chops";rv.lead="{L}'s skilled performance gives the role real conviction."}
  else if(chem){leadV=.8;leadL="{L} is unexpectedly perfect";rv.lead="{L} shatters expectations with a fiery performance."}
+ else if(kL){leadV=.6;leadL="Returning star {L} has fully grown into the role";rv.lead=rnd(["Returning star {L} now completely owns the role.","Carrying the series, {L} has become impossible to imagine in any other role."])}
  else if(Math.random()<.3){leadV=.7;leadL="{L} fits the role better than expected";rv.lead="{L} turns out to be a surprisingly good fit for the role."}
  else{leadV=-.6;leadL="{L} feels miscast";rv.lead="{L} seems uncomfortable in the lead."}
  add(leadV,leadL);
  // 助演
- const supV=aspec(sp.n,g)?.7:fits(sp.n,g)?.5:has(sp.n,"D")?.3:0;
- add(supV,supV>=.7?"{G} is {S}'s specialty":supV>=.5?"{S} is a steady supporting presence":supV>0?"{S} anchors the supporting cast":"{S} gets few moments to shine");
+ let supV=aspec(sp.n,g)?.7:fits(sp.n,g)?.5:has(sp.n,"D")?.3:0;
+ if(kS&&supV<.3)supV=.3;
+ add(supV,kS&&supV<=.3?"Returning co-star {S} is a reliable presence":supV>=.7?"{G} is {S}'s specialty":supV>=.5?"{S} is a steady supporting presence":supV>0?"{S} anchors the supporting cast":"{S} gets few moments to shine");
  // 悪役
  let vilV,vilL;
  if(has(vp.n,"V")||VILLAINS.includes(vp.n)){vilV=1;vilL="{V} dominates as the villain";rv.vil="{V} radiates an overwhelming menace as the villain."}
  else if(chem){vilV=.8;vilL="{V}'s surprise turn as the villain feels fresh";rv.vil="The unexpected casting of {V} as the villain also pays off beautifully."}
- else if(has(vp.n,"N")){if(Math.random()<.5){vilV=1.1;vilL="{V}'s against-type villain is a triumph";rv.vil="{V}'s against-type villain is the film's greatest discovery."}else{vilV=-.7;vilL="{V} never feels like a villain";rv.vil="Unfortunately, {V} still comes across as a nice person."}}
+ else if(has(vp.n,"N")){if(Math.random()<.5){vilV=1.1;vilL="{V}'s against-type villain is a triumph";rv.vil="{V}'s against-type villain is the film's greatest discovery."}else if(kV){vilV=.5;vilL="Returning villain {V} has become the series' true nemesis";rv.vil="Back to stand in the way, {V} has truly become the face of the series' nemesis."}else{vilV=-.7;vilL="{V} never feels like a villain";rv.vil="Unfortunately, {V} still comes across as a nice person."}}
  else if(has(vp.n,"D")){vilV=.4;vilL="{V} makes the villain believable through sheer skill";rv.vil="{V}'s skill brings the villain to life."}
+ else if(kV){vilV=.5;vilL="Returning villain {V} has become the series' true nemesis";rv.vil="Back to stand in the way, {V} has truly become the face of the series' nemesis."}
  else{vilV=-.2;vilL="The villain lacks impact";rv.vil="Meanwhile, {V}'s villain is hard to remember."}
  add(vilV,vilL);
  if(aspec(vp.n,g))add(.3,"{V} is a {G} regular too");

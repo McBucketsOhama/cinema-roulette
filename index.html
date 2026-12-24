@@ -1343,7 +1343,8 @@ function generate(){
  let q=gauss()*1.7;
  // 監督×ジャンル
  const aff=(AFF[dp.n]||[]).includes(g),done=!aff&&(DONE[dp.n]||[]).includes(g);
- const leadMis=!fits(lp.n,g)&&!has(lp.n,"D"),u=(!aff&&!done)+leadMis+!has(vp.n,"V");
+ const PV=S.seq&&S.seq.prevPicks,kL=!!PV&&lp.n===PV[2],kS=!!PV&&sp.n===PV[3],kV=!!PV&&vp.n===PV[4];
+ const leadMis=!kL&&!fits(lp.n,g)&&!has(lp.n,"D"),u=(!aff&&!done)+leadMis+!has(vp.n,"V");
  const chem=u>=2&&Math.random()<(u>=3?.07:.035);if(chem)q=Math.max(q,.3+Math.random()*.4);
  const tierSum=[dp,lp,sp,vp].reduce((x,p)=>x+p.t,0),dark=!chem&&tierSum<=4&&Math.random()<.05;if(dark)q=Math.max(q,1.2+Math.random()*.5);
  const bold=!chem&&!aff&&q>.8;
@@ -1357,18 +1358,21 @@ function generate(){
  else if(fits(lp.n,g)){leadV=1;leadL="主演{L}のハマり役";rv.lead="主演の{L}はまさにハマり役で、"}
  else if(has(lp.n,"D")){leadV=.4;leadL="演技派{L}の確かな演技";rv.lead="演技派の{L}は確かな演技で役に説得力を与え、"}
  else if(chem){leadV=.8;leadL="主演{L}が予想外のハマり役";rv.lead="主演の{L}はイメージを覆す熱演で、"}
+ else if(kL){leadV=.6;leadL="続投の{L}は役がすっかり板についた";rv.lead=rnd(["続投の{L}はすっかり役を自分のものにしており、","シリーズを背負う{L}は、もはやこの役以外考えられない存在感で、"])}
  else if(Math.random()<.3){leadV=.7;leadL="主演{L}が思いのほかハマり役";rv.lead="主演の{L}は思いのほかこの役にハマり、"}
  else{leadV=-.6;leadL="主演{L}はミスキャスト気味";rv.lead="主演の{L}はどこか居心地が悪そうで、"}
  add(leadV,leadL);
  // 助演
- const supV=aspec(sp.n,g)?.7:fits(sp.n,g)?.5:has(sp.n,"D")?.3:0;
- add(supV,supV>=.7?"助演{S}の得意ジャンル":supV>=.5?"助演{S}の安定感":supV>0?"助演{S}が脇を締める":"助演{S}の見せ場は控えめ");
+ let supV=aspec(sp.n,g)?.7:fits(sp.n,g)?.5:has(sp.n,"D")?.3:0;
+ if(kS&&supV<.3)supV=.3;
+ add(supV,kS&&supV<=.3?"続投の{S}が安定の存在感":supV>=.7?"助演{S}の得意ジャンル":supV>=.5?"助演{S}の安定感":supV>0?"助演{S}が脇を締める":"助演{S}の見せ場は控えめ");
  // 悪役
  let vilV,vilL;
  if(has(vp.n,"V")||VILLAINS.includes(vp.n)){vilV=1;vilL="悪役{V}の存在感が圧倒的";rv.vil="悪役の{V}が放つ不穏さは圧巻だ。"}
  else if(chem){vilV=.8;vilL="{V}の意外な悪役ぶりが新鮮";rv.vil="悪役の{V}も、意外なキャスティングが見事に当たった。"}
- else if(has(vp.n,"N")){if(Math.random()<.5){vilV=1.1;vilL="{V}のギャップ悪役が大当たり";rv.vil="悪役の{V}は普段のイメージを裏切る怪演を見せ、本作最大の発見となった。"}else{vilV=-.7;vilL="{V}が悪役に見えない";rv.vil="ただ、悪役の{V}はどうしても良い人に見えてしまう。"}}
+ else if(has(vp.n,"N")){if(Math.random()<.5){vilV=1.1;vilL="{V}のギャップ悪役が大当たり";rv.vil="悪役の{V}は普段のイメージを裏切る怪演を見せ、本作最大の発見となった。"}else if(kV){vilV=.5;vilL="再登場の{V}がすっかり宿敵の顔に";rv.vil="再び立ちはだかる{V}は、すっかりシリーズの宿敵の顔になっている。"}else{vilV=-.7;vilL="{V}が悪役に見えない";rv.vil="ただ、悪役の{V}はどうしても良い人に見えてしまう。"}}
  else if(has(vp.n,"D")){vilV=.4;vilL="{V}が演技力で悪役に説得力";rv.vil="悪役の{V}は確かな演技力で、悪役に血を通わせている。"}
+ else if(kV){vilV=.5;vilL="再登場の{V}がすっかり宿敵の顔に";rv.vil="再び立ちはだかる{V}は、すっかりシリーズの宿敵の顔になっている。"}
  else{vilV=-.2;vilL="悪役のインパクト不足";rv.vil="一方で悪役の{V}は印象に残りにくい。"}
  add(vilV,vilL);
  if(aspec(vp.n,g))add(.3,"悪役{V}もこのジャンルの常連");
