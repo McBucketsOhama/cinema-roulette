@@ -653,7 +653,7 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
 .crpb{margin-bottom:12px}
 .crpy.txt{font-size:clamp(44px,14vw,72px)}
 /*/CAREER-CSS*/
-.tcard.soon{opacity:.55;cursor:default;filter:saturate(.6)}.tcard.soon:hover{box-shadow:0 0 0 1px #000,0 16px 40px #000a}
+.row{grid-template-columns:76px minmax(0,1fr) 60px}.lab{font-size:13px;letter-spacing:0}.ticket span,.ticket span strong{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;letter-spacing:0;text-transform:none;color:var(--dim)}.ticket span strong{color:var(--ink)}.tcard.soon{opacity:.55;cursor:default;filter:saturate(.6)}.tcard.soon:hover{box-shadow:0 0 0 1px #000,0 16px 40px #000a}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -719,11 +719,11 @@ body.crmode .win{--ih:clamp(44px,calc((100dvh - 400px) / 5),104px)}
  <div class="cbar" id="cbar" hidden></div><div id="ctk" hidden></div>
  <div class="seqbar" id="seqBar" hidden></div>
  <div class="board"><div class="inner" id="rows"></div></div>
- <div class="combos" id="combos"></div>
  <div class="ctl">
   <button class="go" id="go">Spin Genre</button>
   <div class="ticket" id="ticket"><b id="tkT">🎟 Retake Ticket ×1</b><span id="tkS">You can re-roll <strong>just one</strong> locked-in slot</span></div>
  </div>
+ <div class="combos" id="combos"></div>
 </section>
 
 <section id="sEval" hidden>
@@ -1124,7 +1124,7 @@ function updSpecials(delay){
  if(fresh.length){const big=fresh.some(x=>["legends","trio","troupe","academy","oscargenre"].includes(x.type));setTimeout(()=>{big?BGM.win():SFX.combo();buzz(big?[100,60,100,60,240]:[80,50,80,50,160]);
   const col={icon:["#ffb86b","#fff","#ff7a45"],duo:["#ffd76a","#fff","#e8c165"],reunion:["#7de3ff","#fff","#3dd6ff"],trio:["#c79bff","#fff","#ffd76a"],legends:["#ffd76a","#ff4d5e","#fff"],troupe:["#7dffb3","#fff","#2fbf71"],academy:["#ffd76a","#fff","#c9a227"],stealer:["#e0a96d","#fff","#8fd3c7"],villain:["#c0122c","#fff","#3a0a10"],oscargenre:["#ffd76a","#fff","#c9a227"],masters:["#ffb347","#fff","#ff6a3d"],seqall:["#d9c8ff","#fff","#8a6bd8"],seqlead:["#d9c8ff","#fff","#8a6bd8"],reboot:["#d9c8ff","#fff","#8a6bd8"],sig:["#7fe3ff","#fff","#ffd76a"],squad:["#ff6a6a","#fff","#c0c8d8"],against:["#ff9ad5","#fff","#ffd1ec"]}[fresh[0].type]||["#bfe9ff","#6fc3ff","#fff"];burst("conf",big?160:90,col);
   fresh.forEach((x,k)=>setTimeout(()=>eventFX("sp "+x.type,`<b>${x.en}</b><br><small>${esc(x.jp)}</small>`,2000),k*700))},delay);
-  document.querySelector(".combo.new")?.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}}
+  /* ボタン位置を固定するため自動スクロールしない */}}
 $("#go").addEventListener("click",()=>{if(S.spinning)return;if(S.seq&&!S.seq.locked){seqLock();return}if(S.idx<5)spin(S.idx,false);else evaluate()});
 let askT=0;
 function clearAsk(){rowsEl.querySelectorAll(".rt.ask").forEach(b=>{b.classList.remove("ask");b.querySelector(".rl").textContent="Re-spin"})}
